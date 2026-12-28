@@ -2,7 +2,7 @@
 
 面向玩家的《空之轨迹 the 1st》游戏系统说明书，讲解战斗等系统实际的运作规则。内容依据 OpenSora1st 还原工程的源码与游戏数据表整理。
 
-在线阅读：<https://ouroboros.github.io/OpenSora1stDocs/>
+在线阅读：<https://project-falcom.github.io/OpenSora1stDocs/>
 
 ## 目前收录
 
