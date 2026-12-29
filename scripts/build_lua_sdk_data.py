@@ -18,7 +18,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DOCS_DIR = SCRIPT_DIR.parent
 REPO_ROOT = DOCS_DIR.parent
 DEFAULT_PROFILE_DIR = REPO_ROOT / "tools" / "scp2lua" / "games" / "sora1st"
-DEFAULT_OUTPUT = DOCS_DIR / "pages" / "lua-sdk-data.js"
+DEFAULT_OUTPUT = DOCS_DIR / "sdk" / "data" / "lua-sdk-data.js"
 
 API_TABS = [
     ("core", "CORE", "系统与流程", "Core & Flow", ["sys", "event", "fade", "savedata", "game", "debug"]),
@@ -258,6 +258,7 @@ def main() -> int:
         "// Do not edit by hand; re-run build_lua_sdk_data.py after updating scp2lua metadata.\n"
         f"window.LUA_SDK_DATA = {payload};\n"
     )
+    DEFAULT_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     DEFAULT_OUTPUT.write_text(header, encoding="utf-8", newline="\n")
     st = data["stats"]
     size_kb = DEFAULT_OUTPUT.stat().st_size / 1024.0

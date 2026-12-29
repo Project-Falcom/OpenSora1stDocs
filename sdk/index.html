@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSora1st Lua Script SDK</title>
+  <link rel="stylesheet" href="assets/sdk.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="nav-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation">☰</button>
+      <a class="brand" href="#/guide/overview">
+        <span class="brand-name">OpenSora1st</span>
+        <span class="brand-badge">Lua SDK</span>
+      </a>
+      <nav id="top-nav" class="top-nav" aria-label="Primary"></nav>
+    </div>
+    <div class="topbar-right">
+      <button id="search-trigger" class="search-trigger" type="button">
+        <span class="search-icon">⌕</span>
+        <span id="search-trigger-label" class="search-trigger-label">搜索 API / 枚举 / 指南…</span>
+        <kbd>/</kbd>
+      </button>
+      <button id="lang-toggle" class="pill-btn" type="button">EN</button>
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      <a id="manual-link" class="manual-link" href="../" title="玩家说明书">玩家手册</a>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-search">
+        <input id="sidebar-filter" type="search" placeholder="筛选目录…" autocomplete="off" spellcheck="false">
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    </aside>
+
+    <main id="main" class="main">
+      <div class="doc-shell">
+        <article id="doc-article" class="doc-article"></article>
+        <footer id="doc-pager" class="doc-pager"></footer>
+      </div>
+    </main>
+
+    <aside id="toc" class="toc" aria-label="On this page">
+      <div id="toc-title" class="toc-title">本页目录</div>
+      <nav id="toc-nav" class="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div id="search-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="modal-input-row">
+        <span class="search-icon">⌕</span>
+        <input id="modal-search-input" type="search" placeholder="搜索命令 (sora.menu.create)、SCP 名、枚举 (menu_kind) 或关键词…" autocomplete="off" spellcheck="false">
+        <kbd class="esc-kbd">ESC</kbd>
+      </div>
+      <div id="modal-search-stats" class="modal-stats"></div>
+      <div id="modal-search-results" class="modal-results"></div>
+    </div>
+  </div>
+
+  <script src="data/lua-sdk-data.js"></script>
+  <script src="assets/sdk.js"></script>
+  <script src="pages/guide.js"></script>
+  <script src="pages/api.js"></script>
+  <script src="pages/enums.js"></script>
+  <script>
+    SdkDocs.start();
+  </script>
+</body>
+</html>

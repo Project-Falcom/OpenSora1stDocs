@@ -6,26 +6,14 @@ const Manual = (() => {
   const STAGE_WIDTH = 1920;
   const STAGE_HEIGHT = 1080;
   const MAX_GLOBAL_RESULTS = 120;
-  const LANG_STORAGE_KEY = "opensora1st_docs_lang";
-  const pageSources = [];
   const pages = [];
   const homeTabs = [{ id: "", label: "INDEX", tab: "目　录", href: "#/" }];
   const localQueries = new Map();
-
-  let currentLang = (() => {
-    try {
-      const saved = localStorage.getItem(LANG_STORAGE_KEY);
-      return saved === "en" ? "en" : "zh-CN";
-    } catch {
-      return "zh-CN";
-    }
-  })();
 
   let tabsEl;
   let sidebarEl;
   let titleEl;
   let bodyEl;
-  let langToggleEl;
   let globalSearchEl;
   let globalInputEl;
   let globalClearEl;
@@ -42,55 +30,14 @@ const Manual = (() => {
   let globalLinks = [];
 
   function register(page) {
-    pageSources.push({ type: "static", page });
     pages.push(page);
-  }
-
-  function registerFactory(factory) {
-    const built = factory(currentLang);
-    pageSources.push({ type: "factory", factory });
-    pages.push(built);
-  }
-
-  function lang() {
-    return currentLang;
-  }
-
-  function updateLangButton() {
-    document.documentElement.lang = currentLang;
-    if (langToggleEl) {
-      langToggleEl.textContent = currentLang === "en" ? "中文" : "EN";
-      langToggleEl.title = currentLang === "en" ? "切换为简体中文" : "Switch to English";
-    }
-  }
-
-  function setLang(nextLang) {
-    const normalized = nextLang === "en" ? "en" : "zh-CN";
-    if (normalized === currentLang) {
-      return;
-    }
-    currentLang = normalized;
-    try {
-      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
-    } catch {
-      // ignore storage restrictions
-    }
-    pages.length = 0;
-    for (const src of pageSources) {
-      pages.push(src.type === "factory" ? src.factory(currentLang) : src.page);
-    }
-    currentSidebarKey = null;
-    sidebarModel = null;
-    updateLangButton();
-    buildIndex();
-    render();
   }
 
   function parseRoute() {
     const path = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-    const [pageId = "", chapterId = "", topicId = "", anchorId = ""] = path.split("/");
+    const [pageId = "", chapterId = "", topicId = ""] = path.split("/");
 
-    return { pageId, chapterId, topicId, anchorId };
+    return { pageId, chapterId, topicId };
   }
 
   function href(...parts) {
@@ -727,7 +674,7 @@ const Manual = (() => {
     mountHomeSidebar();
   }
 
-  function renderTopic(page, chapter, topic, anchorId) {
+  function renderTopic(page, chapter, topic) {
     document.title = `${topic.title} · ${page.title} · OpenSora1st 说明书`;
     renderTabs(
       page.chapters.map((item) => ({ id: item.id, label: item.label, tab: item.tab, href: href(page.id, item.id) })),
@@ -746,12 +693,12 @@ const Manual = (() => {
     pager.append(el("span", {}, index > 0 ? link(flat[index - 1], `‹ ${flat[index - 1].topic.title}`) : ""));
     pager.append(el("span", {}, index < flat.length - 1 ? link(flat[index + 1], `${flat[index + 1].topic.title} ›`) : ""));
     bodyEl.append(pager);
-    topic.mount?.(body, anchorId);
+    topic.mount?.(body);
     mountPageSidebar(page, chapter, topic);
   }
 
   function render() {
-    const { pageId, chapterId, topicId, anchorId } = parseRoute();
+    const { pageId, chapterId, topicId } = parseRoute();
     bodyEl.scrollTop = 0;
     setMenuOpen(false);
     closeGlobalResults();
@@ -778,7 +725,7 @@ const Manual = (() => {
       history.replaceState(null, "", href(page.id, chapter.id, topic.id));
     }
 
-    renderTopic(page, chapter, topic, anchorId);
+    renderTopic(page, chapter, topic);
   }
 
   function step(kind, delta) {
@@ -908,11 +855,6 @@ const Manual = (() => {
     sidebarEl = document.getElementById("sidebar");
     titleEl = document.getElementById("page-title");
     bodyEl = document.getElementById("page-body");
-    langToggleEl = document.getElementById("lang-toggle");
-    updateLangButton();
-    if (langToggleEl) {
-      langToggleEl.addEventListener("click", () => setLang(currentLang === "en" ? "zh-CN" : "en"));
-    }
     buildIndex();
     initGlobalSearch();
     document.getElementById("key-prev").addEventListener("click", () => step("chapter", -1));
@@ -928,5 +870,5 @@ const Manual = (() => {
     render();
   }
 
-  return { register, registerFactory, lang, setLang, start };
+  return { register, start };
 })();
