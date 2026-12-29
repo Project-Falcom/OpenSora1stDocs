@@ -9,6 +9,7 @@
 - **AT BAR**：AT 的初始化、时间流动、行动后的计算、延迟修正、AT 延迟与提前、插队，以及 AT 奖励的种类、出现机率、升级与夺取。
 - **我方战技**：8 名角色全部战技与 S 战技的游戏内说明、范围形状与尺寸、消耗、延迟、威力、晕眩倍率、习得等级、效果明细与全部字段。
 - **敌方技能**：319 个敌人与客串 AI 脚本中登记的 1408 个技能，按魔兽、人物·头目、同伴·客串、通用分类。
+- **Lua 脚本 SDK（中英双语）**：完整开发指南（快速上手、Mod 配置、VS Code LuaLS 补全、热重载、运行时协程与沙箱配额、实战范例与排错）、全量 27 个命令组 763 条 API 参考，以及 84 组引擎枚举、66 个 `sora.chara` 常量与 `sora.id.*` 查表参考。
 
 ## 操作
 
@@ -36,6 +37,9 @@ assets/pointer.svg  目录指针
 pages/*.js          各个子页的内容
 pages/crafts-data.js  我方战技数据（由游戏数据表生成）
 pages/enemy-skills-data.js  敌方技能数据（由敌人 AI 脚本生成）
+pages/lua-sdk-data.js       Lua SDK 全量双语 API / Enum 数据（由 scripts/build_lua_sdk_data.py 生成）
+pages/lua-sdk-*.js          Lua 脚本开发指南、API 参考与枚举常量页
+scripts/build_lua_sdk_data.py  从 tools/scp2lua 元数据同步生成 lua-sdk-data.js
 ```
 
 ## 新增子页
