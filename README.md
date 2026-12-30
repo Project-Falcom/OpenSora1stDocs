@@ -50,7 +50,7 @@ pages/*.js                      玩家说明书子页与战技/敌方技能数�
 sdk/index.html                  Lua 脚本 SDK 开发文档独立入口
 sdk/assets/sdk.{css,js}         SDK 文档站响应式样式、主题切换、全局搜索与路由
 sdk/data/lua-sdk-data.js        全量双语 API / Enum 数据（由 scripts/build_lua_sdk_data.py 生成）
-sdk/pages/guide.js              Lua SDK 开发指南（15 篇双语文档）
+sdk/pages/guide.js              Lua SDK 开发指南（7 大分类 24 篇双语文档）
 sdk/pages/api.js                27 个命令组 763 条 API 参考页
 sdk/pages/enums.js              84 组枚举、sora.chara、sora.id.* 与核心内置页
 
