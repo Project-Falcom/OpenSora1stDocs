@@ -25,9 +25,9 @@
 
 面向 Mod 作者与脚本开发者的独立响应式技术文档站（支持中英双语切换、浅色/深色主题、`Ctrl+K` / `/` 全局检索、代码块高亮与一键复制）：
 
-- **开发指南**：快速上手、Mod 配置、VS Code LuaLS 补全、热重载、运行时协程与沙箱配额、全局变量与 `#scp` 类型互通、跨脚本调用、实战范例（对话/菜单/角色运镜/战斗 AI/道具任务）与 `scp2lua` 排错。
-- **API 参考**：全量 27 个非空命令组、763 条脚本命令的签名、参数表、默认值、枚举链接与 Lua 调用示例。
-- **枚举与常量**：84 组经 C++ 源码核对的枚举与位掩码常量表（含反向 API 引用索引）、66 个 `sora.chara` 常量、5 张 `sora.id.*` 查表与 15 个核心内置接口。
+- **开发指南**：10 大单一领域分类、40 篇单主题双语文档（快速上手、运行时与数据、剧情与对话、界面与画面、角色/镜头与特效、地图与传送、音频与语音、RPG 玩法与存档、战斗系统、工具链与调试）。
+- **API 参考**：统一 10 领域分类，全量 27 个非空命令组、763 条脚本命令（`chr`/`btl`/`map`/`sys`/`camera`/`sound` 6 个大组按语义子分节接入右侧目录）。
+- **枚举与常量**：统一 10 领域分类，84 组经 C++ 源码核对的枚举与位掩码常量表（含反向 API 引用索引）、66 个 `sora.chara` 常量、5 张 `sora.id.{item,skill,quest,chara,bgm}` 查表与 15 个核心内置接口。
 
 ## 本地阅读
 
@@ -43,16 +43,17 @@ python3 docs/scripts/build_lua_sdk_data.py
 
 ```
 index.html                      玩家说明书入口
+assets/sites.js                 多站点右上角切换注册表（支持 2→5+ 系统与本地 file:// 互跳）
 assets/manual.{css,js}          玩家说明书样式与路由（1920×1080 等比缩放）
 assets/pointer.svg              玩家说明书目录指针
 pages/*.js                      玩家说明书子页与战技/敌方技能数据
 
 sdk/index.html                  Lua 脚本 SDK 开发文档独立入口
-sdk/assets/sdk.{css,js}         SDK 文档站响应式样式、主题切换、全局搜索与路由
-sdk/data/lua-sdk-data.js        全量双语 API / Enum 数据（由 scripts/build_lua_sdk_data.py 生成）
-sdk/pages/guide.js              Lua SDK 开发指南（8 大分类 37 篇单主题双语文档）
-sdk/pages/api.js                27 个命令组 763 条 API 参考页
+sdk/assets/sdk.{css,js}         SDK 文档站响应式样式、主题切换、全局搜索、路由别名与渲染器
+sdk/data/lua-sdk-data.js        全量双语 10 领域 API / Enum / 子分组数据（由 build_lua_sdk_data.py 生成）
+sdk/pages/guide/*.js            Lua SDK 模块化开发指南（10 大分类 40 篇单主题双语文档）
+sdk/pages/api.js                27 个命令组 763 条 API 参考页（含大组语义子分节）
 sdk/pages/enums.js              84 组枚举、sora.chara、sora.id.* 与核心内置页
 
-scripts/build_lua_sdk_data.py   从 tools/scp2lua 元数据同步生成 sdk/data/lua-sdk-data.js
+scripts/build_lua_sdk_data.py   从 tools/scp2lua 元数据生成 sdk/data/lua-sdk-data.js（含 Fail-Closed 校验）
 ```

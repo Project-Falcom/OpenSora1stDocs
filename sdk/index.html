@@ -24,10 +24,7 @@
       </button>
       <button id="lang-toggle" class="pill-btn" type="button">EN</button>
       <button id="theme-toggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
-      <div class="sys-switch" role="navigation" aria-label="Site switcher">
-        <a id="site-tab-manual" class="sys-tab" href="../index.html">玩家说明书</a>
-        <a id="site-tab-sdk" class="sys-tab active" href="#/guide/overview" aria-current="page">Lua SDK</a>
-      </div>
+      <div id="site-switcher" class="sys-switch" role="navigation" aria-label="Site switcher"></div>
     </div>
   </header>
 
@@ -67,9 +64,19 @@
     </div>
   </div>
 
+  <script src="../assets/sites.js" data-site="sdk" data-docs-root=".." data-compact="1"></script>
   <script src="data/lua-sdk-data.js"></script>
   <script src="assets/sdk.js"></script>
-  <script src="pages/guide.js"></script>
+  <script src="pages/guide/getting-started.js"></script>
+  <script src="pages/guide/runtime.js"></script>
+  <script src="pages/guide/narrative.js"></script>
+  <script src="pages/guide/ui-screen.js"></script>
+  <script src="pages/guide/actors.js"></script>
+  <script src="pages/guide/map.js"></script>
+  <script src="pages/guide/audio.js"></script>
+  <script src="pages/guide/rpg.js"></script>
+  <script src="pages/guide/battle.js"></script>
+  <script src="pages/guide/toolchain.js"></script>
   <script src="pages/api.js"></script>
   <script src="pages/enums.js"></script>
   <script>

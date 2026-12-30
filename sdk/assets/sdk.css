@@ -175,6 +175,70 @@ code {
   font-weight: 700;
 }
 
+.sys-switch.is-dropdown {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  max-width: none;
+}
+
+.sys-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sys-dropdown-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sys-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 176px;
+  padding: 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 80;
+}
+
+.sys-dd-item {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sys-dd-item:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+.sys-dd-item.active {
+  background: var(--bg-active);
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .top-nav {
   display: flex;
   align-items: center;

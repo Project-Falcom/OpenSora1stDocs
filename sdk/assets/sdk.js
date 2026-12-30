@@ -12,6 +12,8 @@ const SdkDocs = (() => {
   ]);
 
   const sectionFactories = [];
+  const guideGroupFactories = [];
+  const routeAliases = {};
   let sections = [];
   let searchIndex = [];
   let activeSectionId = "";
@@ -46,8 +48,6 @@ const SdkDocs = (() => {
   let tocTitleEl;
   let langBtnEl;
   let themeBtnEl;
-  let siteTabManualEl;
-  let siteTabSdkEl;
   let searchTriggerLabelEl;
   let modalEl;
   let modalInputEl;
@@ -141,8 +141,32 @@ const SdkDocs = (() => {
     sectionFactories.push(factory);
   }
 
+  function registerGuideGroup(factory) {
+    guideGroupFactories.push(factory);
+  }
+
+  function registerRouteAliases(map) {
+    Object.assign(routeAliases, map);
+  }
+
+  function buildSectionsForLang(lang) {
+    const out = [];
+    if (guideGroupFactories.length > 0) {
+      out.push({
+        id: "guide",
+        navLabel: lang === "en" ? "SDK Guide" : "开发指南",
+        defaultPage: "overview",
+        groups: guideGroupFactories.map((fn) => fn(lang)),
+      });
+    }
+    for (const fn of sectionFactories) {
+      out.push(fn(lang));
+    }
+    return out;
+  }
+
   function rebuildSections() {
-    sections = sectionFactories.map((fn) => fn(currentLang));
+    sections = buildSectionsForLang(currentLang);
     buildSearchIndex();
   }
 
@@ -187,12 +211,7 @@ const SdkDocs = (() => {
       themeBtnEl.textContent = currentTheme === "dark" ? "☀" : "☾";
       themeBtnEl.title = isEn ? "Toggle light/dark theme" : "切换浅色/深色主题";
     }
-    if (siteTabManualEl) {
-      siteTabManualEl.textContent = isEn ? "Game Manual" : "玩家说明书";
-    }
-    if (siteTabSdkEl) {
-      siteTabSdkEl.textContent = isEn ? "Lua SDK" : "Lua SDK";
-    }
+    window.OpenSoraDocsSites?.setLang(currentLang);
     if (searchTriggerLabelEl) {
       searchTriggerLabelEl.textContent = isEn ? "Search API, enums, guide…" : "搜索 API / 枚举 / 指南…";
     }
@@ -320,7 +339,13 @@ const SdkDocs = (() => {
 
   function render() {
     document.documentElement.classList.remove("nav-open");
-    const { secId, pageId, anchorId } = parseRoute();
+    let { secId, pageId, anchorId } = parseRoute();
+    const aliasTarget = routeAliases[`${secId}/${pageId}`];
+    if (aliasTarget) {
+      const [newSec, newPage] = aliasTarget.split("/");
+      secId = newSec;
+      pageId = newPage;
+    }
     const sec = sections.find((s) => s.id === secId) || sections[0];
     const allPages = sec.groups.flatMap((g) => g.pages);
     const page = allPages.find((p) => p.id === pageId) || allPages[0];
@@ -440,8 +465,6 @@ const SdkDocs = (() => {
     tocTitleEl = document.getElementById("toc-title");
     langBtnEl = document.getElementById("lang-toggle");
     themeBtnEl = document.getElementById("theme-toggle");
-    siteTabManualEl = document.getElementById("site-tab-manual");
-    siteTabSdkEl = document.getElementById("site-tab-sdk");
     searchTriggerLabelEl = document.getElementById("search-trigger-label");
     modalEl = document.getElementById("search-modal");
     modalInputEl = document.getElementById("modal-search-input");
@@ -523,6 +546,10 @@ const SdkDocs = (() => {
 
   return {
     registerSection,
+    registerGuideGroup,
+    registerRouteAliases,
+    buildSectionsForLang,
+    getRouteAliases: () => ({ ...routeAliases }),
     start,
     esc,
     escAttr,

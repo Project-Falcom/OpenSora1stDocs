@@ -192,6 +192,23 @@ SdkDocs.registerSection((lang) => {
       })
       .join("");
 
+    let detailsHtml = "";
+    if (g.subgroups && g.subgroups.length > 0) {
+      detailsHtml = g.subgroups
+        .map((sg) => {
+          const sgCmds = cmds.filter((c) => c.sg === sg.id);
+          const sgTitle = isEn ? sg.en : sg.zh;
+          return `<div class="api-subgroup" data-subgroup="${escAttr(sg.id)}">
+            <h2 id="sg-${escAttr(sg.id)}">${esc(sgTitle)} <span class="muted">(${sgCmds.length})</span></h2>
+            <div class="api-list">${sgCmds.map(renderCmdCard).join("")}</div>
+          </div>`;
+        })
+        .join("");
+    } else {
+      detailsHtml = `<h2>${t("详细文档", "Command Details")}</h2>
+        <div class="api-list">${cmds.map(renderCmdCard).join("")}</div>`;
+    }
+
     return `<h1><code>sora.${esc(gname)}.*</code> <span class="muted">(${t(`组 ${g.id}`, `Group ${g.id}`)} · ${cmds.length} ${t("条命令", "commands")})</span></h1>
       <p class="doc-lead">${formatInline(gDesc)}</p>
       <div class="page-filter-bar">
@@ -208,8 +225,7 @@ SdkDocs.registerSection((lang) => {
         </tr></thead>
         <tbody>${summaryRows}</tbody>
       </table>`)}
-      <h2>${t("详细文档", "Command Details")}</h2>
-      <div class="api-list">${cmds.map(renderCmdCard).join("")}</div>`;
+      ${detailsHtml}`;
   }
 
   function mountGroupPage(articleEl) {
@@ -218,6 +234,7 @@ SdkDocs.registerSection((lang) => {
     if (!input || !countEl) return;
     const cards = Array.from(articleEl.querySelectorAll(".api-card"));
     const rows = Array.from(articleEl.querySelectorAll("tr[data-summary-row]"));
+    const subgroups = Array.from(articleEl.querySelectorAll(".api-subgroup"));
     const total = cards.length;
 
     function applyFilter() {
@@ -233,6 +250,10 @@ SdkDocs.registerSection((lang) => {
         const hay = row.getAttribute("data-search") || "";
         const ok = tokens.length === 0 || tokens.every((tk) => hay.includes(tk));
         row.hidden = !ok;
+      }
+      for (const sg of subgroups) {
+        const hasVisible = Array.from(sg.querySelectorAll(".api-card")).some((c) => !c.hidden);
+        sg.hidden = !hasVisible;
       }
       countEl.textContent = `${shown} / ${total}`;
     }

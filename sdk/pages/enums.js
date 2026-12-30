@@ -57,8 +57,8 @@ SdkDocs.registerSection((lang) => {
         "tip",
         t("位掩码组合写法", "Combining Bitmask Flags"),
         t(
-          "类型为「位掩码」的枚举在 Lua 5.4 中可直接用原生按位运算符组合，例如 <code>sora.chr_flag.HIDE | sora.chr_flag.NO_COLLISION</code>。",
-          "Bitmask tables can be combined directly with Lua 5.4 bitwise operators, e.g. <code>sora.chr_flag.HIDE | sora.chr_flag.NO_COLLISION</code>."
+          "类型为「位掩码」的枚举在 Lua 5.4 中可直接用原生按位运算符组合，例如 <code>sora.chr_flag.HIDDEN | sora.chr_flag.NO_COLLISION</code>。",
+          "Bitmask tables can be combined directly with Lua 5.4 bitwise operators, e.g. <code>sora.chr_flag.HIDDEN | sora.chr_flag.NO_COLLISION</code>."
         )
       )}
       ${sectionsHtml}`;
@@ -195,8 +195,8 @@ SdkDocs.registerSection((lang) => {
       ["sora.id.item", "sora_ext/runtime/id/item.lua", t("道具 ID 反查表（键为道具名称/标识符，值为道具数字 ID）", "Item ID lookup table (name/key -> numeric item ID)")],
       ["sora.id.skill", "sora_ext/runtime/id/skill.lua", t("战技 / 魔法 / 敌人技能 ID 反查表", "Arts / Crafts / Enemy skill ID lookup table")],
       ["sora.id.quest", "sora_ext/runtime/id/quest.lua", t("任务 ID 反查表", "Quest ID lookup table")],
+      ["sora.id.chara", "sora_ext/runtime/id/chara.lua", t("角色名称 / 标识符到角色数字 ID 的反查表", "Actor name/key to numeric character ID lookup table")],
       ["sora.id.bgm", "sora_ext/runtime/id/bgm.lua", t("BGM 曲目 ID 反查表", "BGM track ID lookup table")],
-      ["sora.id.se", "sora_ext/runtime/id/se.lua", t("SE 音效 ID 反查表", "Sound effect (SE) ID lookup table")],
     ];
     const rows = tables
       .map(
@@ -224,7 +224,7 @@ SdkDocs.registerSection((lang) => {
       </table>`)}
       <h2>${t("使用范例", "Example")}</h2>
       ${codeBlock(
-        `-- ${t("使用名称查表而非硬编码数字 ID", "Look up numeric IDs by name instead of hardcoding magic numbers")}\nlocal heal_id = sora.id.item["回复药"] or 100\nsora.item.add(heal_id, 3)\nsora.bgm.play(sora.id.bgm["ed6_001"] or 1, 0.5)`,
+        `-- ${t("使用名称查表而非硬编码数字 ID", "Look up numeric IDs by name instead of hardcoding magic numbers")}\nlocal heal_id = sora.id.item["回复药"] or 100\nsora.item.add(heal_id, 3)\nsora.sound.play_bgm(sora.id.bgm["ed6_001"] or 1, 0.5)`,
         "Lua"
       )}
       ${callout(
@@ -261,7 +261,7 @@ SdkDocs.registerSection((lang) => {
       </table>`)}
       <h2>${t("常用原语速览", "Quick Reference")}</h2>
       ${codeBlock(
-        `-- 1. ${t("varout 引用对象", "varout reference objects")}\nlocal x, y, z = sora.ref(0.0), sora.ref(0.0), sora.ref(0.0)\nsora.chr.get_pos(sora.chara.PLAYER, x, y, z)\nprint("pos:", x.v, y.v, z.v)\n\n-- 2. ${t("直接调用未命名或原始命令号", "Direct raw command call by group/cmd ID")}\nsora.cmd(0, 1, 100)\n\n-- 3. ${t("跨脚本同步调用", "Synchronous cross-script call")}\nsora.call("common", "CheckCommonFlag", 1)\n\n-- 4. ${t("显式浮点包装（避免 Lua integer 与 float 在 #scp 中歧义）", "Explicit float wrapper for #scp numeric encoding")}\nlocal f = sora.float(1.0)`,
+        `-- 1. ${t("varout 引用对象", "varout reference objects")}\nlocal x, y, z = sora.ref(0.0), sora.ref(0.0), sora.ref(0.0)\nsora.chr.get_joint_pos(sora.chara.PLAYER, "head", x, y, z)\nprint("pos:", x.v, y.v, z.v)\n\n-- 2. ${t("直接调用原始命令号", "Direct raw command call by group/cmd ID")}\nsora.cmd(0, 1, 100)\n\n-- 3. ${t("跨脚本同步调用并接收返回值（兼容 #scp 与 Lua）", "Synchronous cross-script call with return value (Lua & #scp)")}\nlocal ok = sora.call("common", "CheckCommonFlag", 1)\n\n-- 4. ${t("Lua 5.4 原生整数与浮点字面量自动映射到 #scp Int / Float", "Lua 5.4 native int vs float subtypes map directly to #scp Int / Float")}\nlocal as_int = 1\nlocal as_float = 1.0`,
         "Lua"
       )}`;
   }
@@ -309,16 +309,16 @@ SdkDocs.registerSection((lang) => {
         {
           id: "id-tables",
           title: "sora.id.*",
-          summary: t("item / skill / quest / bgm / se 运行时只读查表", "Runtime read-only ID tables (item/skill/quest/bgm/se)"),
-          keywords: "sora.id item skill quest bgm se lookup table readonly proxy",
+          summary: t("item / skill / quest / chara / bgm 运行时只读查表", "Runtime read-only ID tables (item/skill/quest/chara/bgm)"),
+          keywords: "sora.id item skill quest chara bgm lookup table readonly proxy",
           badge: 5,
           render: renderIdTablesPage,
         },
         {
           id: "builtins",
           title: t("核心内置 API", "Core Built-ins"),
-          summary: t("sora.cmd / ref / field_ref / call / call_return / float 等", "sora.cmd / ref / field_ref / call / call_return / float"),
-          keywords: "builtins cmd ref field_ref call call_return goto_script float bit reg",
+          summary: t("sora.cmd / ref / field_ref / call / goto_script 与算术位运算辅助", "sora.cmd / ref / field_ref / call / goto_script and runtime math/bit helpers"),
+          keywords: "builtins cmd ref field_ref call goto_script is_true b2i div mod land lor lnot band bor bnot",
           badge: D.builtins.length,
           searchItems: builtinSearchItems,
           render: renderBuiltinsPage,
