@@ -349,8 +349,39 @@ a {
 
 #sidebar .side-head,
 #sidebar .side-filter,
-#sidebar .side-list {
+#sidebar .side-list,
+#sidebar .side-footer {
   width: 317px;
+}
+
+.side-footer {
+  flex: none;
+  padding-top: 10px;
+}
+
+.side-ext-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 2px solid #8a7f6c;
+  border-left: 10px solid var(--title);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #faf8f2, #ede9dc);
+  box-shadow: 0 2px 3px rgba(40, 25, 10, 0.35);
+  color: var(--title);
+  font: 800 20px/1.2 var(--font-sans);
+  text-decoration: none;
+}
+
+.side-ext-link:hover {
+  background: linear-gradient(180deg, #f8eeb8, #ead486);
+  color: #163b5c;
+}
+
+.side-ext-arrow {
+  font-size: 18px;
+  opacity: 0.85;
 }
 
 /* ---------- 搜索与过滤 ---------- */
@@ -1067,6 +1098,18 @@ details.raw summary {
     linear-gradient(180deg, #f8eeb8, #ead486);
 }
 
+.card.card-ext {
+  background:
+    linear-gradient(90deg, var(--title) 0 14px, transparent 14px),
+    linear-gradient(180deg, #fdfdfd, #f3f3f1);
+}
+
+.card.card-ext:hover {
+  background:
+    linear-gradient(90deg, var(--title) 0 14px, transparent 14px),
+    linear-gradient(180deg, #f8eeb8, #ead486);
+}
+
 .card small {
   font: 600 13px var(--font-label);
   letter-spacing: 0.2em;
@@ -1223,8 +1266,14 @@ html.mobile.menu-open .menu-backdrop {
 
 html.mobile #sidebar .side-head,
 html.mobile #sidebar .side-filter,
-html.mobile #sidebar .side-list {
+html.mobile #sidebar .side-list,
+html.mobile #sidebar .side-footer {
   width: 100%;
+}
+
+html.mobile .side-ext-link {
+  font-size: 16px;
+  padding: 9px 12px;
 }
 
 html.mobile .global-search {

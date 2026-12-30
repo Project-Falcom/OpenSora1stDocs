@@ -47,6 +47,7 @@ const SdkDocs = (() => {
   let langBtnEl;
   let themeBtnEl;
   let manualLinkEl;
+  let sidebarManualLinkEl;
   let searchTriggerLabelEl;
   let modalEl;
   let modalInputEl;
@@ -187,7 +188,10 @@ const SdkDocs = (() => {
       themeBtnEl.title = isEn ? "Toggle light/dark theme" : "切换浅色/深色主题";
     }
     if (manualLinkEl) {
-      manualLinkEl.textContent = isEn ? "Game Manual" : "玩家手册";
+      manualLinkEl.textContent = isEn ? "Game Manual" : "玩家说明书";
+    }
+    if (sidebarManualLinkEl) {
+      sidebarManualLinkEl.textContent = isEn ? "← Back to Game Manual" : "← 返回玩家说明书";
     }
     if (searchTriggerLabelEl) {
       searchTriggerLabelEl.textContent = isEn ? "Search API, enums, guide…" : "搜索 API / 枚举 / 指南…";
@@ -437,6 +441,7 @@ const SdkDocs = (() => {
     langBtnEl = document.getElementById("lang-toggle");
     themeBtnEl = document.getElementById("theme-toggle");
     manualLinkEl = document.getElementById("manual-link");
+    sidebarManualLinkEl = document.getElementById("sidebar-manual-link");
     searchTriggerLabelEl = document.getElementById("search-trigger-label");
     modalEl = document.getElementById("search-modal");
     modalInputEl = document.getElementById("modal-search-input");

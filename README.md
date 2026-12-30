@@ -1,9 +1,9 @@
 # OpenSora1st 在线文档
 
-本仓库包含两套相互独立的在线文档站点，均基于 OpenSora1st 还原工程的 C++ 源码与游戏数据整理：
+本仓库是 OpenSora1st 统一在线文档，包含**玩家游戏说明书**与**Lua 脚本 SDK 开发文档**两套专属排版视图，两者支持一键双向跳转（在线与本地 `file://` 均可直接互跳）：
 
-1. **玩家游戏说明书**：<https://project-falcom.github.io/OpenSora1stDocs/>（入口 `index.html`）
-2. **Lua 脚本 SDK 开发文档（中英双语）**：<https://project-falcom.github.io/OpenSora1stDocs/sdk/>（入口 `sdk/index.html`）
+1. **玩家游戏说明书**：<https://project-falcom.github.io/OpenSora1stDocs/>（入口 `index.html`，首页目录卡片、侧栏底部与全局搜索 `/` 均可直达 SDK 文档）
+2. **Lua 脚本 SDK 开发文档（中英双语）**：<https://project-falcom.github.io/OpenSora1stDocs/sdk/>（入口 `sdk/index.html`，顶栏与侧栏底部均可一键返回玩家说明书）
 
 ## 玩家游戏说明书（`/`）
 

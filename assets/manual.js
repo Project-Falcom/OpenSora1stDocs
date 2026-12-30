@@ -8,6 +8,17 @@ const Manual = (() => {
   const MAX_GLOBAL_RESULTS = 120;
   const pages = [];
   const homeTabs = [{ id: "", label: "INDEX", tab: "目　录", href: "#/" }];
+  const externalDocs = [
+    {
+      id: "lua-sdk",
+      group: "DEVELOPER SDK",
+      title: "Lua 脚本开发文档",
+      summary: "面向 Mod 作者与脚本开发者的中英双语开发指南、27 组 763 条 API 参考与 84 组引擎枚举常量。",
+      href: "sdk/index.html",
+      chapters: ["开发指南", "API 参考", "枚举与常量", "热重载与排错"],
+      keywords: "lua sdk script mod api enum chara id hot reload 脚本 开发 文档 指南 枚举 常量 热重载 沙箱 scp2lua",
+    },
+  ];
   const localQueries = new Map();
 
   let tabsEl;
@@ -44,6 +55,18 @@ const Manual = (() => {
     const path = parts.filter((part) => part !== undefined && part !== "").join("/");
 
     return `#/${path}`;
+  }
+
+  function navigateTo(targetHref) {
+    if (!targetHref) {
+      return;
+    }
+
+    if (targetHref.startsWith("#")) {
+      location.hash = targetHref;
+    } else {
+      location.href = targetHref;
+    }
   }
 
   function el(tag, attrs = {}, html = "") {
@@ -151,6 +174,25 @@ const Manual = (() => {
       }
 
       pageSearchMap.set(page.id, normalize(pageChunks.join(" ")));
+    }
+
+    for (const ext of externalDocs) {
+      const extPage = { id: ext.id, title: ext.title, group: ext.group };
+      const extChapter = { id: "sdk", tab: "开发文档", label: ext.group };
+      const extTopic = { id: ext.id, title: `${ext.title} ↗`, preview: ext.summary };
+      const text = normalize(`${ext.title} ${ext.group} ${ext.summary} ${ext.chapters.join(" ")} ${ext.keywords}`);
+      allEntries.push({
+        page: extPage,
+        chapter: extChapter,
+        topic: extTopic,
+        href: ext.href,
+        titleText: normalize(ext.title),
+        chapterText: normalize(ext.group),
+        idText: normalize(ext.id),
+        localSearch: text,
+        fullSearch: text,
+      });
+      pageSearchMap.set(ext.id, text);
     }
   }
 
@@ -288,7 +330,8 @@ const Manual = (() => {
 
     const listWrap = el("div", { class: "global-list" });
     let budget = MAX_GLOBAL_RESULTS;
-    for (const page of pages) {
+    const allGroups = [...pages, ...externalDocs];
+    for (const page of allGroups) {
       const group = byPage.get(page.id);
       if (!group || budget <= 0) {
         continue;
@@ -480,7 +523,7 @@ const Manual = (() => {
     applyTableFilter(raw, tokens);
   }
 
-  function buildSidebarShell(head, placeholder) {
+  function buildSidebarShell(head, placeholder, showFooter = false) {
     sidebarEl.replaceChildren();
     sidebarEl.append(
       el("a", { class: "side-head", href: "#/", title: "返回目录" }, `<div class="side-head-face"><span>${head}</span></div>`),
@@ -505,6 +548,20 @@ const Manual = (() => {
     scroller.append(list);
     sidebarEl.append(scroller);
 
+    if (showFooter) {
+      const footer = el("div", { class: "side-footer" });
+      for (const ext of externalDocs) {
+        footer.append(
+          el(
+            "a",
+            { class: "side-ext-link", href: ext.href, title: ext.summary },
+            `<span class="side-ext-label">${escapeHtml(ext.title)}</span><span class="side-ext-arrow">↗</span>`,
+          ),
+        );
+      }
+      sidebarEl.append(footer);
+    }
+
     localInputEl.value = localQueries.get(currentSidebarKey) ?? "";
     localInputEl.addEventListener("input", applyLocalFilter);
     localInputEl.addEventListener("keydown", (event) => {
@@ -520,7 +577,7 @@ const Manual = (() => {
           list.querySelector("li:not([hidden]) a.side-item:not(.chapter):not(.is-list)") ??
           list.querySelector("li:not([hidden]) a.side-item:not(.chapter)");
         if (first) {
-          location.hash = first.getAttribute("href");
+          navigateTo(first.getAttribute("href"));
         }
       }
     });
@@ -546,6 +603,13 @@ const Manual = (() => {
         list.append(li);
         items.push({ page, li, link, search: pageSearchMap.get(page.id) ?? normalize(page.title) });
       }
+      for (const ext of externalDocs) {
+        const li = el("li");
+        const link = el("a", { class: "side-item", href: ext.href, title: ext.summary }, `${ext.title} ↗`);
+        li.append(link);
+        list.append(li);
+        items.push({ page: ext, li, link, search: pageSearchMap.get(ext.id) ?? normalize(ext.title) });
+      }
 
       const emptyEl = el("li", { class: "side-empty", hidden: true }, "无匹配项");
       list.append(emptyEl);
@@ -559,7 +623,7 @@ const Manual = (() => {
     const key = page.id;
     if (currentSidebarKey !== key) {
       currentSidebarKey = key;
-      const { scroller, list } = buildSidebarShell(page.title, `筛选${page.title}…`);
+      const { scroller, list } = buildSidebarShell(page.title, `筛选${page.title}…`, true);
       const entryMap = new Map();
       for (const entry of allEntries) {
         if (entry.page === page) {
@@ -657,6 +721,16 @@ const Manual = (() => {
           "a",
           { class: "card", href: href(page.id), "data-page-id": page.id },
           `<small>${page.group}</small><h3>${page.title}</h3><p>${page.summary}</p><ol>${chapters}</ol>`,
+        ),
+      );
+    }
+    for (const ext of externalDocs) {
+      const chapters = ext.chapters.map((ch) => `<li>${ch}</li>`).join("");
+      cards.append(
+        el(
+          "a",
+          { class: "card card-ext", href: ext.href, "data-page-id": ext.id },
+          `<small>${ext.group}</small><h3>${ext.title} ↗</h3><p>${ext.summary}</p><ol>${chapters}</ol>`,
         ),
       );
     }
@@ -823,8 +897,8 @@ const Manual = (() => {
         if (!globalResultsEl.hidden && globalLinks.length > 0) {
           event.preventDefault();
           const target = globalLinks[globalSelected >= 0 ? globalSelected : 0];
-          location.hash = target.getAttribute("href");
           closeGlobalResults();
+          navigateTo(target.getAttribute("href"));
         }
       } else if (event.key === "Escape") {
         if (!globalResultsEl.hidden) {

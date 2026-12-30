@@ -281,7 +281,33 @@ kbd {
 .sidebar-nav {
   flex: 1;
   overflow-y: auto;
-  padding: 10px 10px 28px;
+  padding: 10px 10px 20px;
+}
+
+.sidebar-footer {
+  flex: none;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.sidebar-manual-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.sidebar-manual-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .sb-group { margin-bottom: 16px; }
