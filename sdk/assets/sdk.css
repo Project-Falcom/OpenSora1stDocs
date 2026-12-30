@@ -147,7 +147,11 @@ code {
   border-radius: 8px;
   background: var(--bg-soft);
   flex: none;
+  max-width: 48vw;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.sys-switch::-webkit-scrollbar { display: none; }
 
 .sys-tab {
   display: inline-flex;
@@ -842,6 +846,11 @@ html[data-theme="dark"] .pill-vo {
 @media (max-width: 1240px) {
   .layout { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
   .toc { display: none; }
+}
+
+@media (max-width: 1120px) {
+  .search-trigger { min-width: 0; padding: 0 9px; }
+  .search-trigger-label, .search-trigger kbd { display: none; }
 }
 
 @media (max-width: 900px) {
