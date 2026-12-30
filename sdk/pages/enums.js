@@ -261,9 +261,13 @@ SdkDocs.registerSection((lang) => {
       </table>`)}
       <h2>${t("常用原语速览", "Quick Reference")}</h2>
       ${codeBlock(
-        `-- 1. ${t("varout 引用对象", "varout reference objects")}\nlocal x, y, z = sora.ref(0.0), sora.ref(0.0), sora.ref(0.0)\nsora.chr.get_joint_pos(sora.chara.PLAYER, "head", x, y, z)\nprint("pos:", x.v, y.v, z.v)\n\n-- 2. ${t("直接调用原始命令号", "Direct raw command call by group/cmd ID")}\nsora.cmd(0, 1, 100)\n\n-- 3. ${t("跨脚本同步调用并接收返回值（兼容 #scp 与 Lua）", "Synchronous cross-script call with return value (Lua & #scp)")}\nlocal ok = sora.call("common", "CheckCommonFlag", 1)\n\n-- 4. ${t("Lua 5.4 原生整数与浮点字面量自动映射到 #scp Int / Float", "Lua 5.4 native int vs float subtypes map directly to #scp Int / Float")}\nlocal as_int = 1\nlocal as_float = 1.0`,
+        `-- 1. ${t("varout 引用对象", "varout reference objects")}\nlocal x, y, z = sora.ref(0.0), sora.ref(0.0), sora.ref(0.0)\nsora.chr.get_joint_pos(sora.chara.PLAYER, "head", x, y, z)\nprint("pos:", x.v, y.v, z.v)\n\n-- 2. ${t("直接调用原始命令号", "Direct raw command call by group/cmd ID")}\nsora.cmd(0, 1, 100)\n\n-- 3. ${t("跨脚本同步调用并接收返回值（兼容 #scp 与 Lua）", "Synchronous cross-script call with return value (Lua & #scp)")}\nlocal ok = sora.call("common", "CheckCommonFlag", 1)\n\n-- 4. ${t("Lua 5.4 原生整数与浮点字面量自动映射到 #scp Int / Float", "Lua 5.4 native int vs float subtypes map directly to #scp Int / Float")}\nlocal as_int = 1\nlocal as_float = 1.0\n\n-- 5. ${t("Lua 专属闭包并发任务（详见 开发指南 → 闭包与任务并发）", "Lua-exclusive closure tasks (see Guide → Closures & Tasks)")}\nlocal h = sora.task.spawn(sora.chara.ESTELLE, 1, function()\n    sora.chr.turn_to(sora.chara.ESTELLE, 90.0, 0.4)\nend)\nh:wait()`,
         "Lua"
-      )}`;
+      )}
+      <p>${t(
+        `完整的 <code>sora.task.*</code> 并发、句柄与清理钩子说明见 <a href="#/guide/tasks">开发指南 → 闭包与任务并发（<code>sora.task.*</code>）</a>。`,
+        `See full <code>sora.task.*</code> concurrency, handle, and cleanup semantics in <a href="#/guide/tasks">Guide → Closures & Tasks (<code>sora.task.*</code>)</a>.`
+      )}</p>`;
   }
 
   const charaSearchItems = D.chara.map((c) => ({
@@ -317,8 +321,8 @@ SdkDocs.registerSection((lang) => {
         {
           id: "builtins",
           title: t("核心内置 API", "Core Built-ins"),
-          summary: t("sora.cmd / ref / field_ref / call / goto_script 与算术位运算辅助", "sora.cmd / ref / field_ref / call / goto_script and runtime math/bit helpers"),
-          keywords: "builtins cmd ref field_ref call goto_script is_true b2i div mod land lor lnot band bor bnot",
+          summary: t("sora.cmd / ref / call / goto_script / task.* 与算术位运算辅助", "sora.cmd / ref / call / goto_script / task.* and runtime math/bit helpers"),
+          keywords: "builtins cmd ref field_ref call goto_script task spawn all on_end run_as async event is_true b2i div mod land lor lnot band bor bnot",
           badge: D.builtins.length,
           searchItems: builtinSearchItems,
           render: renderBuiltinsPage,

@@ -223,6 +223,72 @@ end`, "Lua")}
         `,
       },
       {
+        id: "tasks",
+        title: t("闭包与任务并发（sora.task.*）", "Closures & Tasks (sora.task.*)"),
+        summary: t("用 Lua 闭包替代字符串函数名：spawn、all、on_end、run_as、async、event", "Replace string-named thread callbacks with Lua closures: spawn, all, on_end, run_as, async, event"),
+        keywords: "sora.task spawn all on_end run_as async event closure TaskHandle EndHookHandle wait stop is_running cancel thread",
+        render: () => `
+          <h1>${t("闭包与任务并发（<code>sora.task.*</code>）", "Closures & Tasks (<code>sora.task.*</code>)")}</h1>
+          <p class="doc-lead">${t(
+            "<code>sora.task.*</code> 是 Lua 脚本引擎专属的扩展接口：所有脚本线程共享同一个 Lua VM，因此可以直接把内联闭包（含完整 upvalue 捕获）派发到角色/全局脚本线程槽位、并行等待多任务、注册 LIFO 结束清理钩子、临时切换线程 <code>owner_</code>，以及安全配对 <code>async</code>/<code>event</code> 块。",
+            "<code>sora.task.*</code> is a Lua-exclusive extension layer. Because all script threads share one Lua VM, you can dispatch inline closures (with full upvalue capture) to actor/manager thread slots, join parallel tasks, register LIFO cleanup hooks, temporarily override thread <code>owner_</code>, and scope paired <code>async</code>/<code>event</code> blocks."
+          )}</p>
+          <h2>${t("核心 API 一览", "API Overview")}</h2>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>API</th><th>${t("说明", "Description")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono nowrap"><code>sora.task.spawn(chara_id, slot, fn, ...)</code></td><td>${t("在指定角色（<code>slot 0..3</code>）或全局管理器线程槽位（<code>0x10..0x1F</code>）启动闭包 <code>fn</code>，返回 ABA/UAF 安全的 <code>TaskHandle</code>（支持 <code>:wait()</code> / <code>:stop()</code> / <code>:is_running()</code>）。", "Starts closure <code>fn</code> on an actor thread slot (<code>0..3</code>) or manager slot (<code>0x10..0x1F</code>), returning an ABA/UAF-safe <code>TaskHandle</code> (<code>:wait()</code>, <code>:stop()</code>, <code>:is_running()</code>).")}</td></tr>
+              <tr><td class="mono nowrap"><code>sora.task.all(specs)</code></td><td>${t("先原子校验全部 <code>{ chara_id, slot, fn, ... }</code> 槽位（最多 16 项、禁止重复槽位与自槽位），全部有效后并行启动并依次等待完成；若任一项启动出错则自动回滚停止已启动任务。", "Atomically validates all <code>{ chara_id, slot, fn, ... }</code> specs (up to 16, no duplicate or self-slot), launches them in parallel, waits for all to finish, and rolls back started tasks on error.")}</td></tr>
+              <tr><td class="mono nowrap"><code>sora.task.on_end(fn)</code></td><td>${t("为当前线程注册同步结束清理闭包（LIFO 逆序执行，每线程上限 16 个，单个 10 万条指令预算）；正常结束、运行时报错或外部强制停止都会触发，返回可 <code>:cancel()</code> 的 <code>EndHookHandle</code>。", "Registers a synchronous cleanup closure on the current thread (LIFO order, max 16 per thread, 100k instruction budget each). Fires on normal exit, error, or forced stop; returns an <code>EndHookHandle</code> with <code>:cancel()</code>.")}</td></tr>
+              <tr><td class="mono nowrap"><code>sora.task.run_as(chara_id, fn, ...)</code></td><td>${t("临时将当前线程的 <code>owner_</code> 切换为目标角色（<code>sora.chara.NONE</code> 表示清空）并调用 <code>fn(...)</code>；无论正常返回、yield 后恢复、抛出错误还是被强停，C++ 保护栈均保证原样恢复 <code>owner_</code>。", "Temporarily switches the current thread's <code>owner_</code> to the target actor (or clears it for <code>sora.chara.NONE</code>) while running <code>fn(...)</code>; C++ guard stack restores <code>owner_</code> across yields, errors, and forced stops.")}</td></tr>
+              <tr><td class="mono nowrap"><code>sora.task.async(mode, fn, ...)</code></td><td>${t("自动配对 <code>sora.sys.begin_async(mode)</code> 与 <code>sora.sys.end_async()</code> 执行 <code>fn(...)</code>，异常时依然保证调用 <code>end_async()</code> 并原样抛出错误。", "Wraps <code>fn(...)</code> with paired <code>sora.sys.begin_async(mode)</code> and <code>sora.sys.end_async()</code>, guaranteeing cleanup even on error.")}</td></tr>
+              <tr><td class="mono nowrap"><code>sora.task.event(flags, fn, ...)</code></td><td>${t("自动配对 <code>sora.event.begin(flags)</code> 与 <code>sora.event.end_(flags)</code> 执行 <code>fn(...)</code>，异常时依然保证退出事件态。", "Wraps <code>fn(...)</code> with paired <code>sora.event.begin(flags)</code> and <code>sora.event.end_(flags)</code>, guaranteeing event cleanup on error.")}</td></tr>
+            </tbody>
+          </table>`)}
+          <h2>${t("综合示例：多角色并行演出 + 自动清理", "Complete Example: Parallel Choreography + Auto Cleanup")}</h2>
+          ${codeBlock(`function MyCutscene()
+    -- ${t("外层 event 块自动配对 begin / end_", "Scoped event block guarantees paired begin / end_")}
+    sora.task.event(0, function()
+        -- ${t("无论中途报错或被强停，都自动恢复隐藏状态", "Cleanup runs in LIFO order even on error or forced stop")}
+        local hook = sora.task.on_end(function()
+            sora.chr.reset_flags(sora.chara.ESTELLE, sora.chr_flag.HIDDEN)
+        end)
+
+        local walk_speed = 2.5
+
+        -- ${t("并行在两名角色的 1 号线程槽位执行闭包（可直接捕获局部变量）", "Run inline closures in parallel on two actors' thread slot 1")}
+        sora.task.all({
+            { sora.chara.ESTELLE, 1, function()
+                sora.chr.move_to(sora.chara.ESTELLE, 10.0, 0.0, 5.0, walk_speed)
+            end },
+            { sora.chara.JOSHUA, 1, function()
+                sora.chr.move_to(sora.chara.JOSHUA, 12.0, 0.0, 5.0, walk_speed)
+            end },
+        })
+
+        -- ${t("以约修亚作为线程 owner_ 执行一段逻辑，结束后自动还原", "Temporarily run with Joshua as thread owner_")}
+        sora.task.run_as(sora.chara.JOSHUA, function()
+            sora.chr.turn_to(sora.chara.OWNER, 180.0, 0.3)
+        end)
+
+        -- ${t("若已手动还原，可提前取消清理钩子", "Cancel cleanup hook early if no longer needed")}
+        hook:cancel()
+    end)
+end`, "Lua")}
+          <h2>${t("关键边界与安全语义", "Key Rules & Safety Semantics")}</h2>
+          <ul>
+            <li>${t("<strong>与原版按名回调命令的区别</strong>：原版引擎命令（如 <code>sora.chr.play_anime(chara, slot, \"MoveActor\")</code>、<code>sora.sys.exec_script_function</code> 等）通过 <code>#scp</code> 函数名表解析入口，因此<strong>必须传入顶层全局导出函数名</strong>（不能是 <code>local function</code>）；需要用内联闭包与局部变量捕获时，请使用 <code>sora.task.spawn</code> / <code>sora.task.all</code>。", "<strong>String-named engine commands vs. closures</strong>: Vanilla commands like <code>sora.chr.play_anime(chara, slot, \"MoveActor\")</code> resolve exported top-level global functions (never <code>local function</code>). Use <code>sora.task.spawn</code> / <code>sora.task.all</code> whenever you want inline closures and upvalues.")}</li>
+            <li>${t("<strong>ABA 与 UAF 防护</strong>：每个 <code>TaskHandle</code> 绑定目标线程唯一 ID 与运行代次（<code>runGeneration</code>）。即使目标槽位被新任务或原版 <code>#scp</code> 复用，旧句柄的 <code>:stop()</code> 绝不会误杀新任务，<code>:wait()</code> 也会立刻返回 <code>false</code>。", "<strong>ABA & UAF safety</strong>: Each <code>TaskHandle</code> tracks <code>(threadUid, runGeneration)</code>. If the slot is reused by another Lua task or vanilla <code>#scp</code>, stale handles never stop the new task and <code>:wait()</code> immediately returns <code>false</code>.")}</li>
+            <li>${t("<strong>异步工作线程（<code>disabled_</code>）与清理钩子内禁止重入</strong>：在 <code>begin_async</code> 后台工作线程或 <code>on_end</code> 钩子内调用 <code>spawn</code> / <code>all</code> / <code>run_as</code> / <code>:wait()</code> / <code>:stop()</code> 会立即 fail-closed 报错；<code>on_end</code> 钩子在脚本卸载或引擎关停时自动跳过，避免访问已分离的脚本环境。", "<strong>Fail-closed in async workers & end hooks</strong>: Calling <code>spawn</code>, <code>all</code>, <code>run_as</code>, <code>:wait()</code>, or <code>:stop()</code> inside an async worker block or <code>on_end</code> hook fails closed with an error. Script unload/shutdown skips pending <code>on_end</code> hooks to avoid accessing detached programs.")}</li>
+            <li>${t("<strong>热重载行为</strong>：闭包帧不对应具名导出函数；触发脚本热重载时，运行中的闭包帧会被安全中止（并执行 <code>on_end</code>），不会尝试按旧函数名重放。", "<strong>Hot reload</strong>: Closure frames have no exported symbol name; on hot reload they stop cleanly (running <code>on_end</code>) instead of replaying a stale function index.")}</li>
+          </ul>
+          <p>${t(
+            `全部内置签名速查见 <a href="#/enums/builtins">枚举与常量 → 核心内置 API</a>。`,
+            `Full built-in signatures are listed under <a href="#/enums/builtins">Enums & Constants → Core Built-ins</a>.`
+          )}</p>
+        `,
+      },
+      {
         id: "sandbox",
         title: t("沙箱安全与配额", "Sandbox & Quotas"),
         summary: t("裁剪的标准库、只读冻结表、内存与指令预算配额", "Stripped libraries, frozen proxies, memory caps, and instruction budgets"),
