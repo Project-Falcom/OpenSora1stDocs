@@ -19,11 +19,11 @@ SdkDocs.registerSection((lang) => {
         pages: [
           {
             id: "overview",
-            title: t("SDK 概览与架构", "Overview & Architecture"),
+            title: t("SDK 概览", "SDK Overview"),
             summary: t("OpenSora1st Lua 5.4.7 引擎定位、核心能力与最小示例", "Engine overview, capabilities, and minimal runnable script"),
             keywords: "overview architecture lua 5.4 sandbox scp mod",
             render: () => `
-              <h1>${t("SDK 概览与架构", "SDK Overview & Architecture")}</h1>
+              <h1>${t("SDK 概览", "SDK Overview")}</h1>
               <p class="doc-lead">${t(
                 `OpenSora1st 内置一套完整的 Lua 5.4.7 沙箱脚本引擎，可与原版 <code>#scp</code> 字节码脚本无缝共存、双向互调，并配套 ${D.stats.commands} 条强类型 API、${D.stats.enums} 组引擎枚举、<code>sora.id.*</code> 查表、VS Code LuaLS 智能补全与实时热重载。`,
                 `OpenSora1st embeds a sandboxed Lua 5.4.7 scripting engine that coexists seamlessly with vanilla <code>#scp</code> bytecode scripts, backed by ${D.stats.commands} typed APIs, ${D.stats.enums} engine enums, <code>sora.id.*</code> lookup tables, VS Code LuaLS completion, and live hot-reload.`
@@ -32,16 +32,15 @@ SdkDocs.registerSection((lang) => {
               ${tableWrap(`<table class="tbl">
                 <thead><tr><th>${t("模块", "Component")}</th><th>${t("能力说明", "Capability")}</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>${t("运行时引擎", "Runtime")}</strong></td><td>${t("每个脚本线程使用独立 Lua 协程，按帧与引擎状态机协作调度；原生支持 <code>sora.sys.wait</code>、动画/镜头等待与异步加载。", "Each script thread runs in its own Lua coroutine cooperatively scheduled with engine state machines, supporting frame waits and async loads.")}</td></tr>
-                  <tr><td><strong>${t("原生兼容 #scp", "Native #scp Interop")}</strong></td><td>${t("Mod 只需要写想改的单个 <code>.lua</code> 文件，其余未覆写脚本继续运行原版 <code>.dat</code>，两者之间 <code>sora.call</code>、<code>sora.goto_script</code> 与 <code>globals</code> 100% 互通。", "Override only the scripts you want in <code>.lua</code>; all untouched scripts stay on vanilla <code>.dat</code> with full <code>sora.call</code>, <code>sora.goto_script</code>, and <code>globals</code> interop.")}</td></tr>
-                  <tr><td><strong>${t("完整强类型 SDK", "Typed SDK")}</strong></td><td>${t(`内置 <a href="#/api/overview">${D.stats.groups} 个命令组 / ${D.stats.commands} 条 API</a>、<a href="#/enums/index">${D.stats.enums} 组引擎枚举</a>、<a href="#/enums/chara">${D.stats.chara} 个 <code>sora.chara</code> 常量</a> 与 <a href="#/enums/id-tables">5 张 <code>sora.id.*</code> 名称查表</a>。`, `Includes <a href="#/api/overview">${D.stats.groups} command groups / ${D.stats.commands} APIs</a>, <a href="#/enums/index">${D.stats.enums} engine enums</a>, <a href="#/enums/chara">${D.stats.chara} <code>sora.chara</code> constants</a>, and <a href="#/enums/id-tables">5 <code>sora.id.*</code> lookup tables</a>.`)}</td></tr>
-                  <tr><td><strong>${t("实时热重载", "Live Hot-Reload")}</strong></td><td>${t("游戏运行中保存 <code>.lua</code> 文件后 0.25 秒内自动重新编译并生效，无需重启游戏；ANI 动画脚本支持自动安全重启线程。", "Save any <code>.lua</code> file while playing and changes recompile within 0.25s without restarting; ANI threads safely restart automatically.")}</td></tr>
-                  <tr><td><strong>${t("安全沙箱", "Hardened Sandbox")}</strong></td><td>${t("禁用文件系统/系统命令/字节码加载，强制每帧指令预算（100 万条）与内存上限（单 VM 16 MB / 全局 64 MB），确保异常脚本不会拖垮游戏进程。", "No filesystem/OS/bytecode access; enforces per-resume instruction budgets (1,000,000) and memory caps (16 MB/VM, 64 MB total).")}</td></tr>
+                  <tr><td><strong>${t("运行时引擎", "Runtime")}</strong></td><td>${t("每个脚本线程使用独立 Lua 协程，按帧与引擎状态机协作调度；原生支持帧等待与异步加载。", "Each script thread runs in its own Lua coroutine cooperatively scheduled with engine state machines.")}</td></tr>
+                  <tr><td><strong>${t("原生兼容 #scp", "Native #scp Interop")}</strong></td><td>${t("Mod 只需要覆写想改的单个 <code>.lua</code> 文件，其余未覆写脚本继续运行原版 <code>.dat</code>，两者之间 <code>sora.call</code>、<code>sora.goto_script</code> 与 <code>globals</code> 100% 互通。", "Override only the scripts you want in <code>.lua</code>; untouched scripts stay on vanilla <code>.dat</code> with full call and global interop.")}</td></tr>
+                  <tr><td><strong>${t("完整强类型 SDK", "Typed SDK")}</strong></td><td>${t(`内置 <a href="#/api/overview">${D.stats.groups} 个命令组 / ${D.stats.commands} 条 API</a>、<a href="#/enums/index">${D.stats.enums} 组引擎枚举</a>、<a href="#/enums/chara">${D.stats.chara} 个 <code>sora.chara</code> 常量</a> 与 <a href="#/enums/id-tables">5 张 <code>sora.id.*</code> 查表</a>。`, `Includes <a href="#/api/overview">${D.stats.groups} command groups / ${D.stats.commands} APIs</a>, <a href="#/enums/index">${D.stats.enums} engine enums</a>, <a href="#/enums/chara">${D.stats.chara} <code>sora.chara</code> constants</a>, and <a href="#/enums/id-tables">5 <code>sora.id.*</code> lookup tables</a>.`)}</td></tr>
+                  <tr><td><strong>${t("实时热重载", "Live Hot-Reload")}</strong></td><td>${t("游戏运行中保存 <code>.lua</code> 文件后 0.25 秒内自动重新编译并生效，无需重启游戏。", "Save any <code>.lua</code> file while playing and changes recompile within 0.25s without restarting.")}</td></tr>
+                  <tr><td><strong>${t("安全沙箱", "Hardened Sandbox")}</strong></td><td>${t("禁用文件系统/系统命令/字节码加载，强制指令预算（100 万条/次）与内存上限（单 VM 16 MB / 全局 64 MB）。", "No filesystem/OS/bytecode access; enforces per-resume instruction budgets (1,000,000) and memory caps (16 MB/VM, 64 MB total).")}</td></tr>
                 </tbody>
               </table>`)}
               <h2>${t("最小可运行示例", "Minimal Runnable Script")}</h2>
               ${codeBlock(`-- ${t("放在 sora_ext/mods/my_mod/script_sc/scena/mp0000.lua 中", "Place in sora_ext/mods/my_mod/script_sc/scena/mp0000.lua")}
--- ${t("保存文件即可在游戏内热重载生效", "Save to hot-reload directly inside the running game")}
 function MyCustomTalk()
     sora.event.begin(sora.event_mode.TALK)
     sora.mes.talk(
@@ -58,11 +57,11 @@ end`, "Lua")}
           },
           {
             id: "setup",
-            title: t("目录结构与 Mod 配置", "Directory Layout & Mod Config"),
+            title: t("目录与 Mod 配置", "Directory & Mod Config"),
             summary: t("sora_ext/ 目录结构、config.json 与 mods.json 优先级规则", "sora_ext/ layout, config.json, and mods.json priority"),
             keywords: "setup sora_ext config.json mods.json load order mod",
             render: () => `
-              <h1>${t("目录结构与 Mod 配置", "Directory Layout & Mod Config")}</h1>
+              <h1>${t("目录与 Mod 配置", "Directory & Mod Config")}</h1>
               <p class="doc-lead">${t(
                 "所有 Lua Mod、运行时 ID 表与 IDE 类型声明均位于游戏根目录的 <code>sora_ext/</code> 下，不会覆盖原版游戏文件。",
                 "All Lua mods, runtime ID tables, and IDE annotations live under <code>sora_ext/</code> in the game directory, leaving vanilla archives untouched."
@@ -96,8 +95,8 @@ end`, "Lua")}
 }`, "JSON", false)}
               <h2><code>sora_ext/mods/mods.json</code></h2>
               <p>${t(
-                "列表靠前的 Mod 优先级更高：若 <code>my_mod</code> 与 <code>vanilla_lua</code> 同时存在同名 <code>.lua</code>，引擎优先加载靠前的 <code>my_mod</code>；未在任何 Mod 中找到 <code>.lua</code> 时自动回退到原版 <code>.dat</code>。",
-                "Earlier entries take higher priority. If both <code>my_mod</code> and <code>vanilla_lua</code> define the same <code>.lua</code> path, <code>my_mod</code> wins. Missing scripts fall back to vanilla <code>.dat</code>."
+                "列表靠前的 Mod 优先级更高；未在任何启用 Mod 中找到同名 <code>.lua</code> 时自动回退到原版 <code>.dat</code>。",
+                "Earlier entries take higher priority. Scripts absent from enabled mods automatically fall back to vanilla <code>.dat</code>."
               )}</p>
               ${codeBlock(`{
   "mods": [
@@ -106,21 +105,21 @@ end`, "Lua")}
   ]
 }`, "JSON", false)}
               ${callout("warn", t("路径安全限制", "Path Security Rules"), t(
-                "Mod 根目录和脚本相对路径禁止 <code>..</code> 越权、符号链接逃逸与非 UTF-8 字节码（<code>0x1B</code> 头）。支持 UTF-8 BOM 自动剥离；单个 <code>.lua</code> 文件上限 4 MB，<code>mods.json</code> 上限 1 MB。",
-                "Directory traversal (<code>..</code>), symlink escapes, and precompiled bytecode (<code>0x1B</code> header) are rejected. UTF-8 BOM is stripped automatically. Max file size: 4 MB per <code>.lua</code>, 1 MB for <code>mods.json</code>."
+                "禁止 <code>..</code> 越权、符号链接逃逸与预编译字节码（<code>0x1B</code> 头）。支持 UTF-8 BOM 自动剥离；单文件上限 4 MB（<code>mods.json</code> 上限 1 MB）。",
+                "Directory traversal (<code>..</code>), symlink escapes, and precompiled bytecode (<code>0x1B</code> header) are rejected. UTF-8 BOM is stripped automatically. Limits: 4 MB per <code>.lua</code>, 1 MB for <code>mods.json</code>."
               ))}
             `,
           },
           {
             id: "luals",
-            title: t("VS Code 与 LuaLS 智能补全", "VS Code & LuaLS IntelliSense"),
-            summary: t("配置 sumneko.lua 获得全部 763 条 API、84 组枚举与双语悬停文档", "Configure sumneko.lua for full 763-API & 84-enum IntelliSense"),
+            title: t("VS Code LuaLS 补全", "VS Code LuaLS Setup"),
+            summary: t("配置 sumneko.lua 获得全部 763 条 API 与 84 组枚举补全", "Configure sumneko.lua for 763 APIs and 84 enums"),
             keywords: "vscode luals luarc.json sumneko completion meta sora.meta.lua",
             render: () => `
-              <h1>${t("VS Code 与 LuaLS 智能补全", "VS Code & LuaLS IntelliSense")}</h1>
+              <h1>${t("VS Code LuaLS 补全", "VS Code LuaLS Setup")}</h1>
               <p class="doc-lead">${t(
-                "安装 VS Code 官方 <code>Lua (sumneko.lua)</code> 扩展并在 Mod 目录放入 <code>.luarc.json</code>，即可获得全部 763 条命令、84 组枚举、参数默认值与中英双语悬停说明。",
-                "Install the VS Code <code>Lua (sumneko.lua)</code> extension and add <code>.luarc.json</code> to get autocomplete, type checking, and hover docs for all 763 commands and 84 enums."
+                "安装 VS Code 官方 <code>Lua (sumneko.lua)</code> 扩展并在 Mod 目录放入 <code>.luarc.json</code>，即可获得全部 763 条命令、84 组枚举、参数默认值与中英双语悬停文档。",
+                "Install the VS Code <code>Lua (sumneko.lua)</code> extension and add <code>.luarc.json</code> for autocomplete, type checking, and bilingual hover docs."
               )}</p>
               <h2>${t("推荐配置（.luarc.json）", "Recommended .luarc.json")}</h2>
               ${codeBlock(`{
@@ -135,147 +134,147 @@ end`, "Lua")}
   "hint.paramName": "All"
 }`, "JSON", false)}
               ${callout("tip", t("切换英文悬停提示", "Switching to English Hover Docs"), t(
-                "只需将 <code>workspace.library</code> 中的 <code>../../runtime/meta/zh-CN</code> 改为 <code>../../runtime/meta/en</code> 即可获得完整英文声明。",
-                "Change <code>../../runtime/meta/zh-CN</code> to <code>../../runtime/meta/en</code> in <code>workspace.library</code> for full English type annotations."
+                "将 <code>workspace.library</code> 中的 <code>../../runtime/meta/zh-CN</code> 改为 <code>../../runtime/meta/en</code> 即可切换为完整英文声明。",
+                "Change <code>../../runtime/meta/zh-CN</code> to <code>../../runtime/meta/en</code> in <code>workspace.library</code> for English annotations."
               ))}
-              <h2>${t("为什么禁用 lowercase-global？", "Why disable lowercase-global?")}</h2>
-              <p>${t(
-                "OpenSora1st 脚本入口函数（如 <code>Init</code>、<code>Talk_01</code>、<code>TK_Estelle</code>）与原版 <code>#scp</code> 约定一致，都是挂在模块环境上的顶层函数；同时 <code>globals</code> 声明的共享变量也在当前脚本环境中读写。",
-                "Script entry functions (e.g., <code>Init</code>, <code>Talk_01</code>, <code>TK_Estelle</code>) live in the per-program script environment just like vanilla <code>#scp</code> functions."
-              )}</p>
             `,
           },
           {
             id: "hot-reload",
-            title: t("实时热更新工作流", "Live Hot-Reload Workflow"),
-            summary: t("0.25 秒轮询、安全回滚、ANI 重启与热重载限制", "0.25s polling, atomic rollback, ANI restart, and reload rules"),
+            title: t("实时热重载", "Live Hot-Reload"),
+            summary: t("0.25 秒轮询、语法错误回滚、ANI 重启与异步窗口保护", "0.25s polling, error rollback, ANI restart, and async defer"),
             keywords: "hot reload watch compile rollback ani thread restart",
             render: () => `
-              <h1>${t("实时热更新工作流", "Live Hot-Reload Workflow")}</h1>
+              <h1>${t("实时热重载", "Live Hot-Reload")}</h1>
               <p class="doc-lead">${t(
-                "在 <code>sora_ext/config.json</code> 中启用 <code>lua_hot_reload: true</code> 后，引擎每 <code>0.25</code> 秒检查已加载脚本和 <code>mods.json</code> 的时间戳变化，自动完成增量重编译。",
-                "With <code>lua_hot_reload: true</code> in <code>sora_ext/config.json</code>, the engine polls loaded scripts and <code>mods.json</code> every <code>0.25s</code> and hot-recompiles changes automatically."
+                "在 <code>sora_ext/config.json</code> 中启用 <code>lua_hot_reload: true</code> 后，引擎每 <code>0.25</code> 秒检测已加载脚本与 <code>mods.json</code> 的时间戳变化并增量重编译。",
+                "With <code>lua_hot_reload: true</code> in <code>sora_ext/config.json</code>, the engine polls loaded scripts and <code>mods.json</code> every <code>0.25s</code> and hot-recompiles changes."
               )}</p>
               <h2>${t("热重载执行语义", "Hot-Reload Behavior")}</h2>
               ${tableWrap(`<table class="tbl">
                 <thead><tr><th>${t("场景", "Scenario")}</th><th>${t("引擎行为", "Engine Behavior")}</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>${t("编辑已加载的 .lua", "Editing a loaded .lua")}</strong></td><td>${t("重新解析函数签名与全局变量表并替换字节码块；已存在的 <code>globals.*</code> 运行时数值自动保留，新增全局变量按初值追加。", "Recompiles bytecode and updates synthetic metadata; existing <code>globals.*</code> live values are preserved while new globals are appended.")}</td></tr>
-                  <tr><td><strong>${t("语法或编译错误", "Syntax / compile error")}</strong></td><td>${t("保留旧版本字节码继续运行，错误信息写入 <code>logs/sora_1str_*.log</code>，不会导致闪退。", "Previous compiled chunk stays active; error details are logged to <code>logs/sora_1str_*.log</code> without crashing.")}</td></tr>
-                  <tr><td><strong>${t("正在执行的线程", "Running threads")}</strong></td><td>${t("普通剧情/系统线程等待当前调用结束或下次进入函数时使用新代码；ANI 动画线程会自动安全停止并按新脚本重启。", "Ordinary event/system threads pick up new code on next entry; ANI threads safely stop and restart with the new chunk.")}</td></tr>
-                  <tr><td><strong>${t("修改 mods.json", "Editing mods.json")}</strong></td><td>${t("重新扫描全部启用 Mod 的优先级索引；若某脚本被移除或禁用，相关引用线程会被安全终止。", "Re-indexes enabled mods by priority; threads referencing newly unloaded Lua programs are terminated safely.")}</td></tr>
-                  <tr><td><strong>${t("异步加载窗口期", "Async-loading threads")}</strong></td><td>${t("若后台线程正在执行异步任务（<code>disabled_ == true</code>），重载会延后至下一帧待异步完成后自动重试。", "If a referencing thread is busy in an async task, reload defers and retries automatically once it finishes.")}</td></tr>
+                  <tr><td><strong>${t("编辑已加载的 .lua", "Editing a loaded .lua")}</strong></td><td>${t("重编译字节码并更新元数据；已存在的 <code>globals.*</code> 运行时数值自动保留，新增全局变量按初值追加。", "Recompiles bytecode; live <code>globals.*</code> values are preserved while new globals are appended.")}</td></tr>
+                  <tr><td><strong>${t("语法或编译错误", "Syntax / compile error")}</strong></td><td>${t("自动保留旧版本继续运行，错误写入 <code>logs/sora_1str_*.log</code>，不会导致游戏崩溃。", "Keeps the previous chunk active and logs the error to <code>logs/sora_1str_*.log</code> without crashing.")}</td></tr>
+                  <tr><td><strong>${t("正在执行的线程", "Running threads")}</strong></td><td>${t("普通剧情/系统线程在下次进入函数时使用新代码；ANI 动画线程自动安全停止并按新脚本重启。", "Event/system threads use new code on next entry; ANI threads safely stop and restart.")}</td></tr>
+                  <tr><td><strong>${t("修改 mods.json", "Editing mods.json")}</strong></td><td>${t("重新扫描全部启用 Mod 优先级；若某脚本被卸载或禁用，引用它的线程会被安全终止。", "Re-indexes enabled mods; threads referencing removed Lua programs are terminated safely.")}</td></tr>
+                  <tr><td><strong>${t("异步加载窗口期", "Async-loading threads")}</strong></td><td>${t("若后台线程正在执行异步任务（<code>disabled_ == true</code>），重载延后至异步完成后自动重试。", "Defers reload while any referencing thread is busy asynchronously, retrying automatically once done.")}</td></tr>
                 </tbody>
               </table>`)}
-              ${callout("note", t("查看重载结果", "Verifying Reloads"), t(
-                "每次热重载都会在 <code>logs/sora_1str_*.log</code> 打印 <code>[LuaHotReload]</code> 与 <code>[LuaProgram]</code> 日志，写 Mod 时建议用 <code>Get-Content -Wait</code> 或 <code>tail -f</code> 实时挂着看日志。",
-                "Every reload logs under <code>[LuaHotReload]</code> and <code>[LuaProgram]</code> in <code>logs/sora_1str_*.log</code>. Tail the log file while iterating."
-              ))}
             `,
           },
         ],
       },
 
       /* ================================================================= */
-      /* 2. Runtime Model                                                  */
+      /* 2. Runtime & Data                                                 */
       /* ================================================================= */
       {
-        title: t("运行时机制", "Runtime Model"),
+        title: t("运行时与数据", "Runtime & Data"),
         pages: [
           {
             id: "execution",
-            title: t("协程执行与线程槽", "Coroutines & Thread Slots"),
-            summary: t("引擎脚本线程如何映射为 Lua 协程、帧让出与多槽并发", "How engine script threads map to Lua coroutines, yields, and slots"),
+            title: t("协程与线程槽", "Coroutines & Thread Slots"),
+            summary: t("引擎脚本线程如何映射为 Lua 协程、帧让出与多槽并发", "How script threads map to Lua coroutines, yields, and concurrent slots"),
             keywords: "coroutine thread slot yield resume wait async frames",
             render: () => `
-              <h1>${t("协程执行与线程槽", "Coroutines & Thread Slots")}</h1>
+              <h1>${t("协程与线程槽", "Coroutines & Thread Slots")}</h1>
               <p class="doc-lead">${t(
-                "OpenSora1st 复用原版 <code>fdk::script::Thread</code> 调度器：每个活跃脚本线程在共享或独立 Lua VM 上创建一个协程（<code>lua_newthread</code>），遇到等待类命令时通过 <code>lua_yieldk</code> 让出控制权。",
-                "OpenSora1st reuses the native <code>fdk::script::Thread</code> scheduler: each active script thread owns a Lua coroutine that yields via <code>lua_yieldk</code> whenever a command waits across frames."
+                "OpenSora1st 复用原版 <code>fdk::script::Thread</code> 调度器：每个活跃脚本线程在 Lua VM 上拥有独立协程（<code>lua_newthread</code>），遇到等待类命令时通过 <code>lua_yieldk</code> 让出控制权。",
+                "OpenSora1st reuses <code>fdk::script::Thread</code>: each active script thread owns a Lua coroutine that yields via <code>lua_yieldk</code> on multi-frame commands."
               )}</p>
               <h2>${t("同步命令 vs 跨帧等待命令", "Immediate vs. Yielding Commands")}</h2>
               <ul>
-                <li>${t("<strong>同步命令</strong>：例如 <code>sora.sys.flag</code>、<code>sora.chr.set_pos</code>、<code>sora.item.add</code>，在当前帧内立刻完成并返回结果，不发生协程切换。", "<strong>Immediate commands</strong> (e.g., <code>sora.sys.flag</code>, <code>sora.chr.set_pos</code>, <code>sora.item.add</code>) complete in the current frame without yielding.")}</li>
-                <li>${t("<strong>等待类命令</strong>：例如 <code>sora.sys.wait</code>、<code>sora.mes.wait_prompt</code>、<code>sora.menu.wait</code>、<code>sora.camera.wait</code>，协程自动让出，待引擎条件满足后在后续帧恢复执行。", "<strong>Yielding commands</strong> (e.g., <code>sora.sys.wait</code>, <code>sora.mes.wait_prompt</code>, <code>sora.menu.wait</code>, <code>sora.camera.wait</code>) suspend the coroutine and resume on the frame the engine completes.")}</li>
+                <li>${t("<strong>同步命令</strong>（如 <code>sora.sys.flag</code>、<code>sora.chr.set_pos</code>、<code>sora.item.add</code>）：在当前帧内立刻完成，不发生协程挂起。", "<strong>Immediate commands</strong> (e.g., <code>sora.sys.flag</code>, <code>sora.chr.set_pos</code>, <code>sora.item.add</code>) complete within the current frame.")}</li>
+                <li>${t("<strong>等待类命令</strong>（如 <code>sora.sys.wait</code>、<code>sora.mes.wait_prompt</code>、<code>sora.menu.wait</code>、<code>sora.camera.wait</code>）：自动挂起协程，待引擎条件满足后在后续帧恢复。", "<strong>Yielding commands</strong> (e.g., <code>sora.sys.wait</code>, <code>sora.mes.wait_prompt</code>, <code>sora.menu.wait</code>, <code>sora.camera.wait</code>) suspend and resume when the engine finishes.")}</li>
               </ul>
-              <h2>${t("多槽并发（线程槽）", "Concurrent Thread Slots")}</h2>
-              <p>${t(
-                "角色脚本支持在不同槽位并行运行多个函数（例如槽位 1 播放镜头运镜、槽位 2 播放角色动作，主线程等待两者完成）：",
-                "Actor scripts can run functions concurrently across thread slots (e.g. slot 1 for motion, slot 2 for camera) and join them:"
-              )}</p>
-              ${codeBlock(`-- ${t("在角色槽位 1 上并行启动 MoveActor，主线程同时等待其结束", "Run MoveActor on slot 1 while main thread coordinates")}
+              <h2>${t("多槽并发", "Concurrent Thread Slots")}</h2>
+              ${codeBlock(`-- ${t("在角色槽位 1 上并行启动 MoveActor，主线程等待其结束", "Run MoveActor on slot 1 while main thread waits")}
 sora.chr.play_anime(sora.chara.ESTELLE, 1, "MoveActor")
 sora.sys.wait(0.2)
 sora.sys.wait_terminate(sora.chara.ESTELLE, 1)`, "Lua")}
               ${callout("warn", t("轮询循环必须让出帧", "Polling Loops Must Yield"), t(
-                "单次恢复执行的指令预算上限为 <code>1,000,000</code> 条。任何 <code>while true do ... end</code> 轮询循环都必须包含 <code>sora.sys.wait(0.0)</code> 或 <code>sora.sys.wait_f(1)</code>，否则会触发预算中止。",
-                "Each resume has a hard budget of <code>1,000,000</code> VM instructions. Any polling loop must call <code>sora.sys.wait(0.0)</code> or <code>sora.sys.wait_f(1)</code> each iteration."
+                "单次恢复指令预算上限为 <code>1,000,000</code> 条。任何 <code>while true</code> 循环必须包含 <code>sora.sys.wait(0.0)</code> 或 <code>sora.sys.wait_f(1)</code>。",
+                "Each resume has a hard cap of <code>1,000,000</code> instructions. Polling loops must call <code>sora.sys.wait(0.0)</code> or <code>sora.sys.wait_f(1)</code>."
               ))}
             `,
           },
           {
-            id: "globals-types",
-            title: t("全局变量与 #scp 类型映射", "Globals & #scp Type Mapping"),
-            summary: t("globals.* 持久化同步、30-bit 整数/浮点与默认参数发现规则", "globals.* sync, 30-bit int/float encoding, and default param discovery"),
-            keywords: "globals types integer float string sora.float default params scp",
+            id: "globals",
+            title: t("全局变量（globals.*）", "Program Globals (globals.*)"),
+            summary: t("通过 globals.* 读写原生 #scp 全局槽位与热重载值保留", "Reading/writing native #scp program globals via globals.*"),
+            keywords: "globals program global slot persistence hot reload",
             render: () => `
-              <h1>${t("全局变量与 #scp 类型映射", "Globals & #scp Type Mapping")}</h1>
+              <h1>${t("全局变量（globals.*）", "Program Globals (globals.*)")}</h1>
               <p class="doc-lead">${t(
-                "Lua 脚本通过 <code>globals.名称</code> 读写所属 <code>Program</code> 的原生 <code>#scp</code> 全局变量槽；加载脚本时引擎会通过发现模式自动构造与原版 <code>.dat</code> 等价的符号表与默认参数表。",
-                "Lua scripts read and write native <code>#scp</code> program globals via <code>globals.name</code>. At load time, discovery mode extracts the synthetic global table and function default values."
+                "每个脚本程序（<code>fdk::script::Program</code>）拥有独立的全局槽数组。Lua 通过 <code>globals.名称</code> 直接读写这些原生槽位，并能与原版 <code>#scp</code> 共享同一份数据。",
+                "Each script program owns a native <code>#scp</code> global slot array. Lua reads and writes these slots via <code>globals.name</code> with full <code>#scp</code> compatibility."
               )}</p>
-              <h2>${t("数值与类型映射", "Value & Type Mapping")}</h2>
+              <h2>${t("声明与读写", "Declaring & Using Globals")}</h2>
+              ${codeBlock(`-- ${t("在文件顶层初始化 globals.*，引擎会在加载发现阶段分配 #scp 槽位", "Initialize globals.* at top level so discovery allocates #scp slots")}
+globals.talk_count = 0
+globals.last_speaker = ""
+
+function Talk_01()
+    globals.talk_count = globals.talk_count + 1
+    globals.last_speaker = "Estelle"
+end`, "Lua")}
+              ${callout("note", t("与热重载的配合", "Behavior During Hot-Reload"), t(
+                "热重载同一个脚本时，已声明的 <code>globals.*</code> 会保留当前游戏中的实时数值，新增加的全局变量会按新初值追加到槽位表末尾。",
+                "During hot-reload, existing <code>globals.*</code> preserve their live runtime values while newly declared globals are appended with their initializers."
+              ))}
+            `,
+          },
+          {
+            id: "types",
+            title: t("数据类型与 #scp 映射", "Types & #scp Encoding"),
+            summary: t("30-bit 整数/浮点编码、sora.float、字符串池与默认参数识别", "30-bit int/float encoding, sora.float, StringPool, and default param guards"),
+            keywords: "types integer float string sora.float default params scp",
+            render: () => `
+              <h1>${t("数据类型与 #scp 映射", "Types & #scp Encoding")}</h1>
+              <p class="doc-lead">${t(
+                "Lua 5.4 值在跨桥传入 C++ 命令或写入 <code>globals.*</code> 时会按原版 <code>#scp</code> 32 位标记值格式编码。",
+                "Lua 5.4 values are encoded into native 32-bit tagged <code>#scp</code> values whenever crossing into C++ commands or <code>globals.*</code>."
+              )}</p>
+              <h2>${t("类型映射表", "Value Mapping")}</h2>
               ${tableWrap(`<table class="tbl">
-                <thead><tr><th>Lua</th><th>#scp</th><th>${t("注意事项", "Notes")}</th></tr></thead>
+                <thead><tr><th>Lua</th><th>#scp</th><th>${t("说明", "Notes")}</th></tr></thead>
                 <tbody>
-                  <tr><td><code>integer</code></td><td><code>Int</code> (30-bit signed)</td><td>${t("原版 <code>#scp</code> 整数为 30 位有符号整数（高 2 位作类型标签）。", "Native <code>#scp</code> integers are 30-bit signed (top 2 bits store the type tag).")}</td></tr>
-                  <tr><td><code>number</code> / <code>sora.float(x)</code></td><td><code>Float</code> (30-bit float)</td><td>${t("当接口需要显式区分 <code>Float(1.0)</code> 与 <code>Int(1)</code> 时，使用 <code>sora.float(1.0)</code>（或写 <code>1.0</code> 浮点字面量）。", "Use <code>sora.float(1.0)</code> or a float literal <code>1.0</code> when an API distinguishes float from integer.")}</td></tr>
-                  <tr><td><code>boolean</code></td><td><code>Int(1 / 0)</code></td><td>${t("传给命令时 <code>true</code>→<code>1</code>、<code>false</code>→<code>0</code>。", "Encoded as <code>1</code> / <code>0</code> across the bridge.")}</td></tr>
-                  <tr><td><code>string</code></td><td>${t("字符串池偏移 / 驻留串", "String pool / interned string")}</td><td>${t("写入 <code>globals.*</code> 的字符串自动驻留到全局只增不减的 StringPool。", "Strings written to <code>globals.*</code> are interned in the runtime StringPool.")}</td></tr>
-                  <tr><td><code>nil</code></td><td><code>Int(0)</code></td><td>${t("读取未初始化全局槽返回 <code>0</code>。", "Uninitialized global slots default to <code>0</code>.")}</td></tr>
+                  <tr><td><code>integer</code></td><td><code>Int</code> (30-bit signed)</td><td>${t("原版 <code>#scp</code> 整数为 30 位有符号整数（高 2 位作类型标签）。", "30-bit signed integer (top 2 bits store the type tag).")}</td></tr>
+                  <tr><td><code>number</code> / <code>sora.float(x)</code></td><td><code>Float</code> (30-bit float)</td><td>${t("当接口需要显式区分 <code>Float(1.0)</code> 与 <code>Int(1)</code> 时，写浮点字面量 <code>1.0</code> 或 <code>sora.float(1.0)</code>。", "Use float literals <code>1.0</code> or <code>sora.float(1.0)</code> when an API distinguishes float from int.")}</td></tr>
+                  <tr><td><code>boolean</code></td><td><code>Int(1 / 0)</code></td><td>${t("<code>true</code>→<code>1</code>，<code>false</code>→<code>0</code>。", "Encoded as <code>1</code> / <code>0</code>.")}</td></tr>
+                  <tr><td><code>string</code></td><td>${t("字符串池 / 驻留串", "StringPool / interned")}</td><td>${t("长生命周期字符串自动驻留到全局 <code>StringPool</code>。", "Persistent strings are interned in the runtime <code>StringPool</code>.")}</td></tr>
+                  <tr><td><code>nil</code></td><td><code>Int(0)</code></td><td>${t("未初始化槽位读出为 <code>0</code>。", "Uninitialized slots read back as <code>0</code>.")}</td></tr>
                 </tbody>
               </table>`)}
-              <h2>${t("声明全局变量与默认参数", "Declaring Globals & Default Parameters")}</h2>
-              ${codeBlock(`-- ${t("在文件顶层初始化 globals.*，引擎会在编译发现阶段为其分配 #scp 槽位", "Initialize globals.* at top level so discovery allocates #scp slots")}
-globals.talk_count = 0
-globals.last_label = ""
-
--- ${t("标准默认参数写法：引擎会识别 if x == nil then x = 常量 end 并生成 #scp 默认参数表", "Standard default parameter guard recognized by #scp synthetic header builder")}
+              <h2>${t("函数默认参数声明", "Function Default Parameters")}</h2>
+              ${codeBlock(`-- ${t("引擎识别紧邻函数头的 if param == nil then param = 常量 end 生成 #scp 默认参数表", "Leading if param == nil then param = literal end guards populate #scp defaults")}
 function Greet(actor, times)
     if actor == nil then actor = sora.chara.OWNER end
     if times == nil then times = 1 end
-    globals.talk_count = globals.talk_count + times
+    print(actor, times)
 end`, "Lua")}
-              ${callout("tip", t("默认参数守卫识别规则", "Default Parameter Guard Rule"), t(
-                "仅紧邻函数头的 <code>if param == nil then param = 常量 end</code>（且右侧为整数/十六进制整数/浮点/布尔/字符串常量）会被识别为 <code>#scp</code> 默认参数；赋值目标不是参数本身（如 <code>globals.flag = 1</code>）不会被误判。",
-                "Only leading <code>if param == nil then param = literal end</code> guards where the LHS matches the parameter name are extracted as <code>#scp</code> defaults."
-              ))}
             `,
           },
           {
             id: "varout",
-            title: t("sora.ref 与 varout 回写参数", "sora.ref & varout Parameters"),
-            summary: t("如何在 Lua 中接收引擎命令通过栈偏移回写的多个输出值", "Receiving out-parameters written back by engine commands"),
+            title: t("varout 回写（sora.ref）", "varout Refs (sora.ref)"),
+            summary: t("使用 sora.ref 与 sora.field_ref 接收命令回写的多个输出值", "Receiving out-parameters via sora.ref and sora.field_ref"),
             keywords: "varout sora.ref sora.field_ref out param reference get_joint_pos",
             render: () => `
-              <h1><code>sora.ref</code> ${t("与 varout 回写参数", "& varout Parameters")}</h1>
+              <h1><code>varout</code> ${t("回写（sora.ref）", "Refs (sora.ref)")}</h1>
               <p class="doc-lead">${t(
-                "在原版 <code>#scp</code> 中，部分引擎命令（如 <code>sora.chr.get_joint_pos</code>）通过“传入栈槽偏移”把多个结果写回调用方变量。Lua 无法直接按引用传普通局部变量，因此 SDK 提供 <code>sora.ref</code> 与 <code>sora.field_ref</code> 两种引用对象。",
-                "Several engine commands write multiple output values back through stack-slot offsets (<code>varout</code>). Since Lua locals are passed by value, the SDK provides <code>sora.ref</code> and <code>sora.field_ref</code>."
+                "部分引擎命令（如 <code>sora.chr.get_joint_pos</code>）通过栈槽偏移把结果写回调用方。Lua 局部变量按值传递，因此 SDK 提供 <code>sora.ref</code> 与 <code>sora.field_ref</code> 两种引用包装。",
+                "Some commands write multiple output values back through stack-slot offsets (<code>varout</code>). Use <code>sora.ref</code> or <code>sora.field_ref</code> to receive them in Lua."
               )}</p>
-              <h2>${t("基础用法：sora.ref(初值)", "Basic Usage: sora.ref(initial)")}</h2>
-              ${codeBlock(`-- ${t("读取玩家关节世界坐标", "Read a character's joint world position")}
-local x = sora.ref(0.0)
+              <h2><code>sora.ref(initial)</code></h2>
+              ${codeBlock(`local x = sora.ref(0.0)
 local y = sora.ref(0.0)
 local z = sora.ref(0.0)
 
 sora.chr.get_joint_pos(sora.chara.PLAYER, "head", x, y, z)
 print("head pos:", x.v, y.v, z.v)`, "Lua")}
-              <h2>${t("直接回写表字段：sora.field_ref(table, key)", "Writing Back to a Table Field: sora.field_ref")}</h2>
-              <p>${t(
-                "若希望命令直接把输出写入 <code>globals</code> 或某个 Lua 表的指定字段，可使用 <code>sora.field_ref(tbl, key)</code>：",
-                "To let a command write directly into <code>globals</code> or any Lua table field, use <code>sora.field_ref(tbl, key)</code>:"
-              )}</p>
+              <h2><code>sora.field_ref(table, key)</code></h2>
               ${codeBlock(`local pos = { x = 0.0, y = 0.0, z = 0.0 }
 sora.chr.get_joint_pos(
     sora.chara.PLAYER,
@@ -285,72 +284,94 @@ sora.chr.get_joint_pos(
     sora.field_ref(pos, "z")
 )
 print(pos.x, pos.y, pos.z)`, "Lua")}
-              ${callout("warn", t("常见错误", "Common Pitfall"), t(
-                "在 API 文档中标有 <code>sora.ref / field_ref</code> 徽章的参数必须传入引用对象；直接传普通数字或字符串会抛出 <code>expected sora.ref</code> 运行时错误。",
-                "Parameters tagged with <code>sora.ref / field_ref</code> in the API reference require a reference object; passing a plain number throws a runtime error."
+              ${callout("warn", t("类型校验", "Type Check"), t(
+                "API 文档中标有 <code>sora.ref / field_ref</code> 的参数必须传引用对象，传普通数字会抛出 <code>expected sora.ref</code>。",
+                "Parameters tagged <code>sora.ref / field_ref</code> require a reference object; plain numbers raise a runtime error."
               ))}
+            `,
+          },
+          {
+            id: "id-lookup",
+            title: t("sora.id.* 名称查表", "sora.id.* Lookup Tables"),
+            summary: t("item / skill / quest / bgm / se 五张只读名称反查表用法与隔离机制", "Using frozen item/skill/quest/bgm/se lookup tables"),
+            keywords: "sora.id item skill quest bgm se lookup table readonly proxy",
+            render: () => `
+              <h1><code>sora.id.*</code> ${t("名称查表", "Lookup Tables")}</h1>
+              <p class="doc-lead">${t(
+                "为了避免在脚本中硬编码道具、战技、委托、BGM、SE 的数字编号，引擎在创建 Lua VM 时会从 <code>sora_ext/runtime/id/*.lua</code> 加载 5 张查表并冻结为只读 proxy。",
+                "To avoid hardcoding numeric IDs for items, skills, quests, BGM, and SE, the engine loads 5 lookup tables from <code>sora_ext/runtime/id/*.lua</code> and freezes them as read-only proxies."
+              )}</p>
+              <h2>${t("5 张运行时查表", "The 5 Runtime Tables")}</h2>
+              ${tableWrap(`<table class="tbl">
+                <thead><tr><th>${t("表名", "Table")}</th><th>${t("数据文件", "File")}</th><th>${t("适用场景", "Used With")}</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono"><code>sora.id.item</code></td><td class="mono"><code>runtime/id/item.lua</code></td><td><code>sora.item.*</code></td></tr>
+                  <tr><td class="mono"><code>sora.id.skill</code></td><td class="mono"><code>runtime/id/skill.lua</code></td><td><code>sora.btl.*</code></td></tr>
+                  <tr><td class="mono"><code>sora.id.quest</code></td><td class="mono"><code>runtime/id/quest.lua</code></td><td><code>sora.quest.*</code></td></tr>
+                  <tr><td class="mono"><code>sora.id.bgm</code></td><td class="mono"><code>runtime/id/bgm.lua</code></td><td><code>sora.sound.play_bgm</code></td></tr>
+                  <tr><td class="mono"><code>sora.id.se</code></td><td class="mono"><code>runtime/id/se.lua</code></td><td><code>sora.sound.play_se*</code></td></tr>
+                </tbody>
+              </table>`)}
+              ${codeBlock(`-- ${t("配合 or 兜底，键不存在时依然安全", "Use 'or' fallback for defensive lookups")}
+local heal_id = sora.id.item["回复药"] or 100
+local bgm_id = sora.id.bgm["ed6_001"] or 1`, "Lua")}
+              <p>${t(
+                `完整说明与沙箱冻结规则见 <a href="#/enums/id-tables">枚举与常量 → <code>sora.id.*</code></a>。`,
+                `See full details and freezing semantics at <a href="#/enums/id-tables">Enums & Constants → <code>sora.id.*</code></a>.`
+              )}</p>
             `,
           },
           {
             id: "cross-call",
-            title: t("跨脚本调用与混合执行", "Cross-Script Calls & Interop"),
+            title: t("跨脚本调用", "Cross-Script Calls"),
             summary: t("sora.call / sora.call_return / sora.goto_script 与 #scp 双向互调", "sora.call, sora.call_return, sora.goto_script, and #scp interop"),
             keywords: "call call_return goto_script cross script interop common dat",
             render: () => `
-              <h1>${t("跨脚本调用与混合执行", "Cross-Script Calls & Interop")}</h1>
+              <h1>${t("跨脚本调用", "Cross-Script Calls")}</h1>
               <p class="doc-lead">${t(
-                "Lua 脚本与原版 <code>#scp</code> 字节码共享同一调用栈与程序注册表，支持 Lua → Lua、Lua → #scp、#scp → Lua 任意组合调用。",
-                "Lua and vanilla <code>#scp</code> bytecode share the same call stack and program registry, enabling Lua → Lua, Lua → #scp, and #scp → Lua calls seamlessly."
+                "Lua 脚本与原版 <code>#scp</code> 字节码共享同一调用栈，支持 Lua → Lua、Lua → #scp、#scp → Lua 任意组合调用。",
+                "Lua and vanilla <code>#scp</code> bytecode share the same call stack, supporting Lua → Lua, Lua → #scp, and #scp → Lua calls seamlessly."
               )}</p>
-              <h2>${t("三种跨脚本调用原语", "Three Cross-Script Primitives")}</h2>
               ${tableWrap(`<table class="tbl">
                 <thead><tr><th>API</th><th>${t("语义", "Semantics")}</th></tr></thead>
                 <tbody>
-                  <tr><td class="mono nowrap"><code>sora.call(script, fn, ...)</code></td><td>${t("调用目标脚本（如 <code>\"common\"</code> 或 <code>\"system\"</code>）中的函数并等待其返回，不接收返回值。", "Calls a function in another loaded script (Lua or <code>#scp</code>) and waits for completion.")}</td></tr>
-                  <tr><td class="mono nowrap"><code>sora.call_return(script, fn, ...)</code></td><td>${t("与 <code>sora.call</code> 相同，但返回目标函数的返回值（支持 Lua 与 <code>#scp</code> 返回值）。", "Same as <code>sora.call</code>, returning the callee's result value.")}</td></tr>
-                  <tr><td class="mono nowrap"><code>sora.goto_script(script, fn, ...)</code></td><td>${t("尾调用跳转到目标脚本函数，替换当前调用帧（常用于原版脚本的链式分发）。", "Tail-jumps into the target script function, replacing the current frame.")}</td></tr>
+                  <tr><td class="mono nowrap"><code>sora.call(script, fn, ...)</code></td><td>${t("同步调用另一个已加载脚本中的函数并等待返回。", "Calls a function in another loaded script and waits for completion.")}</td></tr>
+                  <tr><td class="mono nowrap"><code>sora.call_return(script, fn, ...)</code></td><td>${t("调用并返回目标函数的返回值。", "Calls and returns the callee's result value.")}</td></tr>
+                  <tr><td class="mono nowrap"><code>sora.goto_script(script, fn, ...)</code></td><td>${t("尾调用跳转，替换当前调用帧。", "Tail-jumps into the target function, replacing the current frame.")}</td></tr>
                 </tbody>
               </table>`)}
-              ${codeBlock(`-- ${t("调用原版 common 脚本中的公共函数（即使 common 仍是 .dat）", "Call a vanilla common script function even while common stays .dat")}
-sora.call("common", "EV_CommonFadeIn")
+              ${codeBlock(`sora.call("common", "EV_CommonFadeIn")
 
--- ${t("调用带返回值的跨脚本辅助函数", "Call a cross-script helper and read its return value")}
 local ok = sora.call_return("common", "CheckPartyCondition", sora.chara.ESTELLE)
 if ok ~= 0 then
     sora.goto_script("scena/t0000", "AfterCheck")
 end`, "Lua")}
-              ${callout("note", t("脚本名解析", "Script Name Resolution"), t(
-                "目标脚本必须已由游戏加载到 <code>ScriptManager</code> 中（例如 <code>common</code>、当前地图脚本、或角色自带脚本）；未加载的脚本名会记录警告并安全返回。",
-                "The target script must already be loaded in <code>ScriptManager</code> (e.g., <code>common</code> or the active map/actor script)."
-              ))}
             `,
           },
           {
             id: "sandbox",
-            title: t("沙箱安全与资源配额", "Sandbox Security & Quotas"),
-            summary: t("裁剪的标准库、只读冻结表、内存与指令预算配额明细", "Stripped libraries, frozen proxies, memory caps, and instruction budgets"),
+            title: t("沙箱安全与配额", "Sandbox & Quotas"),
+            summary: t("裁剪的标准库、只读冻结表、内存与指令预算配额", "Stripped libraries, frozen proxies, memory caps, and instruction budgets"),
             keywords: "sandbox security quota memory oom instruction budget readonly proxy",
             render: () => `
-              <h1>${t("沙箱安全与资源配额", "Sandbox Security & Quotas")}</h1>
+              <h1>${t("沙箱安全与配额", "Sandbox & Quotas")}</h1>
               <p class="doc-lead">${t(
-                "Lua 5.4.7 运行时在 C++ 层与 <code>third_party/patches/lua54-security.patch</code> 双重加固，防止恶意或失控 Mod 访问宿主机、耗尽内存或卡死主线程。",
-                "The Lua 5.4.7 runtime is hardened in both C++ and <code>lua54-security.patch</code> to prevent host access, memory exhaustion, and main-thread freezes."
+                "Lua 5.4.7 运行时在 C++ 层与 <code>lua54-security.patch</code> 双重加固，防止失控或恶意 Mod 访问宿主机、耗尽内存或卡死游戏线程。",
+                "The Lua 5.4.7 runtime is hardened in both C++ and <code>lua54-security.patch</code> to prevent host access, memory exhaustion, and hangs."
               )}</p>
-              <h2>${t("硬性资源配额（实测 C++ 常量）", "Hard Resource Quotas (C++ Constants)")}</h2>
               ${tableWrap(`<table class="tbl">
                 <thead><tr><th>${t("限制项", "Quota")}</th><th>${t("阈值", "Limit")}</th><th>${t("触发后果", "On Violation")}</th></tr></thead>
                 <tbody>
-                  <tr><td>${t("单 VM 内存上限", "Per-VM memory cap")}</td><td class="mono">16 MB</td><td>${t("分配返回 <code>nullptr</code>，当前线程安全中止并回收 GC。", "Allocator returns <code>nullptr</code>; script aborts safely and runs GC.")}</td></tr>
-                  <tr><td>${t("全局 Lua 总内存上限", "Global Lua memory cap")}</td><td class="mono">64 MB</td><td>${t("跨全部 VM 原子计数，防止多脚本叠加撑爆内存。", "Atomic cap across all VMs prevents cumulative OOM.")}</td></tr>
-                  <tr><td>${t("单次恢复指令预算", "Per-resume instruction budget")}</td><td class="mono">1,000,000</td><td>${t("Lua count hook 中止当前脚本，避免死循环卡死游戏。", "Count hook aborts the script to prevent infinite-loop hangs.")}</td></tr>
-                  <tr><td>${t("调用深度 / C 栈深度", "Call / proxy nesting cap")}</td><td class="mono">32 (${t("proxy 冻结", "proxy freeze")})</td><td>${t("防止循环表或超深嵌套触发 C++ 栈溢出。", "Prevents cyclic tables from overflowing the C++ stack.")}</td></tr>
-                  <tr><td>${t("单文件源码大小", "Max script file size")}</td><td class="mono">4 MB</td><td>${t("拒绝加载并记错误日志。", "Rejected before compilation with an error log.")}</td></tr>
+                  <tr><td>${t("单 VM 内存上限", "Per-VM memory cap")}</td><td class="mono">16 MB</td><td>${t("分配返回 <code>nullptr</code>，脚本安全中止并触发 GC。", "Returns <code>nullptr</code>; script aborts safely and runs GC.")}</td></tr>
+                  <tr><td>${t("全局 Lua 总内存上限", "Global Lua memory cap")}</td><td class="mono">64 MB</td><td>${t("跨全部 VM 原子计数，防止叠加 OOM。", "Atomic cap across all VMs.")}</td></tr>
+                  <tr><td>${t("单次恢复指令预算", "Per-resume budget")}</td><td class="mono">1,000,000</td><td>${t("Lua count hook 中止当前脚本。", "Count hook aborts infinite loops.")}</td></tr>
+                  <tr><td>${t("只读 proxy 嵌套上限", "Proxy nesting cap")}</td><td class="mono">32</td><td>${t("拦截循环表/超深表，防止 C++ 栈溢出。", "Rejects cyclic or excessively deep tables.")}</td></tr>
+                  <tr><td>${t("单文件源码上限", "Max script size")}</td><td class="mono">4 MB</td><td>${t("加载前拒绝并记日志。", "Rejected before compilation.")}</td></tr>
                 </tbody>
               </table>`)}
-              <h2>${t("禁用与只读对象", "Blocked & Read-Only Objects")}</h2>
               <ul>
-                <li>${t("<strong>完全移除</strong>：<code>io</code>、<code>os</code>、<code>package</code>、<code>require</code>、<code>dofile</code>、<code>loadfile</code>、<code>load</code>、<code>debug</code>、<code>string.dump</code>、<code>string.pack</code>/<code>unpack</code>。", "<strong>Removed</strong>: <code>io</code>, <code>os</code>, <code>package</code>, <code>require</code>, <code>dofile</code>, <code>loadfile</code>, <code>load</code>, <code>debug</code>, <code>string.dump</code>, <code>string.pack</code>/<code>unpack</code>.")}</li>
-                <li>${t("<strong>只读冻结</strong>：<code>sora.*</code>、<code>sora.id.*</code>、<code>math</code>、<code>string</code>、<code>table</code>、<code>utf8</code> 全部由不可变 userdata proxy 包装，且隐藏 <code>__metatable</code>，任何写入尝试都会抛出只读错误。", "<strong>Frozen read-only</strong>: <code>sora.*</code>, <code>sora.id.*</code>, <code>math</code>, <code>string</code>, <code>table</code>, and <code>utf8</code> are wrapped in immutable userdata proxies with protected metatables.")}</li>
+                <li>${t("<strong>已移除</strong>：<code>io</code>、<code>os</code>、<code>package</code>、<code>require</code>、<code>dofile</code>、<code>loadfile</code>、<code>load</code>、<code>debug</code>、<code>string.dump</code>、<code>string.pack</code>/<code>unpack</code>。", "<strong>Removed</strong>: <code>io</code>, <code>os</code>, <code>package</code>, <code>require</code>, <code>dofile</code>, <code>loadfile</code>, <code>load</code>, <code>debug</code>, <code>string.dump</code>, <code>string.pack</code>/<code>unpack</code>.")}</li>
+                <li>${t("<strong>只读冻结</strong>：<code>sora.*</code>、<code>sora.id.*</code>、<code>math</code>、<code>string</code>、<code>table</code>、<code>utf8</code> 全部不可写且隐藏元表。", "<strong>Frozen</strong>: <code>sora.*</code>, <code>sora.id.*</code>, <code>math</code>, <code>string</code>, <code>table</code>, and <code>utf8</code> are immutable proxies.")}</li>
               </ul>
             `,
           },
@@ -365,49 +386,41 @@ end`, "Lua")}
         pages: [
           {
             id: "events",
-            title: t("剧情事件与跳过控制", "Events & Skip Control"),
-            summary: t("sora.event.begin / end_、事件模式枚举与跳过开关", "sora.event.begin / end_, event_mode enum, and skip control"),
+            title: t("剧情事件", "Story Events"),
+            summary: t("sora.event.begin / end_、事件模式与跳过控制", "sora.event.begin / end_, event_mode enum, and skip control"),
             keywords: "event begin end_ skip_enable event_mode talk cutscene",
             render: () => `
-              <h1>${t("剧情事件与跳过控制", "Events & Skip Control")}</h1>
+              <h1>${t("剧情事件", "Story Events")}</h1>
               <p class="doc-lead">${t(
-                "所有需要锁定玩家操作、接管镜头或演出流程的剧情脚本都必须成对调用 <code>sora.event.begin</code> 与 <code>sora.event.end_</code>。",
-                "Every cutscene or dialogue sequence that locks player input must pair <code>sora.event.begin</code> with <code>sora.event.end_</code>."
-              )}</p>
-              <h2>${t("事件模式（sora.event_mode）", "Event Modes (sora.event_mode)")}</h2>
-              <p>${t(
-                `常用模式见 <a href="${enumHref("event_mode")}"><code>sora.event_mode</code></a>：普通 NPC 交互用 <code>TALK</code> / <code>TALK_CAMERA</code>，完整过场演出用 <code>EVENT</code> 或 <code>EVENT_KEEP_PARTY</code>。`,
-                `See <a href="${enumHref("event_mode")}"><code>sora.event_mode</code></a>: use <code>TALK</code> / <code>TALK_CAMERA</code> for NPC conversations and <code>EVENT</code> / <code>EVENT_KEEP_PARTY</code> for full cutscenes.`
+                `所有锁定玩家输入或接管镜头/演出流程的剧情都应成对调用 <a href="${cmdHref("event", "begin")}"><code>sora.event.begin</code></a> 与 <a href="${cmdHref("event", "end_")}"><code>sora.event.end_</code></a>。`,
+                `Cutscenes and interactive talks must pair <a href="${cmdHref("event", "begin")}"><code>sora.event.begin</code></a> with <a href="${cmdHref("event", "end_")}"><code>sora.event.end_</code></a>.`
               )}</p>
               ${codeBlock(`function EV_MeetFriend()
     sora.event.begin(sora.event_mode.EVENT)
     sora.event.skip_enable()
 
-    -- ${t("在这里编排对话、镜头、移动与音效...", "Stage dialogue, camera, movement, and audio here...")}
-    sora.mes.talk(sora.chara.ESTELLE, "${t("大家准备好了吗？", "Is everyone ready?")}")
-    sora.mes.wait_prompt()
-    sora.mes.close_wait()
+    -- ${t("剧情演出内容...", "Cutscene body...")}
+    sora.sys.wait(0.5)
 
     sora.event.end_(sora.event_mode.EVENT)
 end`, "Lua")}
-              ${callout("warn", t("注意保留字后缀 end_", "Reserved Keyword Suffix: end_"), t(
-                "因为 <code>end</code> 是 Lua 关键字，原版 <code>event_end</code> 在 Lua 中命名为 <a href=\"" + cmdHref("event", "end_") + "\"><code>sora.event.end_</code></a>，切勿漏写下划线。",
-                "Because <code>end</code> is a Lua keyword, <code>event_end</code> is exposed as <a href=\"" + cmdHref("event", "end_") + "\"><code>sora.event.end_</code></a>."
+              ${callout("warn", t("保留字后缀 end_", "Reserved Keyword: end_"), t(
+                "<code>end</code> 是 Lua 关键字，因此原版 <code>event_end</code> 命名为 <code>sora.event.end_</code>；全部事件模式见 <a href=\"" + enumHref("event_mode") + "\"><code>sora.event_mode</code></a>。",
+                "Because <code>end</code> is a Lua keyword, <code>event_end</code> is named <code>sora.event.end_</code>. See all modes in <a href=\"" + enumHref("event_mode") + "\"><code>sora.event_mode</code></a>."
               ))}
             `,
           },
           {
             id: "dialogue",
-            title: t("对话框、控制码与字幕", "Dialogue, Control Codes & Subtitles"),
-            summary: t("sora.mes.talk、sora.mes_code 控制码、语音绑定与等待关闭", "sora.mes.talk, sora.mes_code control codes, voice tags, and close_wait"),
+            title: t("对话框与控制码", "Dialogue & Control Codes"),
+            summary: t("sora.mes.talk、sora.mes_code 控制码、翻页与等待关闭", "sora.mes.talk, sora.mes_code codes, paging, and close_wait"),
             keywords: "mes talk mes_code newline voice subtitle wait_prompt close_wait",
             render: () => `
-              <h1>${t("对话框、控制码与字幕", "Dialogue, Control Codes & Subtitles")}</h1>
+              <h1>${t("对话框与控制码", "Dialogue & Control Codes")}</h1>
               <p class="doc-lead">${t(
-                `<code>sora.mes.talk(speaker_id, ...)</code> 接受任意数量的字符串与 <a href="${enumHref("mes_code")}"><code>sora.mes_code</code></a> 控制码混合参数，一条调用即可完成换行、翻页、语音、边框样式等排版。`,
-                `<code>sora.mes.talk(speaker_id, ...)</code> accepts a variadic mix of strings and <a href="${enumHref("mes_code")}"><code>sora.mes_code</code></a> control codes for line breaks, paging, voice clips, and box styles.`
+                `<a href="${cmdHref("mes", "talk")}"><code>sora.mes.talk(speaker_id, ...)</code></a> 支持将文本与 <a href="${enumHref("mes_code")}"><code>sora.mes_code</code></a> 控制码任意混排，实现换行、框体样式、字幕描边与语音同步。`,
+                `<a href="${cmdHref("mes", "talk")}"><code>sora.mes.talk(speaker_id, ...)</code></a> mixes text strings with <a href="${enumHref("mes_code")}"><code>sora.mes_code</code></a> control codes for line breaks, box themes, subtitles, and voice.`
               )}</p>
-              <h2>${t("带控制码的多页对话范例", "Multi-Page Dialogue with Control Codes")}</h2>
               ${codeBlock(`sora.event.begin(sora.event_mode.TALK)
 
 sora.mes.talk(
@@ -415,46 +428,38 @@ sora.mes.talk(
     sora.mes_code.FRAME_DARK,
     "${t("第一行台词。", "First line of dialogue.")}",
     sora.mes_code.NEWLINE,
-    "${t("第二行台词，按确认键翻页。", "Second line; press confirm to advance.")}"
-)
-sora.mes.wait_prompt()
-
-sora.mes.talk(
-    sora.chara.ESTELLE,
-    "${t("收到！我们出发吧！", "Got it! Let's head out!")}"
+    "${t("第二行台词，按确认键继续。", "Second line; press confirm to continue.")}"
 )
 sora.mes.wait_prompt()
 sora.mes.close_wait()
 
 sora.event.end_(sora.event_mode.TALK)`, "Lua")}
               <p>${t(
-                `查阅全部 22 个控制码（含深色框 <code>FRAME_DARK</code>、灰底框 <code>FRAME_GRAY</code>、字幕白描边等）：<a href="${enumHref("mes_code")}"><code>sora.mes_code</code></a>；完整对话命令见 <a href="${cmdHref("mes")}"><code>sora.mes.*</code></a>。`,
-                `Inspect all 22 codes (including <code>FRAME_DARK</code>, <code>FRAME_GRAY</code>, subtitles): <a href="${enumHref("mes_code")}"><code>sora.mes_code</code></a>; full API at <a href="${cmdHref("mes")}"><code>sora.mes.*</code></a>.`
+                `全部 22 个控制码：<a href="${enumHref("mes_code")}"><code>sora.mes_code</code></a>；完整对话 API：<a href="${cmdHref("mes")}"><code>sora.mes.*</code></a>。`,
+                `All 22 control codes: <a href="${enumHref("mes_code")}"><code>sora.mes_code</code></a>; full API: <a href="${cmdHref("mes")}"><code>sora.mes.*</code></a>.`
               )}</p>
             `,
           },
           {
             id: "menus-choices",
-            title: t("选项菜单与 BP 样式", "Choice Menus & BP Styles"),
+            title: t("选项菜单", "Choice Menus"),
             summary: t("menu.create / additem / open / wait 与 4 种 sora.menu_kind 外观", "menu.create / additem / open / wait and all 4 sora.menu_kind styles"),
             keywords: "menu create additem open wait close menu_kind window_light window_dark button button_bp",
             render: () => `
-              <h1>${t("选项菜单与 BP 样式", "Choice Menus & BP Styles")}</h1>
+              <h1>${t("选项菜单", "Choice Menus")}</h1>
               <p class="doc-lead">${t(
-                `选项菜单由 <a href="${cmdHref("menu")}"><code>sora.menu.*</code></a> 驱动，支持 4 种经过 <code>window3.dds</code> 与源码实证的外观样式（<a href="${enumHref("menu_kind")}"><code>sora.menu_kind</code></a>）。`,
-                `Choice menus are driven by <a href="${cmdHref("menu")}"><code>sora.menu.*</code></a> with 4 C++- and texture-verified visual styles (<a href="${enumHref("menu_kind")}"><code>sora.menu_kind</code></a>).`
+                `选项菜单由 <a href="${cmdHref("menu")}"><code>sora.menu.*</code></a> 驱动，支持 4 种经过贴图与 C++ 源码实证的外观样式（<a href="${enumHref("menu_kind")}"><code>sora.menu_kind</code></a>）。`,
+                `Choice menus use <a href="${cmdHref("menu")}"><code>sora.menu.*</code></a> with 4 C++- and texture-verified styles (<a href="${enumHref("menu_kind")}"><code>sora.menu_kind</code></a>).`
               )}</p>
-              <h2>${t("4 种菜单外观（sora.menu_kind）", "Menu Visual Kinds (sora.menu_kind)")}</h2>
               ${tableWrap(`<table class="tbl">
-                <thead><tr><th>${t("枚举常量", "Constant")}</th><th class="num">${t("值", "Val")}</th><th>${t("实际外观", "Visual Appearance")}</th></tr></thead>
+                <thead><tr><th>${t("枚举常量", "Constant")}</th><th class="num">${t("值", "Val")}</th><th>${t("外观样式", "Appearance")}</th></tr></thead>
                 <tbody>
                   <tr><td class="mono"><code>sora.menu_kind.WINDOW_LIGHT</code></td><td class="num">0</td><td>${t("浅色（米白底）列表窗口，配深灰文字", "Light parchment list window with dark text")}</td></tr>
                   <tr><td class="mono"><code>sora.menu_kind.WINDOW_DARK</code></td><td class="num">1</td><td>${t("深色（黑底半透明）列表窗口，配白色文字", "Dark translucent list window with white text")}</td></tr>
-                  <tr><td class="mono"><code>sora.menu_kind.BUTTON</code></td><td class="num">2</td><td>${t("常规棕色选项按钮，选中金橙高亮", "Standard brown choice buttons with gold-orange highlight")}</td></tr>
+                  <tr><td class="mono"><code>sora.menu_kind.BUTTON</code></td><td class="num">2</td><td>${t("常规棕色选项按钮，选中金橙高亮", "Standard brown choice buttons with gold highlight")}</td></tr>
                   <tr><td class="mono"><code>sora.menu_kind.BUTTON_BP</code></td><td class="num">3</td><td>${t("BP 加分专用红色选项按钮（左侧带 BP 徽章）", "Red BP-bonus choice buttons with BP emblem")}</td></tr>
                 </tbody>
               </table>`)}
-              <h2>${t("完整分支菜单范例", "Complete Branching Menu Example")}</h2>
               ${codeBlock(`local slot = 0
 sora.menu.create(slot, sora.menu_kind.BUTTON_BP)
 sora.menu.additem(slot, "${t("指出关键线索", "Point out the key clue")}", 1)
@@ -471,39 +476,75 @@ end`, "Lua")}
             `,
           },
           {
-            id: "portrait-fade",
-            title: t("立绘、淡入淡出与画面后处理", "Portraits, Fades & Screen FX"),
-            summary: t("sora.portrait.* 插图立绘、sora.fade.* 转场与 sora.screen.* 滤镜", "sora.portrait.* overlays, sora.fade.* transitions, and sora.screen.* filters"),
-            keywords: "portrait fade fade_in fade_wait fade_mode screen blur monotone vignette",
+            id: "portrait",
+            title: t("2D 立绘与插图", "2D Portraits & Cut-ins"),
+            summary: t("sora.portrait.* 创建、淡入、位移缩放与释放 2D 插图", "Creating, fading, animating, and releasing 2D overlays via sora.portrait.*"),
+            keywords: "portrait create show hide alpha pos scale release portrait_layer",
             render: () => `
-              <h1>${t("立绘、淡入淡出与画面后处理", "Portraits, Fades & Screen FX")}</h1>
+              <h1>${t("2D 立绘与插图", "2D Portraits & Cut-ins")}</h1>
               <p class="doc-lead">${t(
-                "过场转场、2D 插图展示与径向模糊/单色滤镜分别由 <code>sora.fade.*</code>、<code>sora.portrait.*</code> 与 <code>sora.screen.*</code> 提供。",
-                "Transitions, 2D portrait overlays, and post-processing filters are handled by <code>sora.fade.*</code>, <code>sora.portrait.*</code>, and <code>sora.screen.*</code>."
+                `<a href="${cmdHref("portrait")}"><code>sora.portrait.*</code></a> 用于在屏幕上叠加剧情插图、物品特写或 2D 立绘，支持坐标、缩放、染色、透明度曲线与渲染层级（<a href="${enumHref("portrait_layer")}"><code>sora.portrait_layer</code></a>）。`,
+                `<a href="${cmdHref("portrait")}"><code>sora.portrait.*</code></a> displays 2D event illustrations and portrait cut-ins with animated position, scale, tint, alpha, and render layers (<a href="${enumHref("portrait_layer")}"><code>sora.portrait_layer</code></a>).`
               )}</p>
-              <h2>${t("黑屏/白屏淡入淡出（sora.fade.*）", "Screen Fades (sora.fade.*)")}</h2>
-              ${codeBlock(`-- ${t("0.5 秒淡出至全黑，切换站位后再淡入", "Fade to black in 0.5s, reposition actors, then fade back in")}
-sora.fade.fade_in(0.5, sora.fade_mode.BLACK, 1.0)
-sora.fade.fade_wait()
-
-sora.chr.set_pos(sora.chara.ESTELLE, 10.0, 0.0, -5.0, 180.0)
-
-sora.fade.fade_in(0.5, sora.fade_mode.BLACK, 0.0)
-sora.fade.fade_wait()`, "Lua")}
-              <h2>${t("2D 立绘 / 插图叠加（sora.portrait.*）", "2D Portrait / Cut-in Overlay (sora.portrait.*)")}</h2>
               ${codeBlock(`sora.portrait.create(0, "visual/c_event01", 0.0, 0.0, 1920.0, 1080.0, true)
 sora.portrait.set_alpha(0, 0.0, 0.0)
 sora.portrait.show(0)
+
+-- ${t("0.4 秒缓出淡入显示", "Fade in over 0.4s with ease-out")}
 sora.portrait.set_alpha(0, 1.0, 0.4, sora.curve.EASE_OUT)
 sora.sys.wait(2.0)
+
+-- ${t("淡出并释放资源", "Fade out and release")}
 sora.portrait.set_alpha(0, 0.0, 0.4, sora.curve.EASE_IN)
 sora.sys.wait(0.4)
 sora.portrait.hide(0)
 sora.portrait.release(0)`, "Lua")}
-              <p>${t(
-                `相关 API：<a href="${cmdHref("fade")}"><code>sora.fade.*</code></a>、<a href="${cmdHref("portrait")}"><code>sora.portrait.*</code></a>、<a href="${cmdHref("screen")}"><code>sora.screen.*</code></a> 与 <a href="${enumHref("fade_mode")}"><code>sora.fade_mode</code></a> / <a href="${enumHref("curve")}"><code>sora.curve</code></a>。`,
-                `See <a href="${cmdHref("fade")}"><code>sora.fade.*</code></a>, <a href="${cmdHref("portrait")}"><code>sora.portrait.*</code></a>, <a href="${cmdHref("screen")}"><code>sora.screen.*</code></a>, and <a href="${enumHref("fade_mode")}"><code>sora.fade_mode</code></a>.`
+            `,
+          },
+          {
+            id: "fade",
+            title: t("画面淡入淡出", "Screen Fades"),
+            summary: t("sora.fade.fade_in / fade_wait 与黑白转场模式", "Black/white screen transitions via sora.fade.*"),
+            keywords: "fade fade_in fade_wait fade_mode black white transition",
+            render: () => `
+              <h1>${t("画面淡入淡出", "Screen Fades")}</h1>
+              <p class="doc-lead">${t(
+                `<a href="${cmdHref("fade")}"><code>sora.fade.*</code></a> 负责全屏黑幕、白幕与截屏转场，模式枚举见 <a href="${enumHref("fade_mode")}"><code>sora.fade_mode</code></a>。`,
+                `<a href="${cmdHref("fade")}"><code>sora.fade.*</code></a> drives full-screen black, white, and capture transitions (<a href="${enumHref("fade_mode")}"><code>sora.fade_mode</code></a>).`
               )}</p>
+              ${codeBlock(`-- ${t("0.5 秒淡出至全黑（alpha = 1.0）", "Fade out to solid black (alpha = 1.0) in 0.5s")}
+sora.fade.fade_in(0.5, sora.fade_mode.BLACK, 1.0)
+sora.fade.fade_wait()
+
+-- ${t("黑屏期间调整角色站位", "Reposition actors while screen is black")}
+sora.chr.set_pos(sora.chara.ESTELLE, 10.0, 0.0, -5.0, 180.0)
+
+-- ${t("0.5 秒恢复画面（alpha = 0.0）", "Fade back to clear (alpha = 0.0)")}
+sora.fade.fade_in(0.5, sora.fade_mode.BLACK, 0.0)
+sora.fade.fade_wait()`, "Lua")}
+            `,
+          },
+          {
+            id: "screen-fx",
+            title: t("画面滤镜与景深", "Screen Filters & DoF"),
+            summary: t("sora.screen.* 景深聚焦（DoF）、径向模糊与单色回忆滤镜", "Depth of Field, radial blur, and monotone filters via sora.screen.*"),
+            keywords: "screen dof blur radial monotone filter postprocess",
+            render: () => `
+              <h1>${t("画面滤镜与景深", "Screen Filters & DoF")}</h1>
+              <p class="doc-lead">${t(
+                `<a href="${cmdHref("screen")}"><code>sora.screen.*</code></a> 控制全屏后处理，包括景深（DoF）自动追焦角色、相机/径向动态模糊与回忆单色调色。`,
+                `<a href="${cmdHref("screen")}"><code>sora.screen.*</code></a> controls full-screen post-processing: actor-tracking Depth of Field, radial/camera blur, and monotone flashback grading.`
+              )}</p>
+              <h2>${t("角色追焦景深（DoF）", "Actor-Tracking Depth of Field")}</h2>
+              ${codeBlock(`sora.screen.dof_set_enable(true)
+sora.screen.dof_set_focus_chr(sora.chara.ESTELLE, "head", 0.0, 0.0, 0.0, true, 0.5, sora.curve.EASE_OUT)
+sora.screen.dof_set_blur_level(0.6, 0.5, sora.curve.EASE_OUT)
+
+sora.sys.wait(2.0)
+sora.screen.dof_set_enable(false)`, "Lua")}
+              <h2>${t("单色回忆色调", "Monotone Flashback Tint")}</h2>
+              ${codeBlock(`sora.screen.monotone_set_mul_color(0.95, 0.88, 0.72)
+sora.screen.monotone_set_add_color(0.05, 0.03, 0.0)`, "Lua")}
             `,
           },
         ],
@@ -517,94 +558,131 @@ sora.portrait.release(0)`, "Lua")}
         pages: [
           {
             id: "chara-move",
-            title: t("角色移动、朝向与状态标志", "Actor Movement, Facing & Flags"),
-            summary: t("set_pos / move_to / turn_to_chr 与 sora.chr_flag 位掩码控制", "set_pos, move_to, turn_to_chr, and sora.chr_flag bitmask control"),
-            keywords: "chr set_pos move_to turn_to turn_to_chr chr_flag hidden no_collision gait",
+            title: t("角色定位与移动", "Actor Placement & Movement"),
+            summary: t("set_pos / move_to / turn_to / turn_to_chr 坐标与朝向控制", "Positioning, walking, and turning actors via sora.chr.*"),
+            keywords: "chr set_pos move_to turn_to turn_to_chr wait_turn gait",
             render: () => `
-              <h1>${t("角色移动、朝向与状态标志", "Actor Movement, Facing & Flags")}</h1>
+              <h1>${t("角色定位与移动", "Actor Placement & Movement")}</h1>
               <p class="doc-lead">${t(
-                `角色空间定位、步行/奔跑寻路、平滑转向与显隐/碰撞位掩码均位于 <a href="${cmdHref("chr")}"><code>sora.chr.*</code></a>，角色编号使用 <a href="#/enums/chara"><code>sora.chara.*</code></a>。`,
-                `Actor placement, walking/running, smooth turning, and visibility/collision bitmasks live under <a href="${cmdHref("chr")}"><code>sora.chr.*</code></a> using <a href="#/enums/chara"><code>sora.chara.*</code></a> IDs.`
+                `角色瞬移、步行/奔跑移动与平滑转身位于 <a href="${cmdHref("chr")}"><code>sora.chr.*</code></a>，角色标识使用 <a href="#/enums/chara"><code>sora.chara.*</code></a>。`,
+                `Teleporting, walking/running, and turning live under <a href="${cmdHref("chr")}"><code>sora.chr.*</code></a> using <a href="#/enums/chara"><code>sora.chara.*</code></a> IDs.`
               )}</p>
-              <h2>${t("瞬移、步行与互相面向", "Teleport, Walk & Turn to Face")}</h2>
-              ${codeBlock(`-- ${t("瞬移到指定坐标并朝向 90 度", "Place Estelle at (x, y, z) facing 90 degrees")}
+              ${codeBlock(`-- ${t("瞬移到坐标并朝向 90 度", "Place actor at (x, y, z) facing 90 degrees")}
 sora.chr.set_pos(sora.chara.ESTELLE, 4.5, 0.0, -2.0, 90.0)
 
--- ${t("以速度 2.2 走到目标坐标", "Walk smoothly to target position at speed 2.2")}
+-- ${t("以速度 2.2 走到目标位置", "Walk smoothly to target coordinates")}
 sora.chr.move_to(sora.chara.ESTELLE, 8.0, 0.0, -2.0, 2.2)
 
--- ${t("让 NPC 转身面向艾丝蒂尔并等待转身完成", "Turn NPC to face Estelle and wait")}
+-- ${t("让 NPC 转身面向艾丝蒂尔并等待转身结束", "Turn NPC to face Estelle and wait")}
 sora.chr.turn_to_chr(sora.chara.OWNER, sora.chara.ESTELLE, 0.35)
 sora.chr.wait_turn(sora.chara.OWNER)`, "Lua")}
-              <h2>${t("组合角色位掩码（sora.chr_flag）", "Combining Actor Flags (sora.chr_flag)")}</h2>
-              ${codeBlock(`-- ${t("隐藏角色并关闭碰撞，演出时再恢复", "Hide actor and disable collision, then restore later")}
+            `,
+          },
+          {
+            id: "chara-flags",
+            title: t("角色状态标志", "Actor State Flags"),
+            summary: t("使用 sora.chr.set_flag / reset_flag 与 sora.chr_flag 位掩码", "Toggling visibility, collision, and shadows with sora.chr_flag"),
+            keywords: "chr set_flag reset_flag chr_flag hidden no_collision no_shadow",
+            render: () => `
+              <h1>${t("角色状态标志", "Actor State Flags")}</h1>
+              <p class="doc-lead">${t(
+                `角色显隐、碰撞开关、阴影、距离淡隐等状态通过 <a href="${cmdHref("chr", "set_flag")}"><code>sora.chr.set_flag</code></a> / <a href="${cmdHref("chr", "reset_flag")}"><code>sora.chr.reset_flag</code></a> 与 <a href="${enumHref("chr_flag")}"><code>sora.chr_flag</code></a> 位掩码组合控制。`,
+                `Visibility, collision, shadows, and distance fade are controlled via <a href="${cmdHref("chr", "set_flag")}"><code>sora.chr.set_flag</code></a> / <a href="${cmdHref("chr", "reset_flag")}"><code>sora.chr.reset_flag</code></a> and <a href="${enumHref("chr_flag")}"><code>sora.chr_flag</code></a>.`
+              )}</p>
+              ${codeBlock(`-- ${t("使用 Lua 5.4 按位或组合多个标志", "Combine multiple bitmask flags with Lua 5.4 bitwise OR")}
 local mask = sora.chr_flag.HIDDEN | sora.chr_flag.NO_COLLISION
 sora.chr.set_flag(sora.chara.OWNER, mask)
+
 sora.sys.wait(1.0)
 sora.chr.reset_flag(sora.chara.OWNER, mask)`, "Lua")}
               <p>${t(
-                `查看全部 25 个角色位掩码：<a href="${enumHref("chr_flag")}"><code>sora.chr_flag</code></a>。`,
-                `Full list of 25 flags: <a href="${enumHref("chr_flag")}"><code>sora.chr_flag</code></a>.`
+                `查看全部 25 个位掩码：<a href="${enumHref("chr_flag")}"><code>sora.chr_flag</code></a>。`,
+                `Full list of 25 bitmask flags: <a href="${enumHref("chr_flag")}"><code>sora.chr_flag</code></a>.`
               )}</p>
             `,
           },
           {
             id: "chara-anime",
-            title: t("角色动画、表情气泡与特效", "Animations, Emotes & Effects"),
-            summary: t("play_animeclip / show_emotion 与 sora.effect.* 特效挂载", "play_animeclip, show_emotion, and sora.effect.* attachments"),
-            keywords: "anime clip play_animeclip wait_animeclip show_emotion chr_emotion effect load play attach_chr",
+            title: t("角色动画片段", "Actor Animation Clips"),
+            summary: t("play_animeclip / wait_animeclip 与 anime_play_flag 播放选项", "Playing and waiting on animation clips with sora.anime_play_flag"),
+            keywords: "chr play_animeclip wait_animeclip anime_play_flag layer blend",
             render: () => `
-              <h1>${t("角色动画、表情气泡与特效", "Animations, Emotes & Effects")}</h1>
+              <h1>${t("角色动画片段", "Actor Animation Clips")}</h1>
               <p class="doc-lead">${t(
-                "过场演出中的动作片段、头顶表情气泡（感叹号、问号、汗滴、对话标记等）和粒子特效挂载由 <code>sora.chr.*</code> 与 <code>sora.effect.*</code> 协同完成。",
-                "Action clips, overhead emotion icons, and particle attachments are driven by <code>sora.chr.*</code> and <code>sora.effect.*</code>."
+                `过场角色动作片段通过 <a href="${cmdHref("chr", "play_animeclip")}"><code>sora.chr.play_animeclip</code></a> 播放，配合 <a href="${enumHref("anime_play_flag")}"><code>sora.anime_play_flag</code></a> 控制循环、重播与分层混合。`,
+                `Actor animation clips are played via <a href="${cmdHref("chr", "play_animeclip")}"><code>sora.chr.play_animeclip</code></a> with <a href="${enumHref("anime_play_flag")}"><code>sora.anime_play_flag</code></a> options.`
               )}</p>
-              <h2>${t("播放动作片段与头顶表情", "Playing Animation Clips & Emotions")}</h2>
-              ${codeBlock(`-- ${t("播放惊喜表情气泡并等待结束", "Show an overhead emotion icon and wait")}
+              ${codeBlock(`-- ${t("以 0.15 秒混合时长从头播放动作片段并等待播完", "Play clip from start with 0.15s blend and wait")}
+sora.chr.play_animeclip(sora.chara.ESTELLE, "ANI_EV_TEBOSHI", 0.15, sora.anime_play_flag.RESTART)
+sora.chr.wait_animeclip(sora.chara.ESTELLE)
+
+-- ${t("循环播放待机动作", "Play a looping clip")}
+sora.chr.play_animeclip(sora.chara.ESTELLE, "ANI_EV_UDKUMI", 0.2, sora.anime_play_flag.LOOP)`, "Lua")}
+            `,
+          },
+          {
+            id: "chara-emotion",
+            title: t("头顶表情气泡", "Overhead Emotions"),
+            summary: t("sora.chr.show_emotion / wait_emotion / stop_emotion 与 31 种表情", "Overhead emotion bubbles via sora.chr.show_emotion and sora.chr_emotion"),
+            keywords: "chr show_emotion wait_emotion stop_emotion chr_emotion surprise question",
+            render: () => `
+              <h1>${t("头顶表情气泡", "Overhead Emotions")}</h1>
+              <p class="doc-lead">${t(
+                `角色头顶的感叹号、问号、汗滴、对话/商店/任务标记等图标由 <a href="${cmdHref("chr", "show_emotion")}"><code>sora.chr.show_emotion</code></a> 触发，全部 31 种编号定义在 <a href="${enumHref("chr_emotion")}"><code>sora.chr_emotion</code></a>。`,
+                `Overhead icons (surprise, question, sweat, talk/shop/quest markers) are triggered with <a href="${cmdHref("chr", "show_emotion")}"><code>sora.chr.show_emotion</code></a> and <a href="${enumHref("chr_emotion")}"><code>sora.chr_emotion</code></a>.`
+              )}</p>
+              ${codeBlock(`-- ${t("弹出惊讶表情并等待动画结束", "Pop a surprise emotion and wait")}
 sora.chr.show_emotion(sora.chr_emotion.SURPRISE, sora.chara.ESTELLE)
 sora.chr.wait_emotion(sora.chara.ESTELLE)
 
--- ${t("在默认层播一段带 0.15 秒混合的动画片段", "Play an animation clip with 0.15s blend time")}
-sora.chr.play_animeclip(sora.chara.ESTELLE, "ANI_EV_TEBOSHI", 0.15, sora.anime_play_flag.RESTART)
-sora.chr.wait_animeclip(sora.chara.ESTELLE)`, "Lua")}
-              <h2>${t("加载并挂载粒子特效（sora.effect.*）", "Loading & Attaching Effects (sora.effect.*)")}</h2>
-              ${codeBlock(`sora.effect.load(sora.chara.ESTELLE, 0, "ef_orb_shine", 0)
-sora.effect.attach_chr(sora.chara.ESTELLE, 0, sora.chara.ESTELLE, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, "root")
+-- ${t("循环类气泡（如省略号/睡眠）可随时手动关闭", "Looping emotions can be dismissed explicitly")}
+sora.chr.stop_emotion(sora.chara.ESTELLE)`, "Lua")}
+            `,
+          },
+          {
+            id: "effects",
+            title: t("粒子特效挂载", "Particle Effects"),
+            summary: t("sora.effect.load / attach_chr / play / stop 特效生命周期", "Loading, attaching, playing, and stopping effects via sora.effect.*"),
+            keywords: "effect load play stop attach_chr attach_equip effect_stop_mode",
+            render: () => `
+              <h1>${t("粒子特效挂载", "Particle Effects")}</h1>
+              <p class="doc-lead">${t(
+                `<a href="${cmdHref("effect")}"><code>sora.effect.*</code></a> 管理粒子特效的预加载、骨骼节点挂载、播放与按模式停止（<a href="${enumHref("effect_stop_mode")}"><code>sora.effect_stop_mode</code></a>）。`,
+                `<a href="${cmdHref("effect")}"><code>sora.effect.*</code></a> manages particle effect preloading, bone attachment, playback, and stop modes (<a href="${enumHref("effect_stop_mode")}"><code>sora.effect_stop_mode</code></a>).`
+              )}</p>
+              ${codeBlock(`-- ${t("预加载特效资源并挂到角色 root 骨骼上方 1.0 米", "Load effect and attach 1m above actor's root bone")}
+sora.effect.load(sora.chara.ESTELLE, 0, "ef_orb_shine", 0)
+sora.effect.attach_chr(
+    sora.chara.ESTELLE, 0, sora.chara.ESTELLE,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 0.0,
+    1.0, 1.0, 1.0,
+    "root"
+)
 sora.effect.play(sora.chara.ESTELLE, 0, 0)
+
 sora.sys.wait(1.5)
 sora.effect.stop(sora.chara.ESTELLE, 0, sora.effect_stop_mode.ALL, 0.2)`, "Lua")}
-              <p>${t(
-                `相关枚举：<a href="${enumHref("chr_emotion")}"><code>sora.chr_emotion</code></a>、<a href="${enumHref("anime_play_flag")}"><code>sora.anime_play_flag</code></a>、<a href="${enumHref("effect_stop_mode")}"><code>sora.effect_stop_mode</code></a>；完整特效 API 见 <a href="${cmdHref("effect")}"><code>sora.effect.*</code></a>。`,
-                `Related enums: <a href="${enumHref("chr_emotion")}"><code>sora.chr_emotion</code></a>, <a href="${enumHref("anime_play_flag")}"><code>sora.anime_play_flag</code></a>, <a href="${enumHref("effect_stop_mode")}"><code>sora.effect_stop_mode</code></a>; full API at <a href="${cmdHref("effect")}"><code>sora.effect.*</code></a>.`
-              )}</p>
             `,
           },
           {
             id: "camera",
-            title: t("镜头运镜与景深聚焦", "Camera Staging & Depth of Field"),
-            summary: t("lookat / eye / distance / fov 缓动曲线与 sora.screen.dof_* 景深", "lookat, eye, distance, fov easing curves, and DoF focus"),
-            keywords: "camera lookat lookat_chr eye distance fov wait curve dof screen",
+            title: t("镜头运镜", "Camera Staging"),
+            summary: t("lookat / lookat_chr / eye / distance / fov 与 sora.curve 缓动", "Camera lookat, eye, distance, fov, and sora.curve easing"),
+            keywords: "camera lookat lookat_chr eye distance fov wait curve rotate",
             render: () => `
-              <h1>${t("镜头运镜与景深聚焦", "Camera Staging & Depth of Field")}</h1>
+              <h1>${t("镜头运镜", "Camera Staging")}</h1>
               <p class="doc-lead">${t(
-                `<a href="${cmdHref("camera")}"><code>sora.camera.*</code></a> 支持注视点（<code>lookat</code> / <code>lookat_chr</code>）、机位（<code>eye</code>）、距离（<code>distance</code>）、旋转与 FOV 独立通道插值，配合 <a href="${enumHref("curve")}"><code>sora.curve</code></a> 实现电影级缓动。`,
-                `<a href="${cmdHref("camera")}"><code>sora.camera.*</code></a> animates look-at, eye position, distance, rotation, and FOV independently using <a href="${enumHref("curve")}"><code>sora.curve</code></a> easing curves.`
+                `<a href="${cmdHref("camera")}"><code>sora.camera.*</code></a> 支持注视点、机位、距离、旋转与 FOV 多通道独立插值，配合 <a href="${enumHref("curve")}"><code>sora.curve</code></a> 实现平滑运镜。`,
+                `<a href="${cmdHref("camera")}"><code>sora.camera.*</code></a> interpolates look-at, eye, distance, rotation, and FOV independently using <a href="${enumHref("curve")}"><code>sora.curve</code></a> curves.`
               )}</p>
-              <h2>${t("运镜与景深联动范例", "Camera Move + Depth-of-Field Focus")}</h2>
-              ${codeBlock(`-- ${t("平滑推进镜头聚焦到艾丝蒂尔头部，同时开启浅景深", "Smoothly focus on Estelle's head with shallow depth of field")}
+              ${codeBlock(`-- ${t("0.8 秒平滑推进聚焦到艾丝蒂尔头部", "Smoothly push in on Estelle's head over 0.8s")}
 sora.camera.lookat_chr(sora.chara.ESTELLE, "head", 0.0, 0.0, 0.0, 0.8, sora.curve.SINE_IN_OUT)
 sora.camera.distance(3.2, 0.8, sora.curve.SINE_IN_OUT)
 sora.camera.fov(38.0, 0.8, sora.curve.SINE_IN_OUT)
 
-sora.screen.dof_set_enable(true)
-sora.screen.dof_set_focus_chr(sora.chara.ESTELLE, "head", 0.0, 0.0, 0.0, true, 0.5, sora.curve.EASE_OUT)
-sora.screen.dof_set_blur_level(0.6, 0.5, sora.curve.EASE_OUT)
-
-sora.camera.wait()
-sora.sys.wait(1.0)
-
--- ${t("关闭景深", "Disable DoF when done")}
-sora.screen.dof_set_enable(false)`, "Lua")}
+-- ${t("等待所有相机通道插值结束", "Wait until camera interpolation finishes")}
+sora.camera.wait()`, "Lua")}
             `,
           },
         ],
@@ -617,29 +695,25 @@ sora.screen.dof_set_enable(false)`, "Lua")}
         title: t("世界与影音", "World & Audio"),
         pages: [
           {
-            id: "map-world",
-            title: t("地图物件、门禁与区域传送", "Map Objects, Doors & Fast Travel"),
-            summary: t("sora.map.* 物件动画/门禁/环境光与 sora.mapjump.* 快速移动", "sora.map.* object anims, doors, lighting, and sora.mapjump.* spots"),
-            keywords: "map obj door map_door_state map_obj_flag warp mapjump spot",
+            id: "map-objects",
+            title: t("地图物件与门禁", "Map Objects & Doors"),
+            summary: t("sora.map.* 开关门、机关动画、宝箱与地图光照氛围", "Map doors, object animations, lighting, and atmosphere via sora.map.*"),
+            keywords: "map obj door map_door_state map_obj_flag set_color animeclip",
             render: () => `
-              <h1>${t("地图物件、门禁与区域传送", "Map Objects, Doors & Fast Travel")}</h1>
+              <h1>${t("地图物件与门禁", "Map Objects & Doors")}</h1>
               <p class="doc-lead">${t(
-                `<a href="${cmdHref("map")}"><code>sora.map.*</code></a> 管理地图动态物件动画、门禁开关、宝箱重置、天气与环境光；<a href="${cmdHref("mapjump")}"><code>sora.mapjump.*</code></a> 管理大地图快速移动传点。`,
-                `<a href="${cmdHref("map")}"><code>sora.map.*</code></a> controls map object animations, doors, treasure chests, weather, and lighting; <a href="${cmdHref("mapjump")}"><code>sora.mapjump.*</code></a> manages fast-travel spots.`
+                `<a href="${cmdHref("map")}"><code>sora.map.*</code></a> 控制场景门禁开关、动态物件动画、宝箱、天气粒子与地图整体色调。`,
+                `<a href="${cmdHref("map")}"><code>sora.map.*</code></a> controls scene doors, animated map props, chests, weather, and map tinting.`
               )}</p>
-              <h2>${t("开关门禁与播放地图物件动画", "Doors & Map Object Animations")}</h2>
-              ${codeBlock(`-- ${t("朝前打开指定地图门", "Open a map door toward the front")}
+              ${codeBlock(`-- ${t("朝前打开指定地图门", "Open a map door forward")}
 sora.map.obj_set_door_state("door_guild_01", sora.map_door_state.OPEN_FRONT)
 
--- ${t("播放地图机关动画并等待结束", "Play a map object clip and wait")}
+-- ${t("播放地图机关动画并等待结束", "Play a map prop animation and wait")}
 sora.map.obj_play_animeclip("bridge_lever_01", "open", 0.1)
-sora.map.obj_wait_animeclip("bridge_lever_01")`, "Lua")}
-              <h2>${t("调整环境氛围与快速移动传点", "Atmosphere & Fast-Travel Spots")}</h2>
-              ${codeBlock(`-- ${t("黄昏色调与雾效过渡", "Transition map tint toward dusk")}
-sora.map.set_color(1.0, 0.85, 0.72, 1.0, 2.0, sora.curve.LINEAR)
+sora.map.obj_wait_animeclip("bridge_lever_01")
 
--- ${t("解锁某区域的快速移动传点", "Register fast-travel spots for a region")}
-sora.mapjump.register_spot_by_region(101)`, "Lua")}
+-- ${t("2 秒过渡到黄昏色调", "Tint map atmosphere toward dusk over 2s")}
+sora.map.set_color(1.0, 0.85, 0.72, 1.0, 2.0, sora.curve.LINEAR)`, "Lua")}
               <p>${t(
                 `相关枚举：<a href="${enumHref("map_door_state")}"><code>sora.map_door_state</code></a>、<a href="${enumHref("map_obj_flag")}"><code>sora.map_obj_flag</code></a>。`,
                 `Related enums: <a href="${enumHref("map_door_state")}"><code>sora.map_door_state</code></a>, <a href="${enumHref("map_obj_flag")}"><code>sora.map_obj_flag</code></a>.`
@@ -647,30 +721,64 @@ sora.mapjump.register_spot_by_region(101)`, "Lua")}
             `,
           },
           {
-            id: "audio-voice",
-            title: t("BGM、3D 音效与 Active Voice", "BGM, 3D SE & Active Voice"),
-            summary: t("sora.sound.* 音乐/音效播放与 sora.avoice.* 场景语音", "sora.sound.* BGM/SE playback and sora.avoice.* field chatter"),
-            keywords: "sound bgm se play_bgm play_se play_se3D avoice active voice sora.id.bgm sora.id.se",
+            id: "mapjump",
+            title: t("区域快传点", "Fast-Travel Spots"),
+            summary: t("sora.mapjump.* 注册、注销与置灰快速移动传点", "Registering, graying out, and selecting fast-travel spots"),
+            keywords: "mapjump spot region grayout select_map fast travel",
             render: () => `
-              <h1>${t("BGM、3D 音效与 Active Voice", "BGM, 3D SE & Active Voice")}</h1>
+              <h1>${t("区域快传点", "Fast-Travel Spots")}</h1>
               <p class="doc-lead">${t(
-                `音乐与音效统一由 <a href="${cmdHref("sound")}"><code>sora.sound.*</code></a> 控制，探索时的实时小对话（Active Voice）由 <a href="${cmdHref("avoice")}"><code>sora.avoice.*</code></a> 控制，曲目与音效 ID 可直接通过 <a href="#/enums/id-tables"><code>sora.id.bgm</code> / <code>sora.id.se</code></a> 反查。`,
-                `Music and sound effects use <a href="${cmdHref("sound")}"><code>sora.sound.*</code></a>, while field chatter uses <a href="${cmdHref("avoice")}"><code>sora.avoice.*</code></a>. Track/SE IDs can be looked up via <a href="#/enums/id-tables"><code>sora.id.bgm</code> / <code>sora.id.se</code></a>.`
+                `<a href="${cmdHref("mapjump")}"><code>sora.mapjump.*</code></a> 管理大地图快速移动传点的解锁、置灰锁定（剧情期间禁止传送）与状态重置。`,
+                `<a href="${cmdHref("mapjump")}"><code>sora.mapjump.*</code></a> manages unlocking, graying out, and resetting fast-travel spots.`
               )}</p>
-              <h2>${t("BGM 淡切与 2D / 3D 音效", "BGM Crossfade & 2D / 3D SE")}</h2>
-              ${codeBlock(`-- ${t("播放指定 BGM（0.5 秒淡入）", "Play BGM with 0.5s fade-in")}
+              ${codeBlock(`-- ${t("解锁某区域的快速移动传点并提示玩家", "Register fast-travel spots for a region and notify")}
+sora.mapjump.register_spot_by_region(101)
+sora.mapjump.register_notify()
+
+-- ${t("剧情锁区时置灰指定传点，剧情结束后解除", "Disable a spot during a locked event, then restore")}
+sora.mapjump.set_grayout(10101)
+sora.mapjump.reset_grayout(10101)`, "Lua")}
+            `,
+          },
+          {
+            id: "sound",
+            title: t("BGM 与音效", "BGM & Sound Effects"),
+            summary: t("sora.sound.* 音乐淡切、2D/3D 音效与 sora.id.bgm / se", "BGM crossfades and 2D/3D SE playback via sora.sound.*"),
+            keywords: "sound bgm se play_bgm stop_bgm play_se play_se3D sora.id.bgm sora.id.se",
+            render: () => `
+              <h1>${t("BGM 与音效", "BGM & Sound Effects")}</h1>
+              <p class="doc-lead">${t(
+                `<a href="${cmdHref("sound")}"><code>sora.sound.*</code></a> 负责背景音乐淡入淡出、2D 界面音效以及绑定角色/地图物件的 3D 空间音效，ID 可通过 <a href="#/guide/id-lookup"><code>sora.id.bgm</code> / <code>sora.id.se</code></a> 反查。`,
+                `<a href="${cmdHref("sound")}"><code>sora.sound.*</code></a> plays BGM with crossfades, 2D UI sounds, and actor/object-attached 3D SE using <a href="#/guide/id-lookup"><code>sora.id.bgm</code> / <code>sora.id.se</code></a>.`
+              )}</p>
+              ${codeBlock(`-- ${t("0.5 秒淡入播放 BGM", "Play BGM with 0.5s fade-in")}
 sora.sound.play_bgm(sora.id.bgm["ed6_001"] or 1, 0.5)
 
--- ${t("播放 UI/普通音效与绑定到角色的 3D 空间音效", "Play 2D SE and character-attached 3D spatial SE")}
+-- ${t("播放 2D 音效与绑定到角色的 3D 音效", "Play 2D SE and actor-attached 3D SE")}
 sora.sound.play_se(sora.id.se["se_decide"] or 10)
 sora.sound.play_se3D(sora.id.se["se_door_open"] or 100, sora.chara.OWNER)
 
--- ${t("淡出停止当前 BGM", "Fade out and stop BGM")}
+-- ${t("1.0 秒淡出并等待停止", "Fade out BGM over 1.0s and wait")}
 sora.sound.stop_bgm(1.0)
 sora.sound.wait_stop_bgm()`, "Lua")}
-              <h2>${t("触发场景 Active Voice", "Triggering Active Voice")}</h2>
-              ${codeBlock(`sora.avoice.play(10025)
-sora.avoice.wait(10025)`, "Lua")}
+            `,
+          },
+          {
+            id: "avoice",
+            title: t("场景语音（Active Voice）", "Active Voice"),
+            summary: t("sora.avoice.* 探索中非阻塞小对话播放与等待", "Non-blocking field chatter via sora.avoice.*"),
+            keywords: "avoice active voice play wait is_play general",
+            render: () => `
+              <h1>${t("场景语音（Active Voice）", "Active Voice")}</h1>
+              <p class="doc-lead">${t(
+                `<a href="${cmdHref("avoice")}"><code>sora.avoice.*</code></a> 用于在玩家自由移动或触发区域时播放屏幕边缘的实时角色语音（Active Voice），不打断探索节奏。`,
+                `<a href="${cmdHref("avoice")}"><code>sora.avoice.*</code></a> plays real-time side-banner character chatter during exploration without halting movement.`
+              )}</p>
+              ${codeBlock(`-- ${t("播放指定 Active Voice 条目并按需等待播完", "Play an Active Voice entry and optionally wait")}
+sora.avoice.play(10025)
+if sora.avoice.is_play(10025) ~= 0 then
+    sora.avoice.wait(10025)
+end`, "Lua")}
             `,
           },
         ],
@@ -680,110 +788,126 @@ sora.avoice.wait(10025)`, "Lua")}
       /* 6. Gameplay Systems                                               */
       /* ================================================================= */
       {
-        title: t("游戏玩法系统", "Gameplay Systems"),
+        title: t("游戏系统", "Gameplay Systems"),
         pages: [
           {
-            id: "battle-ai",
-            title: t("战斗触发与自定义魔兽 AI", "Battles & Custom Monster AI"),
-            summary: t("sora.btl.start、AI 技能登记（ai_skill / ai_algo）与战况查询", "sora.btl.start, AI skill/algo registration, and battle queries"),
-            keywords: "btl battle start ai_skill ai_algo btl_skill_kind btl_chr_info monster",
+            id: "sys-flags",
+            title: t("系统标志位（Flag）", "System Flags"),
+            summary: t("sora.sys.flag / set_flag / reset_flag 全局剧情开关读写", "Reading and toggling global story flags via sora.sys.*"),
+            keywords: "sys flag set_flag reset_flag story bit",
             render: () => `
-              <h1>${t("战斗触发与自定义魔兽 AI", "Battles & Custom Monster AI")}</h1>
+              <h1>${t("系统标志位（Flag）", "System Flags")}</h1>
               <p class="doc-lead">${t(
-                `剧情遇敌和魔兽 AI 脚本共享 <a href="${cmdHref("btl")}"><code>sora.btl.*</code></a>（105 条命令）及 21 组战斗枚举，可在 <code>script_sc/btl/</code> 中用纯 Lua 编写完整 Boss 行动逻辑。`,
-                `Scripted encounters and monster AI scripts use <a href="${cmdHref("btl")}"><code>sora.btl.*</code></a> (105 commands) and 21 battle enums to author full boss logic in pure Lua under <code>script_sc/btl/</code>.`
+                `游戏全局剧情进度与事件是否已触发，统一保存在存档持久化的系统标志位数组中，通过 <a href="${cmdHref("sys", "flag")}"><code>sora.sys.flag</code></a>、<a href="${cmdHref("sys", "set_flag")}"><code>sora.sys.set_flag</code></a> 与 <a href="${cmdHref("sys", "reset_flag")}"><code>sora.sys.reset_flag</code></a> 操作。`,
+                `Persistent story progression and one-shot event triggers are stored in global system flags accessed via <a href="${cmdHref("sys", "flag")}"><code>sora.sys.flag</code></a>, <a href="${cmdHref("sys", "set_flag")}"><code>sora.sys.set_flag</code></a>, and <a href="${cmdHref("sys", "reset_flag")}"><code>sora.sys.reset_flag</code></a>.`
               )}</p>
-              <h2>${t("从剧情脚本触发战斗", "Starting a Battle from a Scenario Script")}</h2>
-              ${codeBlock(`-- ${t("触发指定编成战斗（btl 表名）", "Launch a scripted battle formation by table ID")}
-sora.btl.start("btl_rolent_boss")`, "Lua")}
-              <h2>${t("魔兽 AI 技能与行动查询", "Monster AI Skill & Battle State Queries")}</h2>
-              ${codeBlock(`-- ${t("在 AI 脚本中查询自身 HP 百分比决定阶段切换", "Inspect self HP% in an AI script for phase transitions")}
-local hp_ratio = sora.btl.get_chr_info(sora.chara.OWNER, sora.btl_chr_info.HP_PERCENT)
-if hp_ratio <= 50 then
-    sora.btl.ai_summon(0, "m0010", 0, 0)
-end`, "Lua")}
-              <p>${t(
-                `查阅全部战斗相关枚举：<a href="${enumHref("btl_skill_kind")}"><code>sora.btl_skill_kind</code></a>、<a href="${enumHref("btl_chr_info")}"><code>sora.btl_chr_info</code></a>、<a href="${enumHref("btl_ai_cond")}"><code>sora.btl_ai_cond</code></a>、<a href="${enumHref("btl_ai_target")}"><code>sora.btl_ai_target</code></a>。`,
-                `Inspect battle enums: <a href="${enumHref("btl_skill_kind")}"><code>sora.btl_skill_kind</code></a>, <a href="${enumHref("btl_chr_info")}"><code>sora.btl_chr_info</code></a>, <a href="${enumHref("btl_ai_cond")}"><code>sora.btl_ai_cond</code></a>, <a href="${enumHref("btl_ai_target")}"><code>sora.btl_ai_target</code></a>.`
-              )}</p>
+              ${codeBlock(`local FLAG_FIRST_GREET = 4200
+
+if not sora.sys.flag(FLAG_FIRST_GREET) then
+    sora.sys.set_flag(FLAG_FIRST_GREET)
+    -- ${t("仅首次触发的剧情或奖励", "First-time dialogue or reward")}
+end
+
+-- ${t("需要重播或重置状态时清除标志位", "Clear flag if state should reset")}
+sora.sys.reset_flag(FLAG_FIRST_GREET)`, "Lua")}
             `,
           },
           {
-            id: "party-items",
-            title: t("队伍编成、道具与 sora.id.*", "Party, Items, Mira & sora.id.*"),
-            summary: t("sora.party.* 入队查询、sora.item.* 道具/米拉增减与名称查表", "sora.party.* membership, sora.item.* inventory/mira, and sora.id.* lookups"),
-            keywords: "party join is_join item add sub count_get gold_add mira sora.id.item",
+            id: "party",
+            title: t("队伍编成", "Party Roster"),
+            summary: t("sora.party.* 队员入队、查询在队状态与人数统计", "Managing party membership and roster queries via sora.party.*"),
+            keywords: "party join is_join get_chr_count roster member",
             render: () => `
-              <h1>${t("队伍编成、道具与 sora.id.*", "Party, Items, Mira & sora.id.*")}</h1>
+              <h1>${t("队伍编成", "Party Roster")}</h1>
               <p class="doc-lead">${t(
-                `队员入离队由 <a href="${cmdHref("party")}"><code>sora.party.*</code></a> 控制，道具与米拉（金钱）由 <a href="${cmdHref("item")}"><code>sora.item.*</code></a> 控制；配合只读 <a href="#/enums/id-tables"><code>sora.id.*</code></a> 表可避免硬编码数字 ID。`,
-                `Party roster is controlled by <a href="${cmdHref("party")}"><code>sora.party.*</code></a> and inventory/mira by <a href="${cmdHref("item")}"><code>sora.item.*</code></a>; combine with frozen <a href="#/enums/id-tables"><code>sora.id.*</code></a> tables to avoid magic IDs.`
+                `<a href="${cmdHref("party")}"><code>sora.party.*</code></a>（18 条命令）管理队员加入、离队、在队判定与当前队伍人数查询。`,
+                `<a href="${cmdHref("party")}"><code>sora.party.*</code></a> (18 commands) controls joining, leaving, membership checks, and party count queries.`
               )}</p>
-              ${codeBlock(`-- ${t("检查约书亚是否在队中；若不在则加入队伍", "Check if Joshua is in party; join if not")}
+              ${codeBlock(`-- ${t("若约书亚尚未入队，则将其加入当前队伍", "Add Joshua to the active party if not already joined")}
 if sora.party.is_join(sora.chara.JOSHUA) == 0 then
     sora.party.join(sora.chara.JOSHUA)
 end
 
--- ${t("使用 sora.id.item 名称查表发放道具并增加米拉", "Grant items using sora.id.item and award Mira")}
-local tear_balm = sora.id.item["回复药"] or 100
+local member_count = sora.party.get_chr_count()
+print("party size:", member_count)`, "Lua")}
+            `,
+          },
+          {
+            id: "items",
+            title: t("道具与米拉", "Items & Mira"),
+            summary: t("sora.item.add / sub / count_get 与 sora.item.gold_add", "Inventory management and Mira via sora.item.*"),
+            keywords: "item add sub count_get gold_add mira inventory",
+            render: () => `
+              <h1>${t("道具与米拉", "Items & Mira")}</h1>
+              <p class="doc-lead">${t(
+                `<a href="${cmdHref("item")}"><code>sora.item.*</code></a> 负责背包道具增减、持有量查询以及米拉（金钱）增减。道具编号建议通过 <a href="#/guide/id-lookup"><code>sora.id.item</code></a> 反查。`,
+                `<a href="${cmdHref("item")}"><code>sora.item.*</code></a> handles inventory additions, removals, counts, and Mira adjustments. Look up item IDs via <a href="#/guide/id-lookup"><code>sora.id.item</code></a>.`
+              )}</p>
+              ${codeBlock(`local tear_balm = sora.id.item["回复药"] or 100
+
+-- ${t("发放 5 个道具并弹出获得提示，同时增加 1500 米拉", "Grant 5 items with pickup toast and add 1500 Mira")}
 sora.item.add(tear_balm, 5, true)
 sora.item.gold_add(1500)
 
--- ${t("扣除任务道具前先检查持有数量", "Check inventory count before consuming an item")}
+-- ${t("扣除任务道具前先检查背包余量", "Check inventory count before consuming")}
 if sora.item.count_get(tear_balm) >= 1 then
     sora.item.sub(tear_balm, 1)
 end`, "Lua")}
             `,
           },
           {
-            id: "quests-flags",
-            title: t("任务状态、BP 汇报与系统标志位", "Quests, BP & System Flags"),
-            summary: t("sora.quest.* 游击士委托、BP 奖励与 sora.sys.flag 全局剧情旗标", "sora.quest.* bracer quests, BP awards, and sora.sys.flag story flags"),
-            keywords: "quest set_flag set_state set_add_bp quest_state sys flag set_flag reset_flag",
+            id: "quests",
+            title: t("游击士委托与 BP", "Quests & BP"),
+            summary: t("sora.quest.* 委托状态、步骤推进、额外 BP 与汇报界面", "Bracer quests, steps, bonus BP, and guild reporting via sora.quest.*"),
+            keywords: "quest set_flag set_state set_add_bp quest_state open_report bp",
             render: () => `
-              <h1>${t("任务状态、BP 汇报与系统标志位", "Quests, BP & System Flags")}</h1>
+              <h1>${t("游击士委托与 BP", "Quests & BP")}</h1>
               <p class="doc-lead">${t(
-                `全局剧情进度旗标由 <a href="${cmdHref("sys")}"><code>sora.sys.flag / set_flag / reset_flag</code></a> 读写，游击士协会委托与 BP 结算由 <a href="${cmdHref("quest")}"><code>sora.quest.*</code></a> 与 <a href="${enumHref("quest_state")}"><code>sora.quest_state</code></a> 控制。`,
-                `Global story flags use <a href="${cmdHref("sys")}"><code>sora.sys.flag / set_flag / reset_flag</code></a>, while Bracer Guild quests and BP use <a href="${cmdHref("quest")}"><code>sora.quest.*</code></a> and <a href="${enumHref("quest_state")}"><code>sora.quest_state</code></a>.`
+                `<a href="${cmdHref("quest")}"><code>sora.quest.*</code></a> 与 <a href="${enumHref("quest_state")}"><code>sora.quest_state</code></a> 负责游击士手册中的委托接取、步骤标志、BP 加分与协会汇报流程。`,
+                `<a href="${cmdHref("quest")}"><code>sora.quest.*</code></a> and <a href="${enumHref("quest_state")}"><code>sora.quest_state</code></a> control Bracer Notebook quests, steps, bonus BP, and guild reports.`
               )}</p>
-              <h2>${t("剧情标志位（System Flags）", "Story Flags (sora.sys.flag)")}</h2>
-              ${codeBlock(`local FLAG_TALKED_TO_NPC = 4200
-if not sora.sys.flag(FLAG_TALKED_TO_NPC) then
-    sora.sys.set_flag(FLAG_TALKED_TO_NPC)
-    -- ${t("首次对话触发奖励...", "First-time conversation reward...")}
-end`, "Lua")}
-              <h2>${t("委托推进与 BP 加分（sora.quest.*）", "Quest Progression & Bonus BP")}</h2>
               ${codeBlock(`local qid = sora.id.quest["rolent_sub_01"] or 10
 
--- ${t("开始委托并点亮步骤 1", "Start quest and mark step 1")}
+-- ${t("登记委托并显示在手册中，点亮步骤 1", "Start quest, reveal it in notebook, and set step 1")}
 sora.quest.set_state(qid, sora.quest_state.STARTED | sora.quest_state.SHOWN)
 sora.quest.set_flag(qid, 1)
 
--- ${t("完成委托并附加额外 BP", "Complete quest and award bonus BP")}
+-- ${t("完成委托并附加 2 点额外 BP", "Complete quest with +2 bonus BP")}
 sora.quest.set_add_bp(qid, 2)
 sora.quest.set_state(qid, sora.quest_state.DONE)`, "Lua")}
             `,
           },
           {
-            id: "shop-save",
-            title: t("商店交互与存档系统", "Shops & Save System"),
-            summary: t("sora.shop.* 打开商店菜单与 sora.savedata.* 自动/手动存档", "Opening shops with sora.shop.* and saving via sora.savedata.*"),
-            keywords: "shop execute open close wait_close savedata auto_save open_menu chapter_save",
+            id: "shop",
+            title: t("商店界面", "Shops"),
+            summary: t("sora.shop.execute / wait_close 打开商店与工房交互", "Opening shops and orbment workshops via sora.shop.*"),
+            keywords: "shop execute open close wait_close guest action",
             render: () => `
-              <h1>${t("商店交互与存档系统", "Shops & Save System")}</h1>
+              <h1>${t("商店界面", "Shops")}</h1>
               <p class="doc-lead">${t(
-                `武器/道具/工房等商店流程由 <a href="${cmdHref("shop")}"><code>sora.shop.*</code></a> 驱动，自动存档与手动存档界面由 <a href="${cmdHref("savedata")}"><code>sora.savedata.*</code></a> 触发。`,
-                `Shops and orbment workshops are driven by <a href="${cmdHref("shop")}"><code>sora.shop.*</code></a>, and save menus / autosaves are triggered via <a href="${cmdHref("savedata")}"><code>sora.savedata.*</code></a>.`
+                `<a href="${cmdHref("shop")}"><code>sora.shop.*</code></a>（10 条命令）用于从 NPC 对话或柜台触发道具店、武器店与导力工房菜单并等待玩家退出。`,
+                `<a href="${cmdHref("shop")}"><code>sora.shop.*</code></a> (10 commands) launches item shops, weapon shops, and orbment workshops from NPC scripts.`
               )}</p>
-              <h2>${t("打开商店并等待玩家关闭", "Opening a Shop & Waiting for Close")}</h2>
-              ${codeBlock(`-- ${t("执行商店 ID 12（槽位 0）并等待玩家退出商店界面", "Run shop ID 12 on slot 0 and wait until closed")}
+              ${codeBlock(`-- ${t("打开商店 ID 12（槽位 0）并等待玩家关闭界面", "Launch shop ID 12 on slot 0 and wait until closed")}
 sora.shop.execute(12, 0)
 sora.shop.wait_close()`, "Lua")}
-              <h2>${t("自动存档与章节存档提示", "Autosave & Chapter Save Menu")}</h2>
-              ${codeBlock(`-- ${t("关键剧情后后台静默自动存档", "Trigger silent autosave after an important scene")}
+            `,
+          },
+          {
+            id: "savedata",
+            title: t("存档系统", "Save System"),
+            summary: t("sora.savedata.auto_save / open_menu / auto_chapter_save", "Autosave, manual save menu, and chapter saves via sora.savedata.*"),
+            keywords: "savedata auto_save open_menu capture_thumbnail auto_chapter_save",
+            render: () => `
+              <h1>${t("存档系统", "Save System")}</h1>
+              <p class="doc-lead">${t(
+                `<a href="${cmdHref("savedata")}"><code>sora.savedata.*</code></a> 提供静默自动存档、手动存档界面以及章节结算自动存档。`,
+                `<a href="${cmdHref("savedata")}"><code>sora.savedata.*</code></a> provides silent autosaves, the manual save menu, and end-of-chapter autosaves.`
+              )}</p>
+              ${codeBlock(`-- ${t("关键事件结束后触发静默自动存档", "Trigger a silent autosave after an important scene")}
 sora.savedata.auto_save()
 
--- ${t("或在章节结束时弹出手动存档界面", "Or open the manual save menu at chapter end")}
+-- ${t("弹出手动存档界面（槽位 0）", "Open the manual save menu")}
 sora.savedata.open_menu(0)`, "Lua")}
             `,
           },
@@ -791,73 +915,117 @@ sora.savedata.open_menu(0)`, "Lua")}
       },
 
       /* ================================================================= */
-      /* 7. Toolchain & Debug                                              */
+      /* 7. Battle                                                         */
+      /* ================================================================= */
+      {
+        title: t("战斗系统", "Battle"),
+        pages: [
+          {
+            id: "battle-trigger",
+            title: t("剧情战斗触发", "Scripted Battles"),
+            summary: t("sora.btl.start 触发指定编成战斗与战斗标志", "Launching scripted encounters via sora.btl.start"),
+            keywords: "btl battle start encounter table script_name",
+            render: () => `
+              <h1>${t("剧情战斗触发", "Scripted Battles")}</h1>
+              <p class="doc-lead">${t(
+                `剧情脚本通过 <a href="${cmdHref("btl", "start")}"><code>sora.btl.start</code></a> 启动指定编成表的战斗，并在战斗结束后自动恢复当前剧情协程继续执行。`,
+                `Scenario scripts launch encounters via <a href="${cmdHref("btl", "start")}"><code>sora.btl.start</code></a> and automatically resume once the battle finishes.`
+              )}</p>
+              ${codeBlock(`-- ${t("按战斗编成名启动剧情战", "Start a scripted battle by formation ID")}
+sora.btl.start("btl_rolent_boss")`, "Lua")}
+            `,
+          },
+          {
+            id: "battle-ai",
+            title: t("魔兽 AI 编写", "Monster AI Scripting"),
+            summary: t("ai_skill / ai_algo / ai_summon 与战况查询（btl_chr_info）", "Registering enemy skills, AI weights, summons, and state queries"),
+            keywords: "btl ai_skill ai_algo ai_summon get_chr_info btl_skill_kind btl_chr_info btl_ai_cond",
+            render: () => `
+              <h1>${t("魔兽 AI 编写", "Monster AI Scripting")}</h1>
+              <p class="doc-lead">${t(
+                `魔兽与 Boss AI 脚本位于 <code>script_sc/btl/</code>，通过 <a href="${cmdHref("btl")}"><code>sora.btl.*</code></a> 登记技能（<code>ai_skill</code>）、行动权重（<code>ai_algo</code>）、召唤增援与实时战况判定。`,
+                `Monster and boss AI scripts live under <code>script_sc/btl/</code>, registering skills (<code>ai_skill</code>), decision rules (<code>ai_algo</code>), summons, and battle state checks.`
+              )}</p>
+              ${codeBlock(`-- ${t("查询自身 HP 百分比触发二阶段召唤", "Check self HP% for a phase-2 summon")}
+local hp_ratio = sora.btl.get_chr_info(sora.chara.OWNER, sora.btl_chr_info.HP_PERCENT)
+if hp_ratio <= 50 then
+    sora.btl.ai_summon(0, "m0010", 0, 0)
+end`, "Lua")}
+              <p>${t(
+                `常用战斗枚举：<a href="${enumHref("btl_skill_kind")}"><code>sora.btl_skill_kind</code></a>、<a href="${enumHref("btl_chr_info")}"><code>sora.btl_chr_info</code></a>、<a href="${enumHref("btl_ai_cond")}"><code>sora.btl_ai_cond</code></a>、<a href="${enumHref("btl_ai_target")}"><code>sora.btl_ai_target</code></a>。`,
+                `Key battle enums: <a href="${enumHref("btl_skill_kind")}"><code>sora.btl_skill_kind</code></a>, <a href="${enumHref("btl_chr_info")}"><code>sora.btl_chr_info</code></a>, <a href="${enumHref("btl_ai_cond")}"><code>sora.btl_ai_cond</code></a>, <a href="${enumHref("btl_ai_target")}"><code>sora.btl_ai_target</code></a>.`
+              )}</p>
+            `,
+          },
+        ],
+      },
+
+      /* ================================================================= */
+      /* 8. Toolchain & Debug                                              */
       /* ================================================================= */
       {
         title: t("工具链与调试", "Toolchain & Debug"),
         pages: [
           {
             id: "scp2lua",
-            title: t("scp2lua 反编译与元数据同步", "scp2lua Decompiler & Metadata"),
+            title: t("scp2lua 工具链", "scp2lua Toolchain"),
             summary: t("批量反编译原版 .dat、生成双语 sora.meta.lua 与同步文档数据", "Batch decompiling vanilla .dat, generating sora.meta.lua, and syncing docs"),
             keywords: "scp2lua batch decompile gen-meta build_i18n build_lua_sdk_data",
             render: () => `
-              <h1><code>scp2lua</code> ${t("反编译与元数据同步", "Decompiler & Metadata Toolchain")}</h1>
+              <h1><code>scp2lua</code> ${t("工具链", "Toolchain")}</h1>
               <p class="doc-lead">${t(
-                "<code>tools/scp2lua</code> 是 OpenSora1st 的官方反编译与元数据工具链，负责将游戏原版 <code>.dat</code>（<code>#scp</code>）批量反编译为带强类型枚举的 <code>.lua</code>，并生成 <code>sora_runtime.lua</code> 与双语 <code>sora.meta.lua</code>。",
-                "<code>tools/scp2lua</code> decompiles vanilla <code>.dat</code> (<code>#scp</code>) scripts into typed Lua with enum constants and generates <code>sora_runtime.lua</code> plus bilingual <code>sora.meta.lua</code>."
+                "<code>tools/scp2lua</code> 负责将原版 <code>.dat</code>（<code>#scp</code>）批量反编译为强类型 <code>.lua</code>，并生成 <code>sora_runtime.lua</code> 与双语 <code>sora.meta.lua</code>。",
+                "<code>tools/scp2lua</code> batch-decompiles vanilla <code>.dat</code> scripts into typed Lua and generates <code>sora_runtime.lua</code> plus bilingual <code>sora.meta.lua</code>."
               )}</p>
-              <h2>${t("常用命令行", "Common Commands")}</h2>
-              ${codeBlock(`# 1. ${t("批量反编译全部原版 789 个 .dat 脚本到 vanilla_lua", "Batch-decompile all 789 vanilla .dat scripts")}
+              ${codeBlock(`# 1. ${t("批量反编译全部原版 789 个 .dat 脚本", "Batch-decompile all 789 vanilla .dat scripts")}
 PYTHONPATH=tools python3 -m scp2lua batch --game sora1st --game-dir "<GameDir>" -o "<GameDir>/sora_ext/mods/vanilla_lua"
 
-# 2. ${t("更新签名或枚举后重新生成双语 i18n、sora_runtime.lua 与 sora.meta.lua", "Regenerate i18n, sora_runtime.lua, and bilingual sora.meta.lua")}
+# 2. ${t("重新生成双语 i18n、sora_runtime.lua 与 sora.meta.lua", "Regenerate i18n, sora_runtime.lua, and bilingual sora.meta.lua")}
 PYTHONPATH=tools python3 tools/scp2lua/games/sora1st/builders/build_i18n.py
 PYTHONPATH=tools python3 -m scp2lua gen-meta --game sora1st --default-lang zh-CN --validate
 
-# 3. ${t("同步更新本 SDK 文档站的数据文件", "Refresh this SDK documentation site's data bundle")}
+# 3. ${t("同步更新本 SDK 文档站数据", "Refresh this SDK documentation site's data bundle")}
 python3 docs/scripts/build_lua_sdk_data.py`, "Bash", false)}
             `,
           },
           {
             id: "troubleshooting",
-            title: t("常见问题与排错清单", "Troubleshooting Checklist"),
+            title: t("常见问题排错", "Troubleshooting"),
             summary: t("常见报错现象、根因定位与解决方法速查表", "Quick diagnosis table for common runtime, reload, and sandbox errors"),
             keywords: "troubleshooting error nil instruction limit varout readonly hot reload log",
             render: () => `
-              <h1>${t("常见问题与排错清单", "Troubleshooting Checklist")}</h1>
+              <h1>${t("常见问题排错", "Troubleshooting")}</h1>
               <p class="doc-lead">${t(
-                "所有编译报错、Lua 运行堆栈与热重载状态都会写入 <code>&lt;游戏目录&gt;/logs/sora_1str_*.log</code>，按标签 <code>[LuaRuntime]</code> / <code>[LuaProgram]</code> / <code>[LuaThread]</code> / <code>[LuaHotReload]</code> 检索即可定位。",
-                "All compile errors, Lua tracebacks, and reload events are written to <code>&lt;GameDir&gt;/logs/sora_1str_*.log</code> under <code>[LuaRuntime]</code>, <code>[LuaProgram]</code>, <code>[LuaThread]</code>, and <code>[LuaHotReload]</code>."
+                "所有编译报错、Lua 运行堆栈与热重载状态均记录在 <code>&lt;游戏目录&gt;/logs/sora_1str_*.log</code>，按 <code>[LuaRuntime]</code> / <code>[LuaProgram]</code> / <code>[LuaThread]</code> / <code>[LuaHotReload]</code> 检索即可定位。",
+                "Compile errors, Lua tracebacks, and reload events are logged in <code>&lt;GameDir&gt;/logs/sora_1str_*.log</code> under <code>[LuaRuntime]</code>, <code>[LuaProgram]</code>, <code>[LuaThread]</code>, and <code>[LuaHotReload]</code>."
               )}</p>
-              <h2>${t("高频排错对照表", "Common Errors & Fixes")}</h2>
               ${tableWrap(`<table class="tbl">
                 <thead><tr><th>${t("报错现象", "Symptom")}</th><th>${t("根因", "Root Cause")}</th><th>${t("解决方法", "Fix")}</th></tr></thead>
                 <tbody>
                   <tr>
-                    <td><code>attempt to index a nil value (field 'menu_kind' / 'anime_play_flag' ...)</code></td>
-                    <td>${t("当前运行的是旧版 <code>sora_1str.exe</code>，内嵌 <code>sora_runtime.lua</code> 尚未包含新版枚举，而磁盘热重载了新反编译脚本。", "Running an older <code>sora_1str.exe</code> whose embedded <code>sora_runtime.lua</code> predates newly added enums.")}</td>
-                    <td>${t("关闭旧进程并重启最新版 <code>sora_1str.exe</code>。", "Restart with the latest built <code>sora_1str.exe</code>.")}</td>
+                    <td><code>attempt to index a nil value (field 'menu_kind' / ...)</code></td>
+                    <td>${t("运行的旧版 <code>sora_1str.exe</code> 内嵌 <code>sora_runtime.lua</code> 尚未包含新枚举，却热重载了新脚本。", "Older <code>sora_1str.exe</code> predates newly added enums in embedded <code>sora_runtime.lua</code>.")}</td>
+                    <td>${t("关闭旧进程并重启最新版 <code>sora_1str.exe</code>。", "Restart with the latest <code>sora_1str.exe</code>.")}</td>
                   </tr>
                   <tr>
                     <td><code>script aborted: instruction limit exceeded</code></td>
-                    <td>${t("单次恢复执行超过 1,000,000 条指令（常见于 <code>while true</code> 循环内漏写等待）。", "Exceeded 1,000,000 instructions in a single resume (usually an unyielding loop).")}</td>
-                    <td>${t("在轮询循环内加入 <code>sora.sys.wait(0.0)</code>（每帧让出一次）。", "Add <code>sora.sys.wait(0.0)</code> inside the polling loop.")}</td>
+                    <td>${t("单次恢复执行超过 1,000,000 条指令（常见于死循环漏写等待）。", "Exceeded 1,000,000 instructions in one resume (unyielding loop).")}</td>
+                    <td>${t("在循环中加入 <code>sora.sys.wait(0.0)</code>。", "Add <code>sora.sys.wait(0.0)</code> inside the loop.")}</td>
                   </tr>
                   <tr>
                     <td><code>sora.cmd(..., varout) expected sora.ref</code></td>
-                    <td>${t("向 <code>varout</code> 参数直接传入了普通数字/变量而非 <code>sora.ref</code>。", "Passed a plain value instead of a <code>sora.ref</code> to a <code>varout</code> parameter.")}</td>
-                    <td>${t("改用 <code>local x = sora.ref(0.0)</code> 并在调用后读取 <code>x.v</code>。", "Pass <code>local x = sora.ref(0.0)</code> and read <code>x.v</code> afterward.")}</td>
+                    <td>${t("向 <code>varout</code> 参数直接传入了普通变量而非 <code>sora.ref</code>。", "Passed a plain value instead of <code>sora.ref</code>.")}</td>
+                    <td>${t("改用 <code>local x = sora.ref(0.0)</code> 并读取 <code>x.v</code>。", "Use <code>local x = sora.ref(0.0)</code> and read <code>x.v</code>.")}</td>
                   </tr>
                   <tr>
                     <td><code>attempt to modify read-only table</code></td>
-                    <td>${t("尝试改写 <code>sora.*</code>、<code>sora.id.*</code> 或 <code>math/string/table</code> 等冻结只读表。", "Attempted to mutate a frozen proxy (<code>sora.*</code>, <code>sora.id.*</code>, or stdlib).")}</td>
-                    <td>${t("将可变状态存入 <code>local</code> 变量或 <code>globals.*</code>。", "Store mutable state in locals or <code>globals.*</code>.")}</td>
+                    <td>${t("尝试改写 <code>sora.*</code>、<code>sora.id.*</code> 或标准库只读表。", "Attempted to mutate a frozen read-only proxy.")}</td>
+                    <td>${t("将可变状态存入 <code>local</code> 或 <code>globals.*</code>。", "Store mutable state in locals or <code>globals.*</code>.")}</td>
                   </tr>
                   <tr>
-                    <td>${t("保存 .lua 后没有热重载", "Saving .lua does not trigger reload")}</td>
-                    <td>${t("1) <code>config.json</code> 未开启 <code>lua_hot_reload</code>；2) 该脚本尚未被加载；3) 语法错误被回滚。", "1) <code>lua_hot_reload</code> is false; 2) script is not currently loaded; 3) syntax error rolled back.")}</td>
-                    <td>${t("在日志中搜索 <code>[LuaHotReload]</code> 与 <code>[LuaProgram]</code> 确认编译状态。", "Check <code>[LuaHotReload]</code> and <code>[LuaProgram]</code> lines in the log.")}</td>
+                    <td>${t("保存 .lua 后没有热重载", "Saving .lua does not reload")}</td>
+                    <td>${t("1) <code>config.json</code> 未开启 <code>lua_hot_reload</code>；2) 脚本未加载；3) 语法错误被回滚。", "1) <code>lua_hot_reload</code> disabled; 2) script not loaded; 3) syntax error rolled back.")}</td>
+                    <td>${t("在日志中查看 <code>[LuaHotReload]</code> 与 <code>[LuaProgram]</code>。", "Inspect <code>[LuaHotReload]</code> and <code>[LuaProgram]</code> in the log.")}</td>
                   </tr>
                 </tbody>
               </table>`)}
