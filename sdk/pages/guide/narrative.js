@@ -5,6 +5,14 @@ SdkDocs.registerGuideGroup((lang) => {
   const t = (zh, en) => (isEn ? en : zh);
   const { codeBlock, callout, tableWrap, cmdHref, enumHref } = SdkDocs;
 
+  function iconPreviewPill(sheet, cellIdx, code, label, wide) {
+    const col = cellIdx % 21;
+    const row = Math.floor(cellIdx / 21);
+    const cls = `icon-sprite icon-sprite-sm icon-sprite-${sheet}${wide ? " icon-sprite-wide" : ""}`;
+    const pos = `background-position:-${col * 24}px -${row * 24}px`;
+    return `<button type="button" class="icon-preview-pill" data-copy="&lt;I${code}&gt;" title="${t("点击复制", "Click to copy")} &lt;I${code}&gt;"><span class="icon-swatch-sm"><span class="${cls}" style="${pos}"></span></span><code>&lt;I${code}&gt;</code><span>${label}</span></button>`;
+  }
+
   return {
     title: t("剧情与对话", "Events & Dialogue"),
     pages: [
@@ -198,19 +206,42 @@ sora.event.maya_scene_release(0)`, "Lua")}
             </tbody>
           </table>`)}
 
-          <h3>${t("4.4 行内图标：&lt;I编号&gt;", "4.4 Inline Icons: &lt;IId&gt;")}</h3>
+          <h3 data-anchor="inline-icons">${t("4.4 行内图标：&lt;I编号&gt;", "4.4 Inline Icons: &lt;IId&gt;")}</h3>
           <p>${t(
-            "<code>&lt;I编号&gt;</code> 在文字行内嵌入一个与字高等高的图标（部分宽按键会自动加宽）；手柄与键鼠按键图标会根据玩家当前输入设备及系统键位设置自动切换外观：",
-            "<code>&lt;IId&gt;</code> embeds an inline glyph-sized icon (wide keys expand automatically); controller and keyboard prompt icons adapt dynamically to the player's active input device and key bindings:"
+            "<code>&lt;I编号&gt;</code> 在文字行内嵌入一个与字高等高的图标（部分宽按键会自动加宽）；手柄与键鼠按键图标会根据玩家当前输入设备及系统键位设置自动切换外观。以下为部分常用原图示例（点击即可复制标签）：",
+            "<code>&lt;IId&gt;</code> embeds an inline glyph-sized icon (wide keys expand automatically); controller and keyboard prompt icons adapt dynamically to the player's active input device and key bindings. Representative in-game sprites (click to copy):"
           )}</p>
+          <div class="icon-preview-strip">
+            ${iconPreviewPill("ui", 1, 1, t("回复药", "Potion"), false)}
+            ${iconPreviewPill("ui", 44, 44, t("火属性", "Fire"), false)}
+            ${iconPreviewPill("ui", 114, 114, t("火耀晶片", "Fire Sepith"), false)}
+            ${iconPreviewPill("ui", 275, 275, t("S 级", "Rank S"), false)}
+            ${iconPreviewPill("ui", 315, 315, t("毒", "Poison"), false)}
+            ${iconPreviewPill("ui", 357, 357, "STR↑", false)}
+            ${iconPreviewPill("ui", 405, 405, "SHOP", false)}
+            ${iconPreviewPill("ui", 408, 408, t("宝箱", "Chest"), false)}
+            ${iconPreviewPill("ui", 426, 426, t("主线 !", "Main !"), false)}
+            ${iconPreviewPill("ui", 433, 433, t("艾丝蒂尔", "Estelle"), false)}
+            ${iconPreviewPill("btn", 189 + 1, 1001, t("手柄下键", "Pad Bottom"), false)}
+            ${iconPreviewPill("btn", 189 + 4, 1004, t("左肩键", "Shoulder L"), true)}
+            ${iconPreviewPill("btn", 1232 - 785, 1232, "Esc", false)}
+            ${iconPreviewPill("btn", 1331 - 785, 1331, t("鼠标左键", "Mouse L"), false)}
+          </div>
+          <div class="icon-cta">
+            <span class="icon-cta-text">${t(
+              "需要查找全部 <strong>385 枚游戏原图图标</strong>（含道具、七曜属性、异常状态、地图标记、5 种手柄外观实时切换与全部键鼠图标）以及 <strong>90 个动态动作编号</strong>？",
+              "Browse all <strong>385 extracted game icon sprites</strong> (items, elements, status ailments, map markers, live 5-controller style switcher, full keyboard/mouse keys) and <strong>90 dynamic action IDs</strong>:"
+            )}</span>
+            <a class="icon-cta-link" href="#/enums/icons">${t("打开完整图标对照图鉴 →", "Open Full Icon Gallery →")}</a>
+          </div>
           ${tableWrap(`<table class="tbl">
             <thead><tr><th>${t("编号区间", "ID Range")}</th><th>${t("图标类别与行为", "Icon Category & Behavior")}</th></tr></thead>
             <tbody>
-              <tr><td class="mono"><code>0</code> – <code>899</code></td><td>${t("通用 UI 图标：道具类别、七耀属性、异常状态、强化标识、星级与装饰符号（如 <code>&lt;I210&gt;</code>；<code>sora.mes_code.ITEM</code> / <code>SKILL</code> 会自动拼出对应图标）。", "General UI icons: item types, elements, status ailments, buffs, and symbols (e.g. <code>&lt;I210&gt;</code>).")}</td></tr>
-              <tr><td class="mono"><code>900</code> – <code>949</code></td><td>${t("地图探索动作提示图标（自动随手柄/键鼠切换）。", "Field action prompt icons (auto-switches between gamepad and keyboard).")}</td></tr>
-              <tr><td class="mono"><code>1000</code> – <code>1099</code></td><td>${t("手柄按键图标（自动适配 Xbox / PlayStation / Switch 图样；键鼠模式下自动重映射为对应的键盘按键图标）。", "Gamepad button icons (auto-styled by controller type; remaps to bound keyboard keys on KB/M).")}</td></tr>
-              <tr><td class="mono"><code>1100</code> – <code>1359</code></td><td>${t("固定键盘按键与鼠标图标。", "Direct keyboard key and mouse icons.")}</td></tr>
-              <tr><td class="mono"><code>1500</code> – <code>1650</code></td><td>${t("按游戏功能动作映射的动态按键提示（如教学文本中的 <code>&lt;I1531&gt;</code> 魔法键提示，随设备与改键自动同步）。", "Action-bound dynamic button prompts (e.g. <code>&lt;I1531&gt;</code> for Arts in tutorials).")}</td></tr>
+              <tr><td class="mono"><code>1</code> – <code>440</code></td><td>${t("通用 UI 图标：道具装备、武器、七曜属性与耀晶片、威力等级、作用范围、异常状态、能力升降与地图/任务标记（如 <code>&lt;I44&gt;</code> 火属性、<code>&lt;I426&gt;</code> 主线感叹号；<code>sora.mes_code.ITEM</code> / <code>SKILL</code> 会自动拼出对应图标）。", "General UI icons: items, weapons, elements, sepith, ranks, AoE shapes, status ailments, stat buffs, and map/quest markers (e.g. <code>&lt;I44&gt;</code> Fire, <code>&lt;I426&gt;</code> Main Quest !).")}</td></tr>
+              <tr><td class="mono"><code>900</code> – <code>919</code></td><td>${t("地图探索动作提示图标（自动随手柄/键鼠与自定义改键切换）。", "Field action prompt icons (auto-switches between gamepad and keyboard bindings).")}</td></tr>
+              <tr><td class="mono"><code>1000</code> – <code>1054</code></td><td>${t("手柄按键图标（自动适配 Xbox / PS5 / PS4 / Switch / Steam Deck 5 种图样；键鼠模式下自动重映射为对应的键盘按键图标）。", "Gamepad button icons (auto-styled across Xbox / PS5 / PS4 / Switch / Steam Deck; remaps to bound keyboard keys on KB/M).")}</td></tr>
+              <tr><td class="mono"><code>1100</code> – <code>1359</code></td><td>${t("固定键盘按键与鼠标图标（F1–F12、字母数字、修饰/方向键、小键盘、鼠标键与滚轮）。", "Direct keyboard key and mouse icons (F1–F12, alphanumeric, modifiers, numpad, mouse buttons & wheel).")}</td></tr>
+              <tr><td class="mono"><code>1500</code> – <code>1605</code></td><td>${t("按游戏功能动作映射的动态按键提示（如教学文本中的 <code>&lt;I1531&gt;</code> 战斗魔法键、<code>&lt;I1516&gt;</code> 确认键，随设备与改键自动同步）。", "Action-bound dynamic button prompts (e.g. <code>&lt;I1531&gt;</code> Battle Arts, <code>&lt;I1516&gt;</code> Decide in tutorials).")}</td></tr>
             </tbody>
           </table>`)}
 
@@ -345,6 +376,28 @@ end)`, "Lua")}
             "Use <a href=\"" + cmdHref("mes", "message_close") + "\"><code>sora.mes.message_close(chara_id, mode)</code></a> to close windows externally: pass <code>sora.chara.NONE</code> for all speakers, with <a href=\"" + enumHref("mes_close_mode") + "\"><code>FINISH</code></a> (fade out) or <code>ABORT</code> (immediate)."
           ))}
         `,
+        mount: (articleEl) => {
+          articleEl.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-copy]");
+            if (!btn) return;
+            const text = btn.getAttribute("data-copy");
+            if (!text) return;
+            navigator.clipboard?.writeText(text).catch(() => {});
+            btn.classList.add("copied");
+            setTimeout(() => btn.classList.remove("copied"), 900);
+            let toast = document.getElementById("icon-copy-toast");
+            if (!toast) {
+              toast = document.createElement("div");
+              toast.id = "icon-copy-toast";
+              toast.className = "icon-toast";
+              document.body.appendChild(toast);
+            }
+            toast.textContent = isEn ? `Copied ${text}` : `已复制 ${text}`;
+            toast.hidden = false;
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => { toast.hidden = true; }, 1500);
+          });
+        },
       },
       {
         id: "menus-choices",
