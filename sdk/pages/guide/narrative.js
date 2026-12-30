@@ -165,20 +165,90 @@ sora.event.maya_scene_release(0)`, "Lua")}
             "For arbitrary colors outside presets, use <code>&lt;cRGB&gt;</code> or <code>&lt;cRGBA&gt;</code> paired with <code>&lt;/c&gt;</code>, where each digit <code>0..9</code> maps linearly to <code>0.0..1.0</code> (e.g. <code>&lt;c940&gt;orange&lt;/c&gt;</code>)."
           )}</p>
 
-          <h2>${t("4. 完整内联富文本与演出标签速查", "4. All Inline Rich-Text & Staging Tags")}</h2>
+          <h2>${t("4. 内联排版、节奏、图标与对话框演出标签详解", "4. Inline Formatting, Pacing, Icon & Staging Tags")}</h2>
+          <p>${t(
+            "除颜色与 3D 表情外，正文字符串还支持以下全部内联标签，可按需组合写入 <code>sora.mes.talk</code>、<code>sora.mes.message</code> 与 <code>sora.mes.popup</code>：",
+            "Beyond colors and 3D facial tags, dialogue strings support all inline tags below across <code>sora.mes.talk</code>, <code>sora.mes.message</code>, and <code>sora.mes.popup</code>:"
+          )}</p>
+
+          <h3>${t("4.1 字号：&lt;S0&gt;–&lt;S9&gt; 与 &lt;s像素&gt;", "4.1 Font Size: &lt;S0&gt;–&lt;S9&gt; &amp; &lt;sPx&gt;")}</h3>
+          <p>${t(
+            "标准正文基准字号为 <strong>27 px</strong>。<code>&lt;S0&gt;</code>–<code>&lt;S9&gt;</code> 切换 10 档预设字号，<code>&lt;s像素&gt;</code> 直接指定任意像素高度（如 <code>&lt;s36&gt;</code>）。<strong>注意：字号没有 <code>&lt;/S&gt;</code> 关闭标签</strong>，放大局部文字后须显式写 <code>&lt;s27&gt;</code>（或对应预设）恢复正常大小。",
+            "Standard body size is <strong>27 px</strong>. <code>&lt;S0&gt;</code>–<code>&lt;S9&gt;</code> pick from 10 presets while <code>&lt;sPx&gt;</code> sets any exact pixel height (e.g. <code>&lt;s36&gt;</code>). <strong>There is no closing <code>&lt;/S&gt;</code> tag</strong>—reset back explicitly with <code>&lt;s27&gt;</code>."
+          )}</p>
           ${tableWrap(`<table class="tbl">
-            <thead><tr><th>${t("标签语法", "Tag Syntax")}</th><th>${t("效果说明", "Effect")}</th></tr></thead>
+            <thead><tr><th>${t("预设标签", "Preset")}</th><th class="num">&lt;S0&gt;</th><th class="num">&lt;S1&gt;</th><th class="num">&lt;S2&gt;</th><th class="num">&lt;S3&gt;</th><th class="num">&lt;S4&gt;</th><th class="num">&lt;S5&gt;</th><th class="num">&lt;S6&gt;</th><th class="num">&lt;S7&gt;</th><th class="num">&lt;S8&gt;</th><th class="num">&lt;S9&gt;</th></tr></thead>
             <tbody>
-              <tr><td class="mono nowrap"><code>&lt;S0&gt;</code>..<code>&lt;S9&gt;</code> / <code>&lt;s像素&gt;</code></td><td>${t("切换字号：<code>S0..S9</code> 对应 10 档预设（<code>15, 20, 24, 29, 33, 37, 46, 53, 60, 67</code> px，标准基准 <code>27</code> px）；<code>&lt;s36&gt;</code> 直接指定像素字号。", "Font size: <code>S0..S9</code> pick presets (<code>15, 20, 24, 29, 33, 37, 46, 53, 60, 67</code> px; base <code>27</code> px); <code>&lt;s36&gt;</code> sets exact pixel size.")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;B&gt;正文&lt;/B&gt;</code></td><td>${t("<strong>着重号（傍点）</strong>：在区间内每个字上方居中绘制强调圆点，<strong>不是加粗字体</strong>。", "<strong>Emphasis dots (bouten)</strong>: draws emphasis dots centered above each character (not bold weight).")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;R&gt;正文&lt;/R注音&gt;</code></td><td>${t("振假名/注音（Ruby）：注音文字写在 <code>&lt;/R</code> 与 <code>&gt;</code> 之间，居中排布在正文上方（例：<code>&lt;R&gt;游击士&lt;/RBracer&gt;</code>）。", "Ruby annotation: place the ruby text between <code>&lt;/R</code> and <code>&gt;</code> (e.g. <code>&lt;R&gt;游击士&lt;/RBracer&gt;</code>).")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;W毫秒&gt;</code> / <code>&lt;w毫秒&gt;</code></td><td>${t("<code>&lt;W&gt;</code> 修改后续逐字打出的单字间隔毫秒数（如 <code>&lt;W80&gt;</code> 变慢）；<code>&lt;w&gt;</code> 在当前字符处停顿指定毫秒（单句上限 8 处，如 <code>&lt;w300&gt;</code>）。", "<code>&lt;Wms&gt;</code> sets per-character stream delay in ms; <code>&lt;wms&gt;</code> pauses at the current character (up to 8 per message).")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;I编号&gt;</code></td><td>${t("行内插入图标（道具/状态/属性，以及会随当前手柄或键鼠自动切换的按键图标）。", "Inline UI/item/status icon, including controller/keyboard button icons that adapt to the active input device.")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;K&gt;</code> / <code>&lt;KL&gt;</code> / <code>&lt;KR&gt;</code> / <code>&lt;k&gt;</code></td><td>${t("打开说话者的<strong>离屏 3D 半身头像窗</strong>：<code>&lt;K&gt;</code>/<code>&lt;KL&gt;</code> 放左侧，<code>&lt;KR&gt;</code> 放右侧，小写 <code>&lt;k&gt;</code> 按角色朝向与相机方位自动决定左右；在头顶气泡中开启头像模式。", "Opens the speaker's <strong>offscreen 3D portrait window</strong>: <code>&lt;K&gt;</code>/<code>&lt;KL&gt;</code> left, <code>&lt;KR&gt;</code> right, lowercase <code>&lt;k&gt;</code> auto-sides by actor facing vs camera.")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;P0&gt;</code>..<code>&lt;P8&gt;</code> / <code>&lt;K0&gt;</code>..<code>&lt;K8&gt;</code></td><td>${t("控制头顶对话气泡相对角色头部的 9 方位布局与尖角朝向（<code>0</code> 为自动避让选择，<code>1..8</code> 为固定方位）。", "Overrides overhead bubble placement & tail direction around the speaker (<code>0</code>=auto, <code>1..8</code>=fixed directions).")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;T&gt;</code></td><td>${t("隐藏头顶对话气泡的尖角尾巴，常用于内心独白或无指向旁白气泡。", "Hides the speech bubble tail for inner thoughts or narrator bubbles.")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;E编号&gt;</code> / <code>&lt;Es编号&gt;</code></td><td>${t("文字滚到该处时在 3D 头像/角色上同步弹出情绪气泡，编号 = <code>sora.chr_emotion - 22</code>（例：<code>&lt;E1&gt;</code>=冷汗 23、<code>&lt;E3&gt;</code>=问号 25、<code>&lt;E5&gt;</code>=感叹号 27）；<code>&lt;EsN&gt;</code> 为静音版。", "Triggers an overhead/portrait emotion balloon inline at <code>sora.chr_emotion = 22 + N</code> (e.g. <code>&lt;E3&gt;</code>=<code>HATENA</code>, <code>&lt;E5&gt;</code>=<code>BIKKURI</code>); <code>&lt;EsN&gt;</code> is silent.")}</td></tr>
-              <tr><td class="mono nowrap"><code>&lt;#E_0#M_0#B_0&gt;</code> / <code>&lt;#fXYZ&gt;</code></td><td>${t("驱动 3D 角色面部表情、眨眼、口型、腮红与高光（支持 13 个独立通道与帧序列，详见下方第 5 节）。", "Drives 3D character facial expressions, blinking, lip-sync, blush, and highlights across 13 channels (see Section 5 below).")}</td></tr>
+              <tr><td>${t("像素尺寸 (px)", "Size (px)")}</td><td class="num">15</td><td class="num">20</td><td class="num">24</td><td class="num">29</td><td class="num">33</td><td class="num">37</td><td class="num">46</td><td class="num">53</td><td class="num">60</td><td class="num">67</td></tr>
+            </tbody>
+          </table>`)}
+
+          <h3>${t("4.2 着重号 &lt;B&gt;...&lt;/B&gt; 与注音 &lt;R&gt;正文&lt;/R注音&gt;", "4.2 Emphasis Dots &lt;B&gt;...&lt;/B&gt; &amp; Ruby &lt;R&gt;Base&lt;/RText&gt;")}</h3>
+          <ul>
+            <li>${t("<strong><code>&lt;B&gt;正文&lt;/B&gt;</code>（着重号 / 傍点）</strong>：在区间内每个字符正上方居中渲染强调圆点，<strong>不是粗体</strong>；必须成对写 <code>&lt;/B&gt;</code> 关闭。", "<strong><code>&lt;B&gt;text&lt;/B&gt;</code> (Emphasis dots)</strong>: renders bouten dots centered above each character (not bold weight). Must close with <code>&lt;/B&gt;</code>.")}</li>
+            <li>${t("<strong><code>&lt;R&gt;正文&lt;/R注音&gt;</code>（振假名 / 注音）</strong>：注意注音文本写在 <strong><code>&lt;/R</code> 与 <code>&gt;</code> 之间</strong>（例如 <code>&lt;R&gt;游击士&lt;/RBracer&gt;</code>、<code>&lt;R&gt;结晶回路&lt;/RQuartz&gt;</code>），渲染器会自动用小字号居中排在正文上方并留出行距。", "<strong><code>&lt;R&gt;base&lt;/Rruby&gt;</code> (Ruby annotation)</strong>: place the ruby text <strong>between <code>&lt;/R</code> and <code>&gt;</code></strong> (e.g. <code>&lt;R&gt;游击士&lt;/RBracer&gt;</code>). Line spacing adjusts automatically.")}</li>
+          </ul>
+
+          <h3>${t("4.3 逐字速度 &lt;W倍率&gt; 与停顿 &lt;w毫秒&gt;", "4.3 Stream Speed &lt;WRate&gt; &amp; Pause &lt;wMs&gt;")}</h3>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>${t("标签", "Tag")}</th><th>${t("参数含义与范围", "Parameter & Range")}</th><th>${t("示例与说明", "Examples & Notes")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono nowrap"><code>&lt;W数字&gt;</code></td><td>${t("<strong>千分比速度倍率</strong>（基准约 <code>28 字/秒</code>）：<code>1000</code> = 1.0x 原速，数值<strong>越小越慢、越大越快</strong>。", "<strong>Speed multiplier in thousandths</strong> (base ~<code>28 chars/s</code>): <code>1000</code> = 1.0x; smaller is slower, larger is faster.")}</td><td>${t("<code>&lt;W500&gt;</code> 半速慢念；<code>&lt;W2000&gt;</code> 双倍急促语速；<code>&lt;W1000&gt;</code> 恢复原速（跟随系统消息速度设定）。", "<code>&lt;W500&gt;</code> half speed; <code>&lt;W2000&gt;</code> double speed; <code>&lt;W1000&gt;</code> resets to normal system speed.")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;w数字&gt;</code></td><td>${t("<strong>停顿毫秒数</strong>（<code>n / 1000</code> 秒）；单条消息最多支持 <strong>8 处</strong>停顿。", "<strong>Pause in milliseconds</strong> (<code>n / 1000</code> s); up to <strong>8 pauses</strong> per message.")}</td><td>${t("<code>&lt;w300&gt;</code> 停顿 0.3 秒，<code>&lt;w800&gt;</code> 停顿 0.8 秒；玩家按确认键快进时会立即跳过剩余停顿。", "<code>&lt;w300&gt;</code> pauses 0.3s; pressing confirm skips pending waits immediately.")}</td></tr>
+            </tbody>
+          </table>`)}
+
+          <h3>${t("4.4 行内图标：&lt;I编号&gt;", "4.4 Inline Icons: &lt;IId&gt;")}</h3>
+          <p>${t(
+            "<code>&lt;I编号&gt;</code> 在文字行内嵌入一个与字高等高的图标（部分宽按键会自动加宽）；手柄与键鼠按键图标会根据玩家当前输入设备及系统键位设置自动切换外观：",
+            "<code>&lt;IId&gt;</code> embeds an inline glyph-sized icon (wide keys expand automatically); controller and keyboard prompt icons adapt dynamically to the player's active input device and key bindings:"
+          )}</p>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>${t("编号区间", "ID Range")}</th><th>${t("图标类别与行为", "Icon Category & Behavior")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><code>0</code> – <code>899</code></td><td>${t("通用 UI 图标：道具类别、七耀属性、异常状态、强化标识、星级与装饰符号（如 <code>&lt;I210&gt;</code>；<code>sora.mes_code.ITEM</code> / <code>SKILL</code> 会自动拼出对应图标）。", "General UI icons: item types, elements, status ailments, buffs, and symbols (e.g. <code>&lt;I210&gt;</code>).")}</td></tr>
+              <tr><td class="mono"><code>900</code> – <code>949</code></td><td>${t("地图探索动作提示图标（自动随手柄/键鼠切换）。", "Field action prompt icons (auto-switches between gamepad and keyboard).")}</td></tr>
+              <tr><td class="mono"><code>1000</code> – <code>1099</code></td><td>${t("手柄按键图标（自动适配 Xbox / PlayStation / Switch 图样；键鼠模式下自动重映射为对应的键盘按键图标）。", "Gamepad button icons (auto-styled by controller type; remaps to bound keyboard keys on KB/M).")}</td></tr>
+              <tr><td class="mono"><code>1100</code> – <code>1359</code></td><td>${t("固定键盘按键与鼠标图标。", "Direct keyboard key and mouse icons.")}</td></tr>
+              <tr><td class="mono"><code>1500</code> – <code>1650</code></td><td>${t("按游戏功能动作映射的动态按键提示（如教学文本中的 <code>&lt;I1531&gt;</code> 魔法键提示，随设备与改键自动同步）。", "Action-bound dynamic button prompts (e.g. <code>&lt;I1531&gt;</code> for Arts in tutorials).")}</td></tr>
+            </tbody>
+          </table>`)}
+
+          <h3>${t("4.5 3D 头像窗（&lt;K&gt;/&lt;k&gt;）、气泡方位（&lt;P0&gt;–&lt;P8&gt;）与无尾气泡（&lt;T&gt;）", "4.5 3D Portrait (&lt;K&gt;/&lt;k&gt;), Bubble Placement (&lt;P0&gt;–&lt;P8&gt;) &amp; Tailless (&lt;T&gt;)")}</h3>
+          <ul>
+            <li>${t("<strong><code>&lt;K&gt;</code> / <code>&lt;KL&gt;</code> / <code>&lt;KR&gt;</code> / <code>&lt;k&gt;</code></strong>：在主对话框（<code>talk</code>）或头顶气泡（<code>message</code>）中打开说话者的实时 3D 半身头像窗（同时是触发 <code>&lt;E&gt;</code> 行内情绪气泡的前置条件）。<code>&lt;K&gt;</code>/<code>&lt;KL&gt;</code> 放左侧，<code>&lt;KR&gt;</code> 放右侧，小写 <code>&lt;k&gt;</code> 按角色朝向与相机方位自动决定左右；后面也可直接接数字（如 <code>&lt;K1&gt;</code> 等价于 <code>&lt;K&gt;&lt;P1&gt;</code>）。", "<strong><code>&lt;K&gt;</code> / <code>&lt;KL&gt;</code> / <code>&lt;KR&gt;</code> / <code>&lt;k&gt;</code></strong>: opens the speaker's live 3D portrait window (also required for inline <code>&lt;E&gt;</code> emotions). <code>&lt;K&gt;</code>/<code>&lt;KL&gt;</code> = left, <code>&lt;KR&gt;</code> = right, lowercase <code>&lt;k&gt;</code> = auto-side; appending a digit (<code>&lt;K1&gt;</code>) also sets bubble placement.")}</li>
+            <li>${t("<strong><code>&lt;T&gt;</code></strong>：隐藏头顶气泡指向角色的尖角尾巴，用于内心独白或旁白气泡。", "<strong><code>&lt;T&gt;</code></strong>: hides the speech bubble tail (inner thoughts or narration).")}</li>
+            <li>${t("<strong><code>&lt;P0&gt;</code>–<code>&lt;P8&gt;</code>（或 <code>&lt;K0&gt;</code>–<code>&lt;K8&gt;</code>）</strong>：指定头顶气泡（<code>sora.mes.message</code>）相对角色头部的位置、尖角朝向与头像停靠侧：", "<strong><code>&lt;P0&gt;</code>–<code>&lt;P8&gt;</code> (or <code>&lt;K0&gt;</code>–<code>&lt;K8&gt;</code>)</strong>: exact bubble placement, tail corner, and portrait side for <code>sora.mes.message</code>:")}</li>
+          </ul>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>${t("取值", "Value")}</th><th>${t("气泡相对角色位置", "Bubble Position")}</th><th>${t("尖角尾巴位置", "Tail Corner")}</th><th>${t("开启 &lt;K&gt; 时头像侧", "Portrait Side (&lt;K&gt;)")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><code>&lt;P0&gt;</code></td><td>${t("自动避让（默认）", "Auto (default)")}</td><td>${t("按相机与角色朝向自动选", "Auto by camera & facing")}</td><td>${t("自动", "Auto")}</td></tr>
+              <tr><td class="mono"><code>&lt;P1&gt;</code> / <code>&lt;P5&gt;</code></td><td>${t("<code>1</code> 正上方 / <code>5</code> 左上方", "<code>1</code> top-center / <code>5</code> top-left")}</td><td>${t("右下角尖角", "Bottom-right tail")}</td><td>${t("左侧", "Left")}</td></tr>
+              <tr><td class="mono"><code>&lt;P2&gt;</code> / <code>&lt;P6&gt;</code></td><td>${t("<code>2</code> 正上方 / <code>6</code> 右上方", "<code>2</code> top-center / <code>6</code> top-right")}</td><td>${t("左下角尖角", "Bottom-left tail")}</td><td>${t("右侧", "Right")}</td></tr>
+              <tr><td class="mono"><code>&lt;P3&gt;</code> / <code>&lt;P7&gt;</code></td><td>${t("<code>3</code> 正下方 / <code>7</code> 左下方", "<code>3</code> bottom-center / <code>7</code> bottom-left")}</td><td>${t("右上角尖角（开 &lt;K&gt; 时自动隐尾）", "Top-right tail (hidden with &lt;K&gt;)")}</td><td>${t("左侧", "Left")}</td></tr>
+              <tr><td class="mono"><code>&lt;P4&gt;</code> / <code>&lt;P8&gt;</code></td><td>${t("<code>4</code> 正下方 / <code>8</code> 右下方", "<code>4</code> bottom-center / <code>8</code> bottom-right")}</td><td>${t("左上角尖角（开 &lt;K&gt; 时自动隐尾）", "Top-left tail (hidden with &lt;K&gt;)")}</td><td>${t("右侧", "Right")}</td></tr>
+            </tbody>
+          </table>`)}
+
+          <h3>${t("4.6 行内情绪气泡：&lt;E0&gt;–&lt;E19&gt; 与静音版 &lt;Es0&gt;–&lt;Es19&gt;", "4.6 Inline Emotions: &lt;E0&gt;–&lt;E19&gt; &amp; Silent &lt;Es0&gt;–&lt;Es19&gt;")}</h3>
+          <p>${t(
+            "当对话窗口已开启 3D 头像模式（带有 <code>&lt;K&gt;</code> / <code>&lt;k&gt;</code>）且文字滚到 <code>&lt;E编号&gt;</code> 处时，会在头像/角色上方同步弹出对应的情绪气泡。编号换算公式为 <code>sora.chr_emotion = 22 + N</code>；使用 <code>&lt;EsN&gt;</code>（带小写 <code>s</code>）可静音触发不播气泡音效：",
+            "When 3D portrait mode is active (via <code>&lt;K&gt;</code> / <code>&lt;k&gt;</code>), reaching <code>&lt;EN&gt;</code> pops the corresponding emotion balloon with <code>sora.chr_emotion = 22 + N</code>. Use <code>&lt;EsN&gt;</code> for silent playback without SE:"
+          )}</p>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>${t("标签", "Tag")}</th><th>${t("对应情绪（sora.chr_emotion）", "Emotion")}</th><th>${t("标签", "Tag")}</th><th>${t("对应情绪（sora.chr_emotion）", "Emotion")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><code>&lt;E0&gt;</code></td><td><code>PA</code> (22) — ${t("灵光/闪现", "Flash / Pa")}</td><td class="mono"><code>&lt;E10&gt;</code></td><td><code>LOVE</code> (32) — ${t("爱心", "Heart")}</td></tr>
+              <tr><td class="mono"><code>&lt;E1&gt;</code></td><td><code>HIYAASE</code> (23) — ${t("冷汗", "Cold sweat")}</td><td class="mono"><code>&lt;E11&gt;</code></td><td><code>MOYA</code> (33) — ${t("郁闷黑云", "Gloomy cloud")}</td></tr>
+              <tr><td class="mono"><code>&lt;E2&gt;</code></td><td><code>BIKHATE</code> (24) — ${t("惊疑「！？」", "Surprised '?' ('!?')")}</td><td class="mono"><code>&lt;E12&gt;</code></td><td><code>MUKA</code> (34) — ${t("青筋生气", "Anger vein")}</td></tr>
+              <tr><td class="mono"><code>&lt;E3&gt;</code></td><td><code>HATENA</code> (25) — ${t("问号「？」", "Question '?'")}</td><td class="mono"><code>&lt;E13&gt;</code></td><td><code>RUN</code> (35) — ${t("慌忙/疾跑", "Flustered / run")}</td></tr>
+              <tr><td class="mono"><code>&lt;E4&gt;</code></td><td><code>TEN</code> (26) — ${t("省略号「…」", "Ellipsis '...'")}</td><td class="mono"><code>&lt;E14&gt;</code></td><td><code>SHOCK</code> (36) — ${t("雷击震惊", "Shock bolt")}</td></tr>
+              <tr><td class="mono"><code>&lt;E5&gt;</code></td><td><code>BIKKURI</code> (27) — ${t("单感叹号「！」", "Surprise '!'")}</td><td class="mono"><code>&lt;E15&gt;</code></td><td><code>WAI</code> (37) — ${t("欢呼音符", "Happy note")}</td></tr>
+              <tr><td class="mono"><code>&lt;E6&gt;</code></td><td><code>AOZAME</code> (28) — ${t("脸色发青黑线", "Pale dread")}</td><td class="mono"><code>&lt;E16&gt;</code></td><td><code>TERE</code> (38) — ${t("害羞", "Blush / shy")}</td></tr>
+              <tr><td class="mono"><code>&lt;E7&gt;</code></td><td><code>ASE</code> (29) — ${t("飞汗", "Sweat drops")}</td><td class="mono"><code>&lt;E17&gt;</code></td><td><code>HATE_UP</code> (39) — ${t("仇恨上升", "Aggro up")}</td></tr>
+              <tr><td class="mono"><code>&lt;E8&gt;</code></td><td><code>WBIKKURI</code> (30) — ${t("双感叹号「！！」", "Double surprise '!!'")}</td><td class="mono"><code>&lt;E18&gt;</code></td><td><code>PIKO</code> (40) — ${t("灵光一闪灯泡", "Lightbulb idea")}</td></tr>
+              <tr><td class="mono"><code>&lt;E9&gt;</code></td><td><code>KIRA</code> (31) — ${t("闪亮", "Sparkle")}</td><td class="mono"><code>&lt;E19&gt;</code></td><td><code>ZZZ</code> (41) — ${t("熟睡 Zzz", "Sleeping Zzz")}</td></tr>
             </tbody>
           </table>`)}
 
