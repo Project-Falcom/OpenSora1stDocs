@@ -191,7 +191,7 @@ const SdkDocs = (() => {
       siteTabManualEl.textContent = isEn ? "Game Manual" : "玩家说明书";
     }
     if (siteTabSdkEl) {
-      siteTabSdkEl.textContent = isEn ? "Lua Script SDK" : "Lua 脚本 SDK";
+      siteTabSdkEl.textContent = isEn ? "Lua SDK" : "Lua SDK";
     }
     if (searchTriggerLabelEl) {
       searchTriggerLabelEl.textContent = isEn ? "Search API, enums, guide…" : "搜索 API / 枚举 / 指南…";

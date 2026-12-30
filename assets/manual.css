@@ -44,7 +44,7 @@ a {
 #stage {
   position: absolute;
   left: 50%;
-  top: calc(50% + 20px);
+  top: 50%;
   width: var(--stage-w, 1920px);
   height: var(--stage-h, 1080px);
   overflow: hidden;
@@ -415,6 +415,45 @@ a {
 
 .search-clear:hover {
   color: var(--accent);
+}
+
+.sys-switch {
+  position: absolute;
+  left: 101px;
+  top: 16px;
+  width: 317px;
+  height: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  gap: 4px;
+  border: 2px solid #9e937f;
+  border-radius: 6px;
+  background: rgba(244, 241, 232, 0.92);
+  box-shadow: 0 2px 3px rgba(40, 25, 10, 0.25);
+  z-index: 25;
+}
+
+.sys-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: #574e40;
+  font: 700 18px/1 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sys-tab:hover {
+  background: rgba(39, 86, 128, 0.12);
+  color: var(--title);
+}
+
+.sys-tab.active {
+  background: var(--title);
+  color: #ffffff;
+  font-weight: 800;
 }
 
 .global-search {
@@ -1067,18 +1106,6 @@ details.raw summary {
     linear-gradient(180deg, #f8eeb8, #ead486);
 }
 
-.card.card-ext {
-  background:
-    linear-gradient(90deg, var(--title) 0 14px, transparent 14px),
-    linear-gradient(180deg, #fdfdfd, #f3f3f1);
-}
-
-.card.card-ext:hover {
-  background:
-    linear-gradient(90deg, var(--title) 0 14px, transparent 14px),
-    linear-gradient(180deg, #f8eeb8, #ead486);
-}
-
 .card small {
   font: 600 13px var(--font-label);
   letter-spacing: 0.2em;
@@ -1127,15 +1154,11 @@ html.mobile body {
   background: #e3d1ab;
 }
 
-html.mobile body {
-  padding-top: 40px;
-}
-
 html.mobile #stage {
   position: static;
   width: auto;
   height: auto;
-  min-height: calc(100vh - 40px);
+  min-height: 100vh;
   overflow: visible;
   transform: none;
 }
@@ -1151,7 +1174,7 @@ html.mobile .sheet-back {
 html.mobile .menu-toggle {
   position: fixed;
   left: 8px;
-  top: 48px;
+  top: 8px;
   z-index: 30;
   display: block;
   height: 40px;
@@ -1165,7 +1188,7 @@ html.mobile .menu-toggle {
 
 html.mobile #tabs {
   position: sticky;
-  top: 40px;
+  top: 0;
   left: auto;
   right: auto;
   z-index: 20;
@@ -1175,6 +1198,21 @@ html.mobile #tabs {
   overflow-y: hidden;
   scrollbar-width: none;
   background: linear-gradient(180deg, #e3d1ab 70%, rgba(227, 209, 171, 0.85));
+}
+
+html.mobile .sys-switch {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: auto;
+  height: 36px;
+  margin: 6px 6px 2px;
+  z-index: 15;
+}
+
+html.mobile .sys-tab {
+  font-size: 15px;
 }
 
 html.mobile #tabs::-webkit-scrollbar {
@@ -1214,7 +1252,7 @@ html.mobile .tab.active .tab-face {
 html.mobile #sidebar {
   position: fixed;
   left: 0;
-  top: 40px;
+  top: 0;
   bottom: 0;
   z-index: 40;
   width: min(86vw, 360px);
@@ -1231,7 +1269,7 @@ html.mobile.menu-open #sidebar {
 
 html.mobile.menu-open .menu-backdrop {
   position: fixed;
-  inset: 40px 0 0 0;
+  inset: 0;
   z-index: 35;
   display: block;
   background: rgba(0, 0, 0, 0.35);
