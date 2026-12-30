@@ -46,8 +46,8 @@ const SdkDocs = (() => {
   let tocTitleEl;
   let langBtnEl;
   let themeBtnEl;
-  let manualLinkEl;
-  let sidebarManualLinkEl;
+  let siteTabManualEl;
+  let siteTabSdkEl;
   let searchTriggerLabelEl;
   let modalEl;
   let modalInputEl;
@@ -187,11 +187,11 @@ const SdkDocs = (() => {
       themeBtnEl.textContent = currentTheme === "dark" ? "☀" : "☾";
       themeBtnEl.title = isEn ? "Toggle light/dark theme" : "切换浅色/深色主题";
     }
-    if (manualLinkEl) {
-      manualLinkEl.textContent = isEn ? "Game Manual" : "玩家说明书";
+    if (siteTabManualEl) {
+      siteTabManualEl.textContent = isEn ? "Game Manual" : "玩家说明书";
     }
-    if (sidebarManualLinkEl) {
-      sidebarManualLinkEl.textContent = isEn ? "← Back to Game Manual" : "← 返回玩家说明书";
+    if (siteTabSdkEl) {
+      siteTabSdkEl.textContent = isEn ? "Lua Script SDK" : "Lua 脚本 SDK";
     }
     if (searchTriggerLabelEl) {
       searchTriggerLabelEl.textContent = isEn ? "Search API, enums, guide…" : "搜索 API / 枚举 / 指南…";
@@ -440,8 +440,8 @@ const SdkDocs = (() => {
     tocTitleEl = document.getElementById("toc-title");
     langBtnEl = document.getElementById("lang-toggle");
     themeBtnEl = document.getElementById("theme-toggle");
-    manualLinkEl = document.getElementById("manual-link");
-    sidebarManualLinkEl = document.getElementById("sidebar-manual-link");
+    siteTabManualEl = document.getElementById("site-tab-manual");
+    siteTabSdkEl = document.getElementById("site-tab-sdk");
     searchTriggerLabelEl = document.getElementById("search-trigger-label");
     modalEl = document.getElementById("search-modal");
     modalInputEl = document.getElementById("modal-search-input");

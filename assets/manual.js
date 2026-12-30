@@ -5,6 +5,7 @@
 const Manual = (() => {
   const STAGE_WIDTH = 1920;
   const STAGE_HEIGHT = 1080;
+  const SITE_BAR_HEIGHT = 40;
   const MAX_GLOBAL_RESULTS = 120;
   const pages = [];
   const homeTabs = [{ id: "", label: "INDEX", tab: "目　录", href: "#/" }];
@@ -212,11 +213,12 @@ const Manual = (() => {
     }
 
     setMenuOpen(false);
-    const scale = Math.min(window.innerWidth / STAGE_WIDTH, window.innerHeight / STAGE_HEIGHT);
+    const availH = Math.max(1, window.innerHeight - SITE_BAR_HEIGHT);
+    const scale = Math.min(window.innerWidth / STAGE_WIDTH, availH / STAGE_HEIGHT);
     const root = document.documentElement.style;
     root.setProperty("--scale", String(scale));
     root.setProperty("--stage-w", `${Math.max(STAGE_WIDTH, window.innerWidth / scale)}px`);
-    root.setProperty("--stage-h", `${Math.max(STAGE_HEIGHT, window.innerHeight / scale)}px`);
+    root.setProperty("--stage-h", `${Math.max(STAGE_HEIGHT, availH / scale)}px`);
   }
 
   function flatTopics(page) {
@@ -523,7 +525,7 @@ const Manual = (() => {
     applyTableFilter(raw, tokens);
   }
 
-  function buildSidebarShell(head, placeholder, showFooter = false) {
+  function buildSidebarShell(head, placeholder) {
     sidebarEl.replaceChildren();
     sidebarEl.append(
       el("a", { class: "side-head", href: "#/", title: "返回目录" }, `<div class="side-head-face"><span>${head}</span></div>`),
@@ -547,20 +549,6 @@ const Manual = (() => {
     const list = el("ul", { class: "side-list" });
     scroller.append(list);
     sidebarEl.append(scroller);
-
-    if (showFooter) {
-      const footer = el("div", { class: "side-footer" });
-      for (const ext of externalDocs) {
-        footer.append(
-          el(
-            "a",
-            { class: "side-ext-link", href: ext.href, title: ext.summary },
-            `<span class="side-ext-label">${escapeHtml(ext.title)}</span><span class="side-ext-arrow">↗</span>`,
-          ),
-        );
-      }
-      sidebarEl.append(footer);
-    }
 
     localInputEl.value = localQueries.get(currentSidebarKey) ?? "";
     localInputEl.addEventListener("input", applyLocalFilter);
@@ -623,7 +611,7 @@ const Manual = (() => {
     const key = page.id;
     if (currentSidebarKey !== key) {
       currentSidebarKey = key;
-      const { scroller, list } = buildSidebarShell(page.title, `筛选${page.title}…`, true);
+      const { scroller, list } = buildSidebarShell(page.title, `筛选${page.title}…`);
       const entryMap = new Map();
       for (const entry of allEntries) {
         if (entry.page === page) {

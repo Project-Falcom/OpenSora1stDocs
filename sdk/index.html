@@ -4,14 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenSora1st Lua Script SDK</title>
+  <link rel="stylesheet" href="../assets/site-bar.css">
   <link rel="stylesheet" href="assets/sdk.css">
 </head>
 <body>
+  <header class="site-bar" aria-label="Site switcher">
+    <a class="site-bar-brand" href="../index.html">OpenSora1st</a>
+    <span class="site-bar-sep" aria-hidden="true"></span>
+    <nav class="site-bar-nav">
+      <a id="site-tab-manual" class="site-bar-tab" href="../index.html">玩家说明书</a>
+      <a id="site-tab-sdk" class="site-bar-tab active" href="#/guide/overview" aria-current="page">Lua 脚本 SDK</a>
+    </nav>
+  </header>
+
   <header class="topbar">
     <div class="topbar-left">
       <button id="nav-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation">☰</button>
       <a class="brand" href="#/guide/overview">
-        <span class="brand-name">OpenSora1st</span>
         <span class="brand-badge">Lua SDK</span>
       </a>
       <nav id="top-nav" class="top-nav" aria-label="Primary"></nav>
@@ -24,7 +33,6 @@
       </button>
       <button id="lang-toggle" class="pill-btn" type="button">EN</button>
       <button id="theme-toggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
-      <a id="manual-link" class="manual-link" href="../index.html" title="玩家说明书">玩家手册</a>
     </div>
   </header>
 
@@ -36,9 +44,6 @@
         <input id="sidebar-filter" type="search" placeholder="筛选目录…" autocomplete="off" spellcheck="false">
       </div>
       <nav id="sidebar-nav" class="sidebar-nav"></nav>
-      <div class="sidebar-footer">
-        <a id="sidebar-manual-link" class="sidebar-manual-link" href="../index.html">&larr; 返回玩家说明书</a>
-      </div>
     </aside>
 
     <main id="main" class="main">
