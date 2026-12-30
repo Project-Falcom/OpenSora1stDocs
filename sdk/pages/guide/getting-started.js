@@ -90,10 +90,12 @@ end`, "Lua")}
         └── my_mod/
             ├── .luarc.json             # ${t("VS Code LuaLS 配置", "VS Code LuaLS config")}
             └── script_sc/              # ${t("语言目录（script_sc / script_en / script_ja ...）", "Language folder")}
-                ├── scena/              # ${t("剧情与地图脚本", "Scenario & map scripts")}
-                ├── ani/                # ${t("角色/NPC 待机与演出脚本", "Actor ANI scripts")}
-                ├── btl/                # ${t("战斗与魔兽 AI 脚本", "Battle & monster AI scripts")}
-                └── system/             # ${t("系统/公共脚本", "System & common scripts")}`, "Directory", false)}
+                ├── scena/              # ${t("地图剧情、NPC 对话与公共 system.lua", "Map scenarios, NPC talks & system.lua")}
+                ├── ani/                # ${t("角色/战技/魔法动作演出脚本（含 btlcom/btlmagic）", "Actor, craft & magic ANI scripts")}
+                ├── ai/                 # ${t("魔兽与 Boss AI（SkillTable / Routine00 / SummonTable）", "Monster & boss AI scripts")}
+                ├── battle/             # ${t("战斗流程与战中事件（btlsys / btl_ev_*）", "Battle system & battle-event scripts")}
+                ├── obj/                # ${t("门、宝箱、机关等地图物件脚本", "Interactive map object scripts")}
+                └── minigame/           # ${t("小游戏专用脚本", "Minigame scripts")}`, "Directory", false)}
           <h2><code>sora_ext/config.json</code></h2>
           ${codeBlock(`{
   "lua_script_enabled": true,
@@ -145,12 +147,13 @@ end`, "Lua")}
   ],
   "diagnostics.globals": ["sora", "globals"],
   "diagnostics.disable": ["lowercase-global", "unused-local"],
+  "completion.maxSuggestCount": 5000,
   "hint.enable": true,
   "hint.paramName": "All"
 }`, "JSON", false)}
-          ${callout("tip", t("切换英文悬停提示", "Switching to English Hover Docs"), t(
-            "将 <code>workspace.library</code> 中的 <code>../../runtime/meta/zh-CN</code> 改为 <code>../../runtime/meta/en</code> 即可切换为完整英文声明。",
-            "Change <code>../../runtime/meta/zh-CN</code> to <code>../../runtime/meta/en</code> in <code>workspace.library</code> for English annotations."
+          ${callout("tip", t("切换英文悬停提示与大表补全", "English Hover Docs & Large ID Tables"), t(
+            "<ul><li>将 <code>workspace.library</code> 中的 <code>../../runtime/meta/zh-CN</code> 改为 <code>../../runtime/meta/en</code> 即可切换为完整英文声明。</li><li><code>completion.maxSuggestCount: 5000</code> 用于让 <code>sora.id.item</code> / <code>sora.id.skill</code> 等包含上千条中文键的查表完整弹出智能补全。</li></ul>",
+            "<ul><li>Change <code>../../runtime/meta/zh-CN</code> to <code>../../runtime/meta/en</code> in <code>workspace.library</code> for English annotations.</li><li><code>completion.maxSuggestCount: 5000</code> ensures large lookup tables like <code>sora.id.item</code> and <code>sora.id.skill</code> show full autocomplete results.</li></ul>"
           ))}
         `,
       },

@@ -11,90 +11,120 @@ SdkDocs.registerGuideGroup((lang) => {
       {
         id: "script-types",
         title: t("脚本类型与入口函数", "Script Types & Entry Points"),
-        summary: t("scena / ani / btl / system 四类脚本职责与 Init / Reinit 生命周期", "Roles of scena, ani, btl, system scripts and Init/Reinit hooks"),
-        keywords: "script types scena ani btl system init reinit entry point lifecycle",
+        summary: t("scena / ani / ai / battle / obj / minigame 六类目录与引擎约定的入口函数", "All 6 script_sc/ folders and canonical engine-invoked entry functions"),
+        keywords: "script types scena ani ai battle obj minigame init reinit entry point lifecycle SkillTable BattleStart",
         render: () => `
           <h1>${t("脚本类型与入口函数", "Script Types & Entry Points")}</h1>
           <p class="doc-lead">${t(
-            "游戏脚本按职责划分为四大目录，引擎在切换地图、加载角色、进入战斗或系统启动时按约定入口函数名自动调度。",
-            "Scripts are organized into four folders by role; the engine invokes conventional entry functions on map load, actor spawn, battle start, and system startup."
+            "游戏脚本位于语言目录（如 <code>script_sc/</code>）下的六大子目录。引擎在加载地图、生成角色、交互物件、切入战斗或推进 AI 时，会按约定的全局函数名自动调度入口。",
+            "Game scripts live in six subdirectories under the language folder (e.g., <code>script_sc/</code>). The engine invokes conventional top-level global functions on map load, actor spawn, object interaction, and battle events."
           )}</p>
           ${tableWrap(`<table class="tbl">
-            <thead><tr><th>${t("目录", "Folder")}</th><th>${t("职责", "Responsibility")}</th><th>${t("典型入口函数", "Typical Entry Points")}</th></tr></thead>
+            <thead><tr><th>${t("目录", "Folder")}</th><th>${t("职责与代表文件", "Responsibility & Key Files")}</th><th>${t("典型入口函数", "Typical Entry Points")}</th></tr></thead>
             <tbody>
-              <tr><td class="mono"><code>scena/</code></td><td>${t("地图剧情、NPC 对话、机关事件与地图初始化", "Map scenarios, NPC talks, triggers, and map init")}</td><td><code>Init</code>, <code>Reinit</code>, <code>TK_*</code>, <code>EV_*</code>, <code>LP_*</code></td></tr>
-              <tr><td class="mono"><code>ani/</code></td><td>${t("角色/NPC 的动作演出、待机循环与自定义移动", "Character/NPC action choreography & idle loops")}</td><td><code>ANI_*</code>, <code>Init</code></td></tr>
-              <tr><td class="mono"><code>btl/</code></td><td>${t("魔兽与 Boss AI、技能注册与战斗演出事件", "Monster/boss AI, skill definitions, battle cutscenes")}</td><td><code>Init</code>, <code>AI_*</code>, <code>BT_*</code></td></tr>
-              <tr><td class="mono"><code>system/</code></td><td>${t("全游戏共享的公共脚本（如 <code>common</code>、商店、钓鱼等）", "Shared game-wide helpers (<code>common</code>, shop, fishing)")}</td><td><code>EV_*</code>, <code>SYS_*</code></td></tr>
+              <tr><td class="mono"><code>scena/</code></td><td>${t("地图剧情、NPC 对话、事件盒触发器以及全局公共脚本 <code>system.lua</code>", "Map scenarios, NPC talks, triggers, plus shared <code>system.lua</code>")}</td><td><code>Init</code>, <code>Reinit</code>, <code>TK_*</code>, <code>EV_*</code>, <code>LP_*</code></td></tr>
+              <tr><td class="mono"><code>ani/</code></td><td>${t("角色/NPC 动作编排、通用战技与魔法演出（<code>btlcom.lua</code>、<code>btlmagic.lua</code>、<code>chr*.lua</code>）", "Actor choreography, battle common helpers (<code>btlcom.lua</code>, <code>btlmagic.lua</code>)")}</td><td><code>Ani*</code>, <code>AniBtl*</code>, <code>Init</code></td></tr>
+              <tr><td class="mono"><code>ai/</code></td><td>${t("魔兽与 Boss AI（<code>ai_mon*.lua</code>、<code>ai_chr*.lua</code>）", "Monster and boss AI scripts (<code>ai_mon*.lua</code>, <code>ai_chr*.lua</code>)")}</td><td><code>SkillTable</code>, <code>SummonTable</code>, <code>Routine00</code>, <code>CheckAlgoUse</code></td></tr>
+              <tr><td class="mono"><code>battle/</code></td><td>${t("战斗系统公共流程（<code>btlsys.lua</code>）与剧情战中事件脚本（<code>btl_ev_*.lua</code>）", "Battle system hooks (<code>btlsys.lua</code>) and scripted battle events (<code>btl_ev_*.lua</code>)")}</td><td><code>BattleInit</code>, <code>BattleSetting</code>, <code>BattleStart</code>, <code>BattleCommandBegin</code></td></tr>
+              <tr><td class="mono"><code>obj/</code></td><td>${t("门、宝箱、开关、回复装置等地图交互物件（如 <code>door.lua</code>）", "Interactive map props such as doors, chests, and levers (e.g., <code>door.lua</code>)")}</td><td><code>Init</code>, <code>Action</code>, <code>Open</code></td></tr>
+              <tr><td class="mono"><code>minigame/</code></td><td>${t("钓鱼等小游戏专用控制脚本", "Dedicated minigame scripts (e.g., fishing)")}</td><td>${t("各小游戏自定义入口", "Minigame-specific entries")}</td></tr>
             </tbody>
           </table>`)}
-          ${codeBlock(`-- ${t("典型 scena 地图脚本骨架", "Typical scena map script skeleton")}
+          ${codeBlock(`-- ${t("典型 scena 地图脚本骨架（所有供引擎调用的入口必须是顶层全局函数）", "Typical scena map script skeleton (engine entry points must be top-level globals)")}
 function Init()
-    -- ${t("地图首次加载时运行（摆放 NPC、加载表等）", "Runs once on map load (spawn tables, initial state)")}
+    -- ${t("地图首次加载时运行（摆放 NPC、设置初始门禁与标志）", "Runs once on map load (NPC tables, initial doors/flags)")}
 end
 
 function Reinit()
-    -- ${t("从战斗或菜单返回地图时运行（刷新状态/门禁）", "Runs when returning from battle/menu")}
+    -- ${t("从战斗、菜单或过场返回地图时运行（刷新场景状态）", "Runs when returning to the map from battle or menus")}
 end
 
 function TK_GuildReceptionist()
-    sora.event.begin(sora.event_mode.TALK)
-    sora.mes.talk(sora.chara.OWNER, "${t("欢迎来到游击士协会！", "Welcome to the Bracer Guild!")}")
-    sora.mes.wait_prompt()
-    sora.mes.close_wait()
-    sora.event.end_(sora.event_mode.TALK)
+    sora.task.event(sora.event_mode.TALK, function()
+        sora.mes.talk(sora.chara.OWNER, "${t("欢迎来到游击士协会！", "Welcome to the Bracer Guild!")}")
+        sora.mes.wait_prompt()
+        sora.mes.close_wait()
+    end)
 end`, "Lua")}
         `,
       },
       {
         id: "execution",
         title: t("协程与线程槽", "Coroutines & Thread Slots"),
-        summary: t("引擎脚本线程如何映射为 Lua 协程、帧让出与多槽并发", "How script threads map to Lua coroutines, yields, and concurrent slots"),
-        keywords: "coroutine thread slot yield resume wait async frames",
+        summary: t("Lua 协程映射、4 种等待时间标尺、角色槽（0..3）vs 管理器槽（0xF0..0xFF）与并发选择", "Coroutine mapping, 4 wait-time scales, actor vs manager slots, and concurrency choices"),
+        keywords: "coroutine thread slot yield resume wait wait_f wait_t wait_i async frames manager slot",
         render: () => `
           <h1>${t("协程与线程槽", "Coroutines & Thread Slots")}</h1>
           <p class="doc-lead">${t(
-            "OpenSora1st 复用原版 <code>fdk::script::Thread</code> 调度器：每个活跃脚本线程在 Lua VM 上拥有独立协程（<code>lua_newthread</code>），遇到等待类命令时通过 <code>lua_yieldk</code> 让出控制权。",
-            "OpenSora1st reuses <code>fdk::script::Thread</code>: each active script thread owns a Lua coroutine that yields via <code>lua_yieldk</code> on multi-frame commands."
+            "OpenSora1st 复用原版 <code>fdk::script::Thread</code> 调度器：每个活跃脚本线程在共享 Lua VM 上拥有独立协程（<code>lua_newthread</code>），遇到等待类命令时通过 <code>lua_yieldk</code> 让出控制权，并在条件就绪的后续帧恢复执行。",
+            "OpenSora1st reuses <code>fdk::script::Thread</code>: each active script thread owns a Lua coroutine on the shared VM, yielding via <code>lua_yieldk</code> on multi-frame commands and resuming on later frames."
           )}</p>
-          <h2>${t("同步命令 vs 跨帧等待命令", "Immediate vs. Yielding Commands")}</h2>
+          <h2>${t("1. 四种等待命令的时间标尺对比", "1. Four Wait Commands & Time Scales")}</h2>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>API</th><th>${t("单位", "Unit")}</th><th>${t("受高速倍速影响？", "Turbo Scaled?")}</th><th>${t("适用场景", "Best For")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><code>sora.sys.wait(seconds)</code></td><td>${t("秒", "Seconds")}</td><td>${t("是", "Yes")}</td><td>${t("绝大多数剧情停顿、动画衔接与节拍控制（传入 <code>0.0</code> 让出 1 帧）。", "Standard cutscene pauses and pacing (pass <code>0.0</code> to yield 1 frame).")}</td></tr>
+              <tr><td class="mono"><code>sora.sys.wait_f(frames)</code></td><td>${t("30 FPS 帧", "30 FPS frames")}</td><td>${t("是", "Yes")}</td><td>${t("与 30 FPS 骨骼动画帧数精确对齐的等待。", "Syncing precisely with 30 FPS skeletal animation frame counts.")}</td></tr>
+              <tr><td class="mono"><code>sora.sys.wait_t(seconds)</code></td><td>${t("真实秒", "Real seconds")}</td><td>${t("否", "No")}</td><td>${t("即使玩家开启高速模式也需保持真实时长的演出或 UI 停留。", "Timings that must stay real-time even in Turbo mode.")}</td></tr>
+              <tr><td class="mono"><code>sora.sys.wait_i(frames)</code></td><td>${t("真实 30 FPS 帧", "Real 30 FPS frames")}</td><td>${t("否", "No")}</td><td>${t("按真实时间流逝计数的精确帧等待。", "Real-time frame-counted waits unaffected by game speed.")}</td></tr>
+            </tbody>
+          </table>`)}
+          <h2>${t("2. 线程槽位编号规则与并发写法", "2. Thread Slot Numbers & Concurrency")}</h2>
           <ul>
-            <li>${t("<strong>同步命令</strong>（如 <code>sora.sys.flag</code>、<code>sora.chr.set_pos</code>、<code>sora.item.add</code>）：在当前帧内立刻完成，不发生协程挂起。", "<strong>Immediate commands</strong> (e.g., <code>sora.sys.flag</code>, <code>sora.chr.set_pos</code>, <code>sora.item.add</code>) complete within the current frame.")}</li>
-            <li>${t("<strong>等待类命令</strong>（如 <code>sora.sys.wait</code>、<code>sora.mes.wait_prompt</code>、<code>sora.menu.wait</code>、<code>sora.camera.wait</code>）：自动挂起协程，待引擎条件满足后在后续帧恢复。", "<strong>Yielding commands</strong> (e.g., <code>sora.sys.wait</code>, <code>sora.mes.wait_prompt</code>, <code>sora.menu.wait</code>, <code>sora.camera.wait</code>) suspend and resume when the engine finishes.")}</li>
+            <li>${t("<strong>角色线程槽（<code>0..3</code>）</strong>：每个 <code>sora::chara::Actor</code> 自带 4 个独立线程槽，适合驱动该角色的并行走位、表情与动画。", "<strong>Actor thread slots (<code>0..3</code>)</strong>: Each actor owns 4 independent thread slots for parallel movement, expressions, and clips.")}</li>
+            <li>${t("<strong>全局管理器槽位（<code>0xF0..0xFF</code> / <code>240..255</code>）</strong>：属于 <code>sora::script::Manager</code> 的 16 个全局线程槽（通常搭配 <code>sora.chara.NONE</code>），用于不依附于特定角色的场景监控或通用异步任务。", "<strong>Manager global slots (<code>0xF0..0xFF</code> / <code>240..255</code>)</strong>: 16 global threads owned by <code>sora::script::Manager</code> (paired with <code>sora.chara.NONE</code>).")}</li>
           </ul>
-          <h2>${t("多槽并发", "Concurrent Thread Slots")}</h2>
-          ${codeBlock(`-- ${t("在角色槽位 1 上并行启动 MoveActor，主线程等待其结束", "Run MoveActor on slot 1 while main thread waits")}
+          ${codeBlock(`-- ${t("方式 A（兼容原版 #scp）：在槽位 1 启动顶层全局函数 MoveActor", "Style A (#scp-compatible): run global function MoveActor on slot 1")}
 sora.chr.play_anime(sora.chara.ESTELLE, 1, "MoveActor")
 sora.sys.wait(0.2)
-sora.sys.wait_terminate(sora.chara.ESTELLE, 1)`, "Lua")}
+sora.sys.wait_terminate(sora.chara.ESTELLE, 1)
+
+-- ${t("方式 B（Lua 专属扩展）：直接用内联闭包与句柄控制（支持 upvalue 与 ABA 防护）", "Style B (Lua-exclusive): inline closure with ABA-safe TaskHandle")}
+local h = sora.task.spawn(sora.chara.ESTELLE, 1, function()
+    sora.chr.turn_to(sora.chara.ESTELLE, 180.0, 0.3)
+    sora.chr.wait_turn(sora.chara.ESTELLE)
+end)
+h:wait()`, "Lua")}
           ${callout("warn", t("轮询循环必须让出帧", "Polling Loops Must Yield"), t(
-            "单次恢复指令预算上限为 <code>1,000,000</code> 条。任何 <code>while true</code> 循环必须包含 <code>sora.sys.wait(0.0)</code> 或 <code>sora.sys.wait_f(1)</code>。",
-            "Each resume has a hard cap of <code>1,000,000</code> instructions. Polling loops must call <code>sora.sys.wait(0.0)</code> or <code>sora.sys.wait_f(1)</code>."
+            "单次恢复指令预算上限为 <code>1,000,000</code> 条。任何 <code>while true</code> 循环必须包含 <code>sora.sys.wait(0.0)</code> 或 <code>sora.sys.wait_f(1)</code>；如需编写复杂并发编排，请查阅 <a href=\"#/guide/tasks\">闭包与任务并发（<code>sora.task.*</code>）</a>。",
+            "Each resume has a hard cap of <code>1,000,000</code> instructions. Polling loops must call <code>sora.sys.wait(0.0)</code> or <code>sora.sys.wait_f(1)</code>. See <a href=\"#/guide/tasks\">Closures & Tasks (<code>sora.task.*</code>)</a> for rich closure concurrency."
           ))}
         `,
       },
       {
         id: "globals",
         title: t("全局变量（globals.*）", "Program Globals (globals.*)"),
-        summary: t("通过 globals.* 读写原生 #scp 全局槽位与热重载值保留", "Reading/writing native #scp program globals via globals.*"),
-        keywords: "globals program global slot persistence hot reload",
+        summary: t("顶层 globals = { ... } 声明语法、热重载值保留，以及与存档 Flag / local 的作用域区分", "Top-level globals = { ... } syntax, hot-reload retention, and scope vs save flags / locals"),
+        keywords: "globals program global slot persistence hot reload scope",
         render: () => `
           <h1>${t("全局变量（globals.*）", "Program Globals (globals.*)")}</h1>
           <p class="doc-lead">${t(
-            "每个脚本程序（<code>fdk::script::Program</code>）拥有独立的全局槽数组。Lua 通过 <code>globals.名称</code> 直接读写这些原生槽位，并能与原版 <code>#scp</code> 共享同一份数据。",
-            "Each script program owns a native <code>#scp</code> global slot array. Lua reads and writes these slots via <code>globals.name</code> with full <code>#scp</code> compatibility."
+            "每个脚本程序（<code>fdk::script::Program</code>）拥有独立的原生 <code>#scp</code> 全局槽数组。Lua 脚本通过在文件顶层声明 <code>globals = { ... }</code> 注册槽位，在函数内经由 <code>globals.名称</code> 读写，且与原版 <code>#scp</code> 脚本完全互通。",
+            "Each script program owns a native <code>#scp</code> global slot array. Declare slots at the top of a Lua file with <code>globals = { ... }</code>, then read/write them via <code>globals.name</code> with full <code>#scp</code> interop."
           )}</p>
-          ${codeBlock(`-- ${t("在文件顶层初始化 globals.*，引擎会在加载发现阶段分配 #scp 槽位", "Initialize globals.* at top level so discovery allocates #scp slots")}
-globals.talk_count = 0
-globals.last_speaker = ""
+          <h2>${t("1. 三种变量作用域对比", "1. Three Variable Scopes Compared")}</h2>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>${t("机制", "Mechanism")}</th><th>${t("生命周期", "Lifetime")}</th><th>${t("写入存档？", "Saved?")}</th><th>${t("适用场景", "Best For")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><code>local x = ...</code></td><td>${t("单次函数调用（或闭包 upvalue）", "Single call / closure upvalue")}</td><td>${t("否", "No")}</td><td>${t("临时计算值、循环变量、任务句柄。", "Temporary calculations, loop counters, task handles.")}</td></tr>
+              <tr><td class="mono"><code>globals = { ... }</code></td><td>${t("当前地图/脚本驻留期间（热重载保留实时值）", "While program stays loaded (preserved on hot-reload)")}</td><td>${t("否", "No")}</td><td>${t("同一地图/战斗脚本内多个函数或线程之间共享的临时状态。", "Shared state across functions/threads within the same loaded map or battle script.")}</td></tr>
+              <tr><td class="mono"><code>sora.sys.flag</code> / <code>global_work</code></td><td>${t("跨地图、跨读档永久保留", "Across maps & save/load")}</td><td>${t("是", "Yes")}</td><td>${t("主线/支线进度、一次性事件、长期累计计数。", "Persistent story progression, one-shot events, and long-term counters.")}</td></tr>
+            </tbody>
+          </table>`)}
+          <h2>${t("2. 正确声明与读写写法", "2. Correct Declaration & Usage")}</h2>
+          ${codeBlock(`-- ${t("必须在文件顶层通过表字面量声明 globals（不要在顶层直接写 globals.x = 0）", "Declare globals as a top-level table literal (not globals.x = 0 at top level)")}
+globals = {
+    talk_count = 0,
+    last_speaker = "",
+}
 
 function Talk_01()
     globals.talk_count = globals.talk_count + 1
     globals.last_speaker = "Estelle"
 end`, "Lua")}
           ${callout("note", t("与热重载的配合", "Behavior During Hot-Reload"), t(
-            "热重载同一个脚本时，已声明的 <code>globals.*</code> 会保留当前游戏中的实时数值，新增加的全局变量会按新初值追加到槽位表末尾。",
-            "During hot-reload, existing <code>globals.*</code> preserve their live runtime values while newly declared globals are appended with their initializers."
+            "热重载同一个脚本时，已声明的 <code>globals.*</code> 会保留当前游戏中的实时数值，新增加的字段会按新初值追加到槽位表末尾。",
+            "During hot-reload, existing <code>globals.*</code> preserve their live runtime values while newly declared fields are appended with their initializers."
           ))}
         `,
       },
@@ -277,7 +307,7 @@ end`, "Lua")}
 end`, "Lua")}
           <h2>${t("关键边界与安全语义", "Key Rules & Safety Semantics")}</h2>
           <ul>
-            <li>${t("<strong>与原版按名回调命令的区别</strong>：原版引擎命令（如 <code>sora.chr.play_anime(chara, slot, \"MoveActor\")</code>、<code>sora.sys.exec_script_function</code> 等）通过 <code>#scp</code> 函数名表解析入口，因此<strong>必须传入顶层全局导出函数名</strong>（不能是 <code>local function</code>）；需要用内联闭包与局部变量捕获时，请使用 <code>sora.task.spawn</code> / <code>sora.task.all</code>。", "<strong>String-named engine commands vs. closures</strong>: Vanilla commands like <code>sora.chr.play_anime(chara, slot, \"MoveActor\")</code> resolve exported top-level global functions (never <code>local function</code>). Use <code>sora.task.spawn</code> / <code>sora.task.all</code> whenever you want inline closures and upvalues.")}</li>
+            <li>${t("<strong>与原版按名回调命令的区别</strong>：原版引擎命令（如 <code>sora.chr.play_anime(chara, slot, \"MoveActor\")</code>、<code>sora.sys.call_thread</code> 等）通过 <code>#scp</code> 函数名表解析入口，因此<strong>必须传入顶层全局导出函数名</strong>（不能是 <code>local function</code>）；需要用内联闭包与局部变量捕获时，请使用 <code>sora.task.spawn</code> / <code>sora.task.all</code>。", "<strong>String-named engine commands vs. closures</strong>: Vanilla commands like <code>sora.chr.play_anime(chara, slot, \"MoveActor\")</code> or <code>sora.sys.call_thread</code> resolve exported top-level global functions (never <code>local function</code>). Use <code>sora.task.spawn</code> / <code>sora.task.all</code> whenever you want inline closures and upvalues.")}</li>
             <li>${t("<strong>ABA 与 UAF 防护</strong>：每个 <code>TaskHandle</code> 绑定目标线程唯一 ID 与运行代次（<code>runGeneration</code>）。即使目标槽位被新任务或原版 <code>#scp</code> 复用，旧句柄的 <code>:stop()</code> 绝不会误杀新任务，<code>:wait()</code> 也会立刻返回 <code>false</code>。", "<strong>ABA & UAF safety</strong>: Each <code>TaskHandle</code> tracks <code>(threadUid, runGeneration)</code>. If the slot is reused by another Lua task or vanilla <code>#scp</code>, stale handles never stop the new task and <code>:wait()</code> immediately returns <code>false</code>.")}</li>
             <li>${t("<strong>异步工作线程（<code>disabled_</code>）与清理钩子内禁止重入</strong>：在 <code>begin_async</code> 后台工作线程或 <code>on_end</code> 钩子内调用 <code>spawn</code> / <code>all</code> / <code>run_as</code> / <code>:wait()</code> / <code>:stop()</code> 会立即 fail-closed 报错；<code>on_end</code> 钩子在脚本卸载或引擎关停时自动跳过，避免访问已分离的脚本环境。", "<strong>Fail-closed in async workers & end hooks</strong>: Calling <code>spawn</code>, <code>all</code>, <code>run_as</code>, <code>:wait()</code>, or <code>:stop()</code> inside an async worker block or <code>on_end</code> hook fails closed with an error. Script unload/shutdown skips pending <code>on_end</code> hooks to avoid accessing detached programs.")}</li>
             <li>${t("<strong>热重载行为</strong>：闭包帧不对应具名导出函数；触发脚本热重载时，运行中的闭包帧会被安全中止（并执行 <code>on_end</code>），不会尝试按旧函数名重放。", "<strong>Hot reload</strong>: Closure frames have no exported symbol name; on hot reload they stop cleanly (running <code>on_end</code>) instead of replaying a stale function index.")}</li>
