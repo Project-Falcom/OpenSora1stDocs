@@ -283,7 +283,7 @@ const SdkDocs = (() => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
         const el = document.getElementById(a.getAttribute("data-toc-target"));
-        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+        el?.scrollIntoView({ behavior: "instant", block: "start" });
       });
     });
   }
@@ -371,7 +371,7 @@ const SdkDocs = (() => {
       const target = articleEl.querySelector(`[data-anchor="${CSS.escape(anchorId)}"]`);
       if (target) {
         requestAnimationFrame(() => {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.scrollIntoView({ behavior: "instant", block: "start" });
           target.classList.add("anchor-flash");
           setTimeout(() => target.classList.remove("anchor-flash"), 2000);
         });
