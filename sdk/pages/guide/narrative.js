@@ -102,8 +102,8 @@ sora.event.maya_scene_release(0)`, "Lua")}
       {
         id: "dialogue",
         title: t("对话框与控制码", "Dialogue & Control Codes"),
-        summary: t("主对话框 / 头顶气泡 / 底部字幕三通道、表情标签、控制码参数规则与定位", "Main talk box, overhead bubbles, subtitles, facial tags, control code args, and layout"),
-        keywords: "mes talk message popup mes_code newline voice subtitle wait_prompt close_wait coordinate set_auto set_chr_text_color",
+        summary: t("主对话框/气泡/字幕三通道、sora.mes_code 控制码、颜色色板 <C0>-<C9> 与全部内联富文本标签", "Talk/bubble/subtitle channels, sora.mes_code, <C0>-<C9> color palette, and all inline rich-text tags"),
+        keywords: "mes talk message popup mes_code newline voice subtitle wait_prompt close_wait coordinate rich text tag color C0 C1 C2 C3 C4 C5 C6 C7 C8 C9 ruby emphasis icon portrait face K k KL KR P T E Es",
         render: () => `
           <h1>${t("对话框与控制码", "Dialogue & Control Codes")}</h1>
           <p class="doc-lead">${t(
@@ -140,41 +140,79 @@ sora.event.maya_scene_release(0)`, "Lua")}
             "Common zero-arg codes: <code>NEWLINE</code>, <code>FRAME_DARK</code> / <code>FRAME_GRAY</code>, <code>HIDE_NAME</code>, <code>CENTERED</code>, <code>INSTANT</code>, <code>NO_AUTO_CLOSE</code>, <code>NO_LOG</code>, and <code>SILENT</code>. See all 22 codes in <a href=\"" + enumHref("mes_code") + "\"><code>sora.mes_code</code></a>."
           )}</p>
 
-          <h2>${t("3. 内嵌 3D 角色面部表情标签", "3. Inline 3D Facial Expression Tags")}</h2>
+          <h2>${t("3. 文字颜色预设（&lt;C0&gt;–&lt;C9&gt;）与自定义色（&lt;cRGB&gt;）", "3. Text Color Presets (&lt;C0&gt;–&lt;C9&gt;) & Custom Colors (&lt;cRGB&gt;)")}</h2>
           <p>${t(
-            "正文字符串中可以直接嵌入 <code>&lt;#E_0#M_0#B_0&gt;</code> 形式的标签，在文字滚动到该位置时实时驱动说话者的 3D 表情通道：<code>E/e</code>（眼型）、<code>M</code>（口型）、<code>B</code>（眼球视线）、<code>L/l</code>（眼睑开合）、<code>G/g</code>（眉型）、<code>S</code>（瞳孔大小）、<code>H</code>（腮红）。",
-            "Strings may embed <code>&lt;#E_0#M_0#B_0&gt;</code> tags that trigger real-time 3D facial channels as text streams: <code>E/e</code> (eyes), <code>M</code> (mouth), <code>B</code> (eyeball gaze), <code>L/l</code> (eyelids), <code>G/g</code> (eyebrows), <code>S</code> (pupils), and <code>H</code> (blush)."
+            "字符串正文支持 FDK 富文本颜色标签：<code>&lt;Cn&gt;</code> 会将预设颜色压入颜色栈（栈容量 <strong>8 层</strong>，支持 <code>&lt;/C&gt;</code> 弹栈恢复上一颜色，或像原版脚本一样写 <code>&lt;C0&gt;</code> 切回默认色；多次变色推荐配对 <code>&lt;/C&gt;</code> 防满栈）。本作在 C++ <code>SetupUi</code> 中初始化了以下 10 组预设色：",
+            "Strings support FDK rich-text color tags: <code>&lt;Cn&gt;</code> pushes a preset color onto an <strong>8-slot color stack</strong>. Pop back to the previous color with <code>&lt;/C&gt;</code> (recommended when changing colors multiple times), or switch back to default text color with <code>&lt;C0&gt;</code>:"
+          )}</p>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>${t("标签", "Tag")}</th><th>${t("颜色预览与 Hex", "Swatch & Hex")}</th><th>${t("默认用途与阴影色", "Typical Usage & Shadow")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><code>&lt;C0&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#3A3B3F;border:1px solid rgba(128,128,128,.45)"></span><code>#3A3B3F</code></td><td>${t("默认深炭灰正文（阴影 <code>#C7C4BA</code>）", "Default dark charcoal body text (shadow <code>#C7C4BA</code>)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C1&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#2C9825;border:1px solid rgba(128,128,128,.45)"></span><code>#2C9825</code></td><td>${t("绿色（系统提示/增益/导力教学高亮，阴影 <code>#96D992</code>）", "Green (tips, buffs, tutorial highlights; shadow <code>#96D992</code>)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C2&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#D63566;border:1px solid rgba(128,128,128,.45)"></span><code>#D63566</code></td><td>${t("玫红强调色（BP 数值、<code>sora.mes_code.SKILL</code> 战技名与关键词，阴影 <code>#DCB1A0</code>）", "Crimson-magenta highlight (BP gains, <code>SKILL</code> names, key terms)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C3&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#FFE271;border:1px solid rgba(128,128,128,.45)"></span><code>#FFE271</code></td><td>${t("明黄/金色（深色框体或字幕下的重点文字，黑色阴影）", "Gold/yellow emphasis on dark frames (black shadow)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C4&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#5AD9D9;border:1px solid rgba(128,128,128,.45)"></span><code>#5AD9D9</code></td><td>${t("青色（地点名、专有名词，蓝青阴影 <code>#007DD2</code>）", "Cyan (locations, special terms; shadow <code>#007DD2</code>)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C5&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#D63566;border:1px solid rgba(128,128,128,.45)"></span><code>#D63566</code></td><td>${t("玫红（常规浅色框体中 <code>sora.mes_code.ITEM</code> 展开的道具名默认用此色）", "Crimson-magenta (default color for <code>ITEM</code> names on light boxes)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C6&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#FF8D8D;border:1px solid rgba(128,128,128,.45)"></span><code>#FF8D8D</code></td><td>${t("浅粉红（<code>FRAME_DARK</code> / <code>FRAME_GRAY</code> 暗框体中 <code>ITEM</code> 自动改用此色以提升对比度）", "Light coral-pink (auto-used for <code>ITEM</code> names on dark/gray frames)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C7&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#FFFFFF;border:1px solid rgba(128,128,128,.45)"></span><code>#FFFFFF</code></td><td>${t("纯白（暗框/字幕正文，黑色阴影）", "Pure white for dark boxes/subtitles (black shadow)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C8&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#65370D;border:1px solid rgba(128,128,128,.45)"></span><code>#65370D</code></td><td>${t("深褐色（书信/手记风格正文，米黄阴影 <code>#C4B585</code>）", "Deep brown for letters/books (shadow <code>#C4B585</code>)")}</td></tr>
+              <tr><td class="mono"><code>&lt;C9&gt;</code></td><td class="mono"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#FFFFFF;border:1px solid rgba(128,128,128,.45)"></span><code>#FFFFFF</code></td><td>${t("纯白（同 <code>&lt;C7&gt;</code>，黑色阴影）", "Pure white (same as <code>&lt;C7&gt;</code>)")}</td></tr>
+            </tbody>
+          </table>`)}
+          <p>${t(
+            "如需预设之外的自定义色，可用 <code>&lt;cRGB&gt;</code> 或 <code>&lt;cRGBA&gt;</code> 配对 <code>&lt;/c&gt;</code>：每位取 <code>0..9</code> 线性映射到 <code>0.0..1.0</code>（如 <code>&lt;c940&gt;橙红&lt;/c&gt;</code>、<code>&lt;c9995&gt;半透明白&lt;/c&gt;</code>）。",
+            "For arbitrary colors outside presets, use <code>&lt;cRGB&gt;</code> or <code>&lt;cRGBA&gt;</code> paired with <code>&lt;/c&gt;</code>, where each digit <code>0..9</code> maps linearly to <code>0.0..1.0</code> (e.g. <code>&lt;c940&gt;orange&lt;/c&gt;</code>)."
           )}</p>
 
-          <h2>${t("4. 实战示例：语音 + 表情 + 动态道具名 + 自定义窗口坐标", "4. Full Example: Voice, Expression, Dynamic Item & Custom Box Layout")}</h2>
+          <h2>${t("4. 完整内联富文本与演出标签速查", "4. All Inline Rich-Text & Staging Tags")}</h2>
+          ${tableWrap(`<table class="tbl">
+            <thead><tr><th>${t("标签语法", "Tag Syntax")}</th><th>${t("解析层", "Parser")}</th><th>${t("精确行为说明", "Exact Engine Behavior")}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono nowrap"><code>&lt;S0&gt;</code>..<code>&lt;S9&gt;</code> / <code>&lt;s像素&gt;</code></td><td>FDK</td><td>${t("切换字号：<code>S0..S9</code> 对应 10 档预设（<code>15, 20, 24, 29, 33, 37, 46, 53, 60, 67</code> px，标准基准 <code>27</code> px）；<code>&lt;s36&gt;</code> 直接指定像素字号。", "Font size: <code>S0..S9</code> pick presets (<code>15, 20, 24, 29, 33, 37, 46, 53, 60, 67</code> px; base <code>27</code> px); <code>&lt;s36&gt;</code> sets exact pixel size.")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;B&gt;正文&lt;/B&gt;</code></td><td>FDK</td><td>${t("<strong>着重号（傍点）</strong>：在区间内每个字上方居中渲染强调符号（<code>XT_EMPHASIS</code>），<strong>不是加粗字体</strong>。", "<strong>Emphasis dots (bouten)</strong>: renders the emphasis mark above each character (not bold weight).")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;R&gt;正文&lt;/R注音&gt;</code></td><td>FDK</td><td>${t("振假名/注音（Ruby）：注音文字写在 <code>&lt;/R</code> 与 <code>&gt;</code> 之间，居中排布在正文上方（例：<code>&lt;R&gt;游击士&lt;/RBracer&gt;</code>）。", "Ruby annotation: place the ruby text between <code>&lt;/R</code> and <code>&gt;</code> (e.g. <code>&lt;R&gt;游击士&lt;/RBracer&gt;</code>).")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;W毫秒&gt;</code> / <code>&lt;w毫秒&gt;</code></td><td>FDK</td><td>${t("<code>&lt;W&gt;</code> 修改后续逐字打出的单字间隔毫秒数（如 <code>&lt;W80&gt;</code> 变慢）；<code>&lt;w&gt;</code> 在当前字符处停顿指定毫秒（单句上限 8 处，如 <code>&lt;w300&gt;</code>）。", "<code>&lt;Wms&gt;</code> sets per-character stream delay in ms; <code>&lt;wms&gt;</code> pauses at the current character (up to 8 per message).")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;I编号&gt;</code></td><td>FDK + Sora</td><td>${t("行内插入图标（道具/状态/属性/随手柄或键鼠自动切换的按键图标，由 <code>IconDataFinder</code> 查表）。", "Inline UI/item/status/dynamic controller-or-keyboard button icon resolved via <code>IconDataFinder</code>.")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;K&gt;</code> / <code>&lt;KL&gt;</code> / <code>&lt;KR&gt;</code> / <code>&lt;k&gt;</code></td><td>Sora</td><td>${t("打开说话者的<strong>离屏 3D 半身头像窗</strong>：<code>&lt;K&gt;</code>/<code>&lt;KL&gt;</code> 放左侧，<code>&lt;KR&gt;</code> 放右侧，小写 <code>&lt;k&gt;</code> 按角色朝向与相机方位自动决定左右；在头顶气泡中开启头像模式。", "Opens the speaker's <strong>offscreen 3D portrait window</strong>: <code>&lt;K&gt;</code>/<code>&lt;KL&gt;</code> left, <code>&lt;KR&gt;</code> right, lowercase <code>&lt;k&gt;</code> auto-sides by actor facing vs camera.")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;P0&gt;</code>..<code>&lt;P8&gt;</code> / <code>&lt;K0&gt;</code>..<code>&lt;K8&gt;</code></td><td>Sora</td><td>${t("控制头顶对话气泡（<code>Popup</code>）相对角色头部的 9 方位布局与尖角朝向（<code>0</code> 为自动避让选择，<code>1..8</code> 为固定方位）。", "Overrides overhead bubble placement & tail direction around the speaker (<code>0</code>=auto, <code>1..8</code>=fixed directions).")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;T&gt;</code></td><td>Sora</td><td>${t("隐藏头顶对话气泡的尖角尾巴（<code>FlagNoTail</code>），常用于内心独白或无指向旁白气泡。", "Hides the speech bubble tail (<code>FlagNoTail</code>) for inner thoughts or narrator bubbles.")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;E编号&gt;</code> / <code>&lt;Es编号&gt;</code></td><td>Sora</td><td>${t("文字滚到该处时在 3D 头像/角色上同步弹出情绪气泡，编号 = <code>sora.chr_emotion - 22</code>（例：<code>&lt;E1&gt;</code>=冷汗 23、<code>&lt;E3&gt;</code>=问号 25、<code>&lt;E5&gt;</code>=感叹号 27）；<code>&lt;EsN&gt;</code> 为静音版。", "Triggers an overhead/portrait emotion balloon inline at <code>sora.chr_emotion = 22 + N</code> (e.g. <code>&lt;E3&gt;</code>=<code>HATENA</code>, <code>&lt;E5&gt;</code>=<code>BIKKURI</code>); <code>&lt;EsN&gt;</code> is silent.")}</td></tr>
+              <tr><td class="mono nowrap"><code>&lt;#E_0#M_0#B_0&gt;</code> / <code>&lt;#fXXX&gt;</code></td><td>Sora</td><td>${t("实时驱动 3D 角色面部表情与视线：通道含 <code>E/e</code>（眼）、<code>M</code>（嘴）、<code>B</code>（眼球）、<code>L/l</code>（眼睑）、<code>G/g</code>（眉）、<code>S</code>（瞳孔）、<code>H</code>（腮红），支持短写法 <code>#E_0</code> 与中括号参数写法 <code>#E[0]</code>、<code>#E[#1s2]</code>；<code>#fXXX</code> 为 3 字符快捷眼型。", "Drives real-time 3D facial channels (<code>E/e</code> eyes, <code>M</code> mouth, <code>B</code> gaze, <code>L/l</code> eyelids, <code>G/g</code> brows, <code>S</code> pupils, <code>H</code> blush) in short (<code>#E_0</code>) or bracketed (<code>#E[#1s2]</code>) syntax; <code>#fXXX</code> is a 3-char eye shortcut.")}</td></tr>
+            </tbody>
+          </table>`)}
+
+          <h2>${t("5. 实战示例：颜色高亮 + 3D 头像/表情 + 节奏停顿 + 自定义窗口", "5. Full Example: Color Highlight, 3D Portrait/Emotions, Pacing & Layout")}</h2>
           ${codeBlock(`sora.task.event(sora.event_mode.TALK_CAMERA, function()
     -- ${t("定制对话框坐标与最小宽高（用完务必 reset_coordinate）", "Override talk box position/min-size (always reset afterward)")}
     sora.mes.coordinate(0, -180, 960, 180, 0.2, sora.curve.EASE_OUT)
 
-    -- ${t("带语音、表情标签与动态道具/数量插值的主对话框", "Talk box with voice ID, inline facial tag, item name, and numeric value")}
+    -- ${t("左侧 3D 头像 + 表情 + 行内感叹号(<E5>) + 停顿(<w250>) + 动态道具插值", "Left 3D portrait + facial tag + inline '!' (<E5>) + pause (<w250>) + item")}
     local balm = sora.id.item["回复药"] or 100
     sora.mes.talk(
         sora.chara.JOSHUA,
         sora.mes_code.VOICE, 10240,
-        "<#E_2#M_1>${t("收下这 ", "Take these ")}",
+        "<K><#E_2#M_1><E5>${t("收下这 ", "Take these ")}<C2>",
         sora.mes_code.NUMBER, 3,
-        "${t(" 个「", "x [")}",
+        "</C>${t(" 个「", "x [")}",
         sora.mes_code.ITEM, balm,
-        "${t("」吧。", "] with you.")}",
+        "${t("」吧。<w250>", "] with you.<w250>")}",
         sora.mes_code.NEWLINE,
-        "${t("路上有备无患。", "Better safe than sorry on the road.")}"
+        "${t("<B>切记</B>路上有备无患。", "Stay <B>prepared</B> on the road.")}"
     )
     sora.mes.wait_prompt()
     sora.mes.close_wait()
 
-    -- ${t("无框旁白字幕（不记入履历、居中显示）", "Frameless centered system narration (excluded from backlog)")}
+    -- ${t("系统提示：瞬时显示 + <C2> 玫红高亮 BP 数值 + <C0> 恢复默认色", "System toast: instant display + <C2> magenta highlight + <C0> reset")}
+    local amount = 2
     sora.mes.talk(
         sora.chara.NONE,
-        sora.mes_code.FRAME_DARK,
-        sora.mes_code.HIDE_NAME,
+        sora.mes_code.INSTANT,
         sora.mes_code.CENTERED,
         sora.mes_code.NO_LOG,
-        "${t("获得了 3 个回复药！", "Obtained 3x Tear Balm!")}"
+        "${t("BP 上升了 <C2>", "BP increased by <C2>")}",
+        sora.mes_code.NUMBER, amount,
+        "${t("<C0>。", "<C0>.")}"
     )
     sora.mes.wait_prompt()
     sora.mes.close_wait()
